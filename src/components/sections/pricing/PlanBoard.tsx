@@ -54,12 +54,12 @@ const coverageFor = (plan: number) =>
   Number((allRows.filter((row) => row.plans[plan] === "y").length / allRows.length).toFixed(3));
 
 /*
- * The SAMI add-on sentence, split for display only (same words): the three
- * tiers ("Name: detail", separated by " · ") and the closing note.
+ * Preserve the shared SAMI tier prices while displaying the page-specific
+ * promotional description separately.
  */
-const samiText = board.samiAddon.text;
+const samiText = board.samiAddon.tierDescription;
 const samiSplit = samiText.indexOf(". ", samiText.lastIndexOf(" · "));
-const samiNote = samiText.slice(samiSplit + 2);
+const samiNote = board.samiAddon.text;
 const samiTiers = samiText
   .slice(0, samiSplit)
   .split(" · ")
@@ -248,11 +248,10 @@ export function PlanBoard() {
             </span>
             <p className="text-body text-fg-muted">
               <strong className="block text-h4 font-bold text-fg-heading"><SamiBrandText text={board.samiAddon.title} /></strong>
-              <span className="sr-only">{samiTiers.map((tier) => `${tier.name}: ${tier.detail}`).join(" · ")}. </span>
               <SamiBrandText text={samiNote} />
             </p>
           </div>
-          <ul aria-hidden="true" className={styles.samiTiers}>
+          <ul className={styles.samiTiers}>
             {samiTiers.map((tier) => (
               <li key={tier.name} className={styles.samiTier}>
                 <span className={styles.samiTierName}>{tier.name}</span>

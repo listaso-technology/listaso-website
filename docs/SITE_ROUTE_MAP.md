@@ -5,7 +5,7 @@
 Cloudflare, WordPress ni Analytics.
 
 La matriz por ruta, enriquecida con WordPress, Yoast, GA4 y Search Console, vive
-en `docs/ROUTE_CONTENT_MATRIX.md`.
+en `docs/seo/ROUTE_CONTENT_MATRIX.md`.
 
 ## Fuentes
 

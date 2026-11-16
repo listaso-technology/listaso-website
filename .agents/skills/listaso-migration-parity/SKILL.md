@@ -11,4 +11,4 @@ Build a matrix with item, source evidence, new implementation, status (`match`, 
 
 Distinguish approved evolution from regression. Do not repair while auditing unless asked. Legacy output is not automatic business truth; flag unsupported claims and unclear sources.
 
-Visual evolution from the legacy site is expected (see `docs/BRAND_ANALYSIS.md` and DEC-007/008). Classify a token, radius, spacing or color change as approved evolution when it follows `../listaso-design-system/references/`. Content, route, metadata or integration changes still need explicit evidence.
+Visual evolution from the legacy site is expected (see `docs/design/BRAND_ANALYSIS.md` and DEC-007/008). Classify a token, radius, spacing or color change as approved evolution when it follows `../listaso-design-system/references/`. Content, route, metadata or integration changes still need explicit evidence.

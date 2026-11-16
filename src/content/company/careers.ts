@@ -17,27 +17,27 @@ export const trail = [{ href: "/about/", label: "About Listaso" }] as const;
 export const hero: ProductHeroContent = {
   breadcrumb: "Careers",
   eyebrow: "Careers",
-  title: { emphasis: "Be part", rest: "of something big" },
-  lead: "We're looking for people who want to push technology forward and help distributors grow.",
+  title: { emphasis: "BUILD YOUR CAREER WITH LISTASO", rest: "" },
+  lead: "Join a team where your ideas and skills contribute to building better solutions for the distribution industry.",
 };
 
 export const culture: readonly (SectionCopy & { text: string })[] = [
   {
     eyebrow: "Our culture",
     title: { emphasis: "Forward-thinking", rest: "and collaborative" },
-    text: "We rely on forward-thinking processes and a collaborative team culture to build solutions that help our partners reach their goals. As we grow, the principles we hold dear stay the same: customers first, excellence, and welcoming new challenges.",
+    text: "At Listaso, we work together to solve challenges and build better solutions for our customers. Our culture is guided by three core values: putting customers first, striving for excellence, and embracing new challenges.",
   },
   {
     eyebrow: "Professional growth",
-    title: { emphasis: "Keep learning,", rest: "as a person and as a team" },
-    text: "We invest in our skills so our customers get the best results and a smooth experience in their sales and inventory operations.",
+    title: { emphasis: "ALWAYS KEEP LEARNING", rest: "" },
+    text: "We encourage continuous learning, skill development, and knowledge sharing to help our team grow professionally and take on new challenges.",
   },
 ];
 
 export const benefits: SectionCopy & { items: readonly string[] } = {
   eyebrow: "Benefits",
   title: { emphasis: "We take care", rest: "of our team" },
-  lead: "Balancing work and life makes a better workplace for everyone.",
+  lead: "From health coverage to everyday perks, we offer benefits that support our team's well-being.",
   items: [
     "Anniversary bonus",
     "Health insurance",
@@ -52,6 +52,6 @@ export const benefits: SectionCopy & { items: readonly string[] } = {
 
 export const openings = {
   title: { emphasis: "Open positions", rest: "" },
-  lead: "We post our openings on LinkedIn. Follow us there to see new roles first.",
+  lead: "Explore our latest job opportunities on LinkedIn and find your next role at Listaso.",
   cta: { href: "https://www.linkedin.com/company/listaso/jobs/", label: "See Openings on LinkedIn" },
 } as const;

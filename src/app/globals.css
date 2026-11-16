@@ -4,3 +4,55 @@
 @import "../styles/motion.css";
 
 @custom-variant reduced-transparency (@media (prefers-reduced-transparency: reduce));
+
+/* Narrow vendor overrides for the SAMI launcher and Zoho handoff. */
+#anything-llm-embed-chat-button svg {
+  display: none !important;
+}
+
+#anything-llm-embed-chat-button {
+  width: 64px !important;
+  height: 64px !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 50% !important;
+  background-color: #02090d !important;
+  background-image: url("/brand/sami/sami-logo.webp") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 44px 44px !important;
+  box-shadow: var(--listaso-shadow-e2) !important;
+  transition:
+    transform var(--listaso-duration-fast) var(--listaso-ease-standard),
+    box-shadow var(--listaso-duration-fast) var(--listaso-ease-standard) !important;
+}
+
+#anything-llm-embed-chat-button:hover {
+  transform: translateY(-2px);
+}
+
+#anything-llm-embed-chat-button:focus-visible {
+  outline: 2px solid #70d4ff !important;
+  outline-offset: 4px !important;
+}
+
+html[data-sami-zoho-active="true"] #anything-llm-embed-chat-container {
+  display: none !important;
+}
+
+@media (max-width: 479px) {
+  #anything-llm-embed-chat-button {
+    width: 56px !important;
+    height: 56px !important;
+    background-size: 40px 40px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #anything-llm-embed-chat-button {
+    transition: none !important;
+  }
+
+  #anything-llm-embed-chat-button:hover {
+    transform: none;
+  }
+}

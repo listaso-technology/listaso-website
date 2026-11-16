@@ -1,0 +1,12 @@
+Delivery — recursos web
+
+webp/: tarjeta de seguimiento y foto principal.
+svg/: tarjeta reconstruida con texto en curvas y trazos vectoriales.
+Encabezado actualizado: [1006] WAREHOUSE MIAMI / MIAMI, FL.
+Se conservaron los estados, las horas y el código original.
+La foto principal no fue regenerada ni retocada: mantiene sus píxeles RGBA, firma, dimensiones y transparencia mediante WebP sin pérdida.
+
+Tamaños de uso:
+1000001612.webp: 2020 x 988; CSS de referencia 505 x 247 px. SVG para escalado de la interfaz.
+imagenes-hero-webMesa-de-trabajo-14.webp: 1041 x 1275 px.
+Usar height:auto y no estirar las proporciones.

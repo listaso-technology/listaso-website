@@ -48,7 +48,7 @@ export function AboutValues() {
     <ProductSection labelledBy="values-title" tone="alt">
       <Container width="wide" className="flex flex-col gap-12">
         <DossierHeader id="values-title" eyebrow={values.eyebrow} title={values.title} />
-        <KineticWords items={values.items} />
+        <KineticWords items={values.items} plain />
       </Container>
     </ProductSection>
   );

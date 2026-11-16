@@ -6,7 +6,7 @@ import { NextPage } from "@/components/sections/variants/NextPage";
 import { metadata as content } from "@/content/products/sami";
 import { pageMetadata } from "@/lib/page-metadata";
 
-// Content: docs/PRODUCT_CONTENT_CONTRACT.md. Layout variants: docs/SECTION_VARIANTS.md.
+// Content: docs/content/PRODUCT_CONTENT_CONTRACT.md. Layout variants: docs/design/SECTION_VARIANTS.md.
 export const metadata = pageMetadata(content);
 
 export default function SamiPage() {

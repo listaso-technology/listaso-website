@@ -63,5 +63,12 @@
   "report": { "source": "listaso", "glyph": "report" },
   "new": { "source": "listaso", "glyph": "new" },
   "chart": { "source": "listaso", "glyph": "chart" },
-  "data-grid": { "source": "listaso", "glyph": "data-grid" }
+  "data-grid": { "source": "listaso", "glyph": "data-grid" },
+  "industry-food": { "source": "material", "file": "restaurant-round-24px.svg" },
+  "industry-beauty": { "source": "material", "file": "favorite-round-24px.svg" },
+  "industry-home": { "source": "material", "file": "home-round-24px.svg" },
+  "industry-packaging": { "source": "material", "file": "inventory_2-round-24px.svg" },
+  "industry-drinks": { "source": "material", "file": "local_bar-round-24px.svg" },
+  "industry-flowers": { "source": "material", "file": "local_florist-round-24px.svg" },
+  "industry-auto": { "source": "material", "file": "directions_car-round-24px.svg" }
 }

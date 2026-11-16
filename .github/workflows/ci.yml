@@ -55,6 +55,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Check documentation
+        run: pnpm docs:check
+
       - name: Typecheck
         run: pnpm typecheck
 

@@ -16,7 +16,7 @@ export const hero: ProductHeroContent = {
   breadcrumb: "Printers and scanners",
   eyebrow: "Hardware",
   title: { emphasis: "Print and scan", rest: "wherever you are" },
-  lead: "Print orders and invoices at the store and scan products in the warehouse with equipment that works with Listaso.",
+  lead: "Print orders and invoices in the field, and scan products in the warehouse using printers and scanners compatible with Listaso.",
 };
 
 export const printingOptions: FeatureSection = {
@@ -24,8 +24,8 @@ export const printingOptions: FeatureSection = {
   title: { emphasis: "Three ways", rest: "to print" },
   items: [
     { icon: "print", title: "AirPrint", text: "Print from your iPhone or iPad to any AirPrint printer." },
-    { icon: "sync", title: "Android printing", text: "Print from any Android device to your full-size printer in seconds." },
-    { icon: "invoice", title: "Bluetooth thermal printers", text: "Print orders and invoices in seconds on the route." },
+    { icon: "sync", title: "Android Printing", text: "Print orders and invoices from compatible Android services." },
+    { icon: "invoice", title: "Bluetooth Thermal Printers", text: "Print orders and invoices directly during customer visits." },
   ],
 };
 

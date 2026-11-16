@@ -131,7 +131,7 @@ const visuals: Record<Visual, ComponentType> = {
   growth: GrowthVisual,
 };
 
-export function ProofStrip() {
+export function ProofStrip({ labels }: { labels?: readonly string[] } = {}) {
   return (
     <section data-story-section aria-labelledby="proof-title" className={styles.section}>
       <div aria-hidden="true" className={styles.pattern} />
@@ -165,7 +165,7 @@ export function ProofStrip() {
                   </div>
                   <div className={styles.copy}>
                     <ProofCounter className={styles.value} affixClassName={styles.affix} value={item.value} />
-                    <p className={styles.label}>{item.label}</p>
+                    <p className={styles.label}>{labels?.[index] ?? item.label}</p>
                   </div>
                 </article>
               </li>

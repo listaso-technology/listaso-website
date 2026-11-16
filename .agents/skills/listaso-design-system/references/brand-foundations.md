@@ -1,6 +1,6 @@
 # Listaso brand foundations
 
-Source evidence: `docs/BRAND_ANALYSIS.md`. Decisions: DEC-007 to DEC-010 in `docs/DECISIONS.md`.
+Source evidence: `docs/design/BRAND_ANALYSIS.md`. Decisions: DEC-007 to DEC-010 in `docs/DECISIONS.md`.
 Labels: CONFIRMED (printed in the brand guide), ADJUSTED (changed for WCAG AA
 per DEC-007), OBSERVED (seen in a source, not specified), APPROVED (approved by
 Erick for the foundation in Chat 5, 9 October 2026), PROPOSED (convention still

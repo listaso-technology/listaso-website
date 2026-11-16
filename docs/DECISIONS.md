@@ -68,7 +68,7 @@ copy, metadata y despliegue tengan aprobación.
 **Estado:** Aprobada por Erick — 8 de octubre de 2026
 
 **Prioridad de marca.**
-- La guía de marca (`docs/BRAND_ANALYSIS.md`) es la referencia principal.
+- La guía de marca (`docs/design/BRAND_ANALYSIS.md`) es la referencia principal.
 - Cuando la guía se contradice o un valor no pasa WCAG 2.x AA, se resuelve con
   buenas prácticas: gana la accesibilidad y la consistencia, con el ajuste
   mínimo de color.
@@ -265,7 +265,7 @@ paridad).
 ## DEC-014 Fuente de contenido de las páginas de producto en inglés
 
 **Estado:** Instrucción de Erick — 12 de octubre de 2026. Los puntos abiertos
-P1 a P8 de `docs/PRODUCT_CONTENT_CONTRACT.md` siguen pendientes de
+P1 a P8 de `docs/content/PRODUCT_CONTENT_CONTRACT.md` siguen pendientes de
 confirmación.
 
 **Contenido.** Las nueve páginas de Products (`/pre-sales/`,
@@ -285,7 +285,7 @@ terminada (DEC-007). Sami usa el contexto SAMI en su hero y ejemplos.
 ## DEC-015 Fuente de contenido de la sección Integrations en inglés
 
 **Estado:** Instrucción de Erick — 13 de octubre de 2026. Las preguntas I1 a
-I9 de `docs/INTEGRATIONS_CONTENT_CONTRACT.md` siguen abiertas.
+I9 de `docs/content/INTEGRATIONS_CONTENT_CONTRACT.md` siguen abiertas.
 
 **Contenido.** `/integrations/`, las ocho integraciones contables
 (`/quickbooks/`, `/sage/`, `/acumatica/`, `/sap/`, `/netsuite/`, `/zoho/`,
@@ -309,7 +309,7 @@ técnica de Claude, pendiente de revisión.
 
 **Decisión.** Las páginas de Products e Integrations usan variaciones propias
 de hero y de secciones, no copias de la Homepage. El catálogo y su asignación
-por página están en `docs/SECTION_VARIANTS.md`. El copy sigue siendo el de
+por página están en `docs/design/SECTION_VARIANTS.md`. El copy sigue siendo el de
 `start-version` (DEC-014 y DEC-015).
 
 **Restricciones técnicas.**
@@ -337,8 +337,8 @@ revisión.
 `/join-us/`, `/contact-us/` y `/plans/` usan el copy de `start-version` y una
 familia de variantes "dossier" (etiquetas entre corchetes, titulares display
 en mayúsculas, cajas enmarcadas, cronologías, palabras cinéticas, canales e
-índice con vista previa). El catálogo está en `docs/SECTION_VARIANTS.md` y el
-contenido en `docs/COMPANY_PRICING_CONTENT_CONTRACT.md`.
+índice con vista previa). El catálogo está en `docs/design/SECTION_VARIANTS.md` y el
+contenido en `docs/content/COMPANY_PRICING_CONTENT_CONTRACT.md`.
 
 **Pricing.**
 - El patrón del footer (retícula de 72 px con brillos aqua y magenta) se
@@ -421,7 +421,7 @@ Claude en `feat/homepage`, sin commit; pendiente de revisión visual de Erick.
 aprobado en DEC-013 para hero, workflow, SAMI, Support y Customers. Se
 normalizaron tres erratas del texto original sin cambiar su sentido: "from" →
 "for Growing Businesses", "Platforn" → "Platform" y "team work" → "team
-works". El detalle vive en `docs/HOME_CONTENT_CONTRACT.md`.
+works". El detalle vive en `docs/content/HOME_CONTENT_CONTRACT.md`.
 
 **Metadata.** Title y description se alinearon con la nueva propuesta de
 valor usando sólo frases del copy aprobado (eyebrow y descripción del hero) y
@@ -459,7 +459,7 @@ roles semánticos (aqua, azul, navy, magenta), sin vidrio ni animación nueva.
 - **H2 de capacidades:** "More Listaso capabilities" es provisional y visualmente
   oculto; falta título editorial.
 - **ES/EN:** el selector queda bloqueado por falta de paridad
-  (`docs/I18N_SWITCH_PLAN.md`).
+  (`docs/seo/I18N_SWITCH_PLAN.md`).
 - **Logo:** el navy del wordmark difiere entre archivos (#00375B horizontal,
   #003F69 "stacked"); los archivos "stacked" muestran símbolo y wordmark en una
   línea. Confirmar con Marketing.
@@ -614,4 +614,4 @@ automatizar transferencia y activación requiere un alcance posterior.
 Cloudflare Pages y su conexión existente se mantienen independientes.
 `listaso.net` sigue `noindex`; no se modifica ListasoIQ, GoDaddy o `listaso.com`.
 El paso a `.com` exige preservar todas las URLs y resolver blog, SEO, legales,
-analítica e integraciones. Guía: `docs/DEPLOY_LISTASO_NET.md`.
+analítica e integraciones. Guía: `docs/deployment/DEPLOY_LISTASO_NET.md`.

@@ -6,7 +6,7 @@
  * The same claims (certified, two-way, real time, GPS, Zoho CRM) are already
  * published on the WordPress pages of these URLs. Sync tables are technical
  * facts: REQUIERE VALIDACIÓN DEV before cutover
- * (docs/INTEGRATIONS_CONTENT_CONTRACT.md).
+ * (docs/content/INTEGRATIONS_CONTENT_CONTRACT.md).
  */
 import { customers } from "@/content/home/en";
 import type { Feature, ProductHeroContent, SectionCopy } from "@/content/products/types";
@@ -229,18 +229,18 @@ export const integrationSystems = [
     hero: hero(
       "Zoho",
       { emphasis: "Listaso + Zoho:", rest: "your field team, connected" },
-      "Bridge the gap between the street and your Zoho system. Control your sales, inventory and customer data from one connected platform.",
+      "Connect your field sales and inventory operations with Zoho. Keep customer information, orders, and stock data aligned while reducing manual entry.",
       "Works with Zoho Books and Zoho Inventory",
     ),
     features: [
-      { icon: "customers", title: "Zoho CRM contacts", text: "Reps see contact and account details and notes." },
-      { icon: "invoice", title: "Zoho Books invoices", text: "Invoices created in the field sync to Zoho Books." },
-      { icon: "search", title: "Stock lookup", text: "Live stock from Zoho while selling." },
-      { icon: "map", title: "Rep routes", text: "Daily routes built from customer locations in Zoho." },
-      { icon: "edit", title: "Custom fields", text: "Zoho tags and payment terms carried into Listaso." },
-      { icon: "warehouse", title: "Multiple warehouses", text: "Manage each Zoho Inventory warehouse on its own." },
-      { icon: "report", title: "Sales reporting", text: "Order and customer data feeds your Zoho dashboards." },
-      { icon: "timeline", title: "Lots and barcodes", text: "Lot numbers and UPC scanning." },
+      { icon: "customers", title: "Zoho CRM Contacts", text: "Give your sales reps access to customer contact details and account information." },
+      { icon: "invoice", title: "Zoho Books Invoices", text: "Invoices created in the field sync to Zoho Books." },
+      { icon: "search", title: "Stock Lookup", text: "Check available stock from Zoho while taking orders in the field." },
+      { icon: "map", title: "Rep Routes", text: "Daily routes built from customer locations in Zoho." },
+      { icon: "edit", title: "Custom Fields", text: "Zoho tags and payment terms carried into Listaso." },
+      { icon: "warehouse", title: "Multiple Warehouses", text: "Manage each Zoho Inventory warehouse on its own." },
+      { icon: "report", title: "Sales Reporting", text: "Keep orders and customer data connected to your Zoho dashboards." },
+      { icon: "timeline", title: "Lots and Barcodes", text: "Track lot numbers and scan product barcodes." },
     ],
     sync: [
       { item: "Customers", direction: "in" },
@@ -264,16 +264,16 @@ export const integrationSystems = [
     },
     hero: hero(
       "Acctivate",
-      { emphasis: "Listaso + Acctivate:", rest: "mobile work, connected" },
-      "Reps send orders right away and the warehouse updates stock as it moves, all flowing into Acctivate on its own.",
+      { emphasis: "Listaso + Acctivate:", rest: "field sales and inventory in sync" },
+      "Connect your field sales, DSD, and warehouse operations with Acctivate. Keep orders and inventory data aligned while reducing manual entry.",
     ),
     features: [
-      { icon: "orders", title: "All sales in one place", text: "Mobile, DSD and field sales go into Acctivate." },
-      { icon: "sync", title: "Works without internet", text: "Create orders offline. They sync when you reconnect." },
-      { icon: "truck", title: "Van stock", text: "Track truck inventory and reduce shrinkage." },
-      { icon: "invoice", title: "Invoice status", text: "Reps see what's paid and what's pending." },
-      { icon: "lock", title: "Credit limits", text: "Acctivate credit data stops orders over the limit." },
-      { icon: "promotion", title: "Bundles", text: "Synced bundle deals help reps upsell." },
+      { icon: "orders", title: "All Sales in One Place", text: "Connect mobile, DSD, and field sales orders with Acctivate." },
+      { icon: "sync", title: "Works without Internet", text: "Create orders offline. They sync when you reconnect." },
+      { icon: "truck", title: "Van Stock", text: "Track truck inventory and reduce shrinkage." },
+      { icon: "invoice", title: "Invoice Status", text: "Reps see what's paid and what's pending." },
+      { icon: "lock", title: "Credit Limits", text: "Use Acctivate credit data to help prevent orders over customer limits." },
+      { icon: "promotion", title: "Bundles", text: "Give reps access to synced bundle deals and upselling opportunities." },
     ],
     sync: [
       { item: "Customers", direction: "in" },
@@ -298,15 +298,15 @@ export const integrationSystems = [
     hero: hero(
       "AccountMate",
       { emphasis: "Listaso + AccountMate:", rest: "your data on the road" },
-      "Field teams, warehouse staff and the office work on one platform, with no repeated data entry.",
+      "Keep your sales, inventory, and customer data connected with AccountMate, reducing manual entry across your operations.",
     ),
     features: [
-      { icon: "sync", title: "Two-way sync", text: "Orders and inventory sync on their own." },
-      { icon: "orders", title: "Mobile sales orders", text: "Orders from the field reach AccountMate right away." },
-      { icon: "inventory", title: "Live inventory", text: "Stock changes show up in both systems at once." },
-      { icon: "price", title: "Products and pricing", text: "Updated catalogs come from AccountMate." },
-      { icon: "move", title: "Transfers and adjustments", text: "Warehouse moves sync immediately." },
-      { icon: "timeline", title: "Lots and barcodes", text: "Better tracking with fewer errors." },
+      { icon: "sync", title: "Two-way Sync", text: "Keep inventory data aligned between Listaso and AccountMate, reducing manual updates." },
+      { icon: "orders", title: "Mobile Sales Orders", text: "Send orders from the field directly to AccountMate." },
+      { icon: "inventory", title: "Live Inventory", text: "Keep stock levels updated across both systems." },
+      { icon: "price", title: "Products and Pricing", text: "Updated catalogs come from AccountMate." },
+      { icon: "move", title: "Transfers and Adjustments", text: "Maintain accurate stock records across warehouse locations." },
+      { icon: "timeline", title: "Lots and Barcodes", text: "Better tracking with fewer errors." },
     ],
     sync: [
       { item: "Customers", direction: "in" },

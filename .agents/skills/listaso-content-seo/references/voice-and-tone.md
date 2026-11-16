@@ -1,6 +1,6 @@
 # Listaso voice and tone
 
-Decision: DEC-007. Evidence: `docs/BRAND_ANALYSIS.md`.
+Decision: DEC-007. Evidence: `docs/design/BRAND_ANALYSIS.md`.
 
 ## Positioning (CONFIRMED by Erick)
 

@@ -1,0 +1,176 @@
+.overlay {
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(0 0 0 / 58%);
+  font-family: var(--listaso-font-sans);
+}
+
+.dialog {
+  width: min(100%, 448px);
+  border: 1px solid var(--listaso-border-subtle);
+  border-radius: var(--listaso-radius-lg);
+  padding: 24px;
+  color: var(--listaso-text-default);
+  background: var(--listaso-surface-raised);
+  box-shadow: var(--listaso-shadow-e3);
+  text-align: center;
+}
+
+.dialog:focus {
+  outline: 2px solid var(--listaso-focus-ring);
+  outline-offset: 4px;
+}
+
+.title {
+  margin: 0 0 8px;
+  color: var(--listaso-text-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.body {
+  margin: 0 0 20px;
+  color: var(--listaso-text-muted);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.contactList {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  color: var(--listaso-text-muted);
+  font-size: 16px;
+  line-height: 24px;
+  list-style: none;
+}
+
+.contactList a {
+  color: var(--listaso-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.button,
+.secondaryButton {
+  min-height: 44px;
+  border: 1px solid var(--listaso-cta-border);
+  border-radius: var(--listaso-radius-full);
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 22px;
+  cursor: pointer;
+  transition:
+    background-position var(--listaso-duration-standard) var(--listaso-ease-standard),
+    box-shadow var(--listaso-duration-fast) var(--listaso-ease-standard),
+    transform var(--listaso-duration-fast) var(--listaso-ease-standard);
+}
+
+.button {
+  color: var(--listaso-cta-text);
+  background: linear-gradient(
+    110deg,
+    var(--listaso-cta-start) 0%,
+    var(--listaso-cta-end) 100%
+  );
+  background-size: 140% 100%;
+  background-position: 0% 50%;
+  box-shadow: var(--listaso-cta-shadow);
+}
+
+.button:hover,
+.secondaryButton:hover {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  box-shadow: var(--listaso-shadow-e2);
+}
+
+.secondaryButton {
+  border-color: var(--listaso-border-subtle);
+  color: var(--listaso-text-default);
+  background: linear-gradient(
+    110deg,
+    var(--listaso-surface-raised) 0%,
+    var(--listaso-surface-soft) 100%
+  );
+  background-size: 140% 100%;
+  background-position: 0% 50%;
+}
+
+.button:focus-visible,
+.secondaryButton:focus-visible,
+.contactList a:focus-visible {
+  outline: 2px solid var(--listaso-focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 479px) {
+  .dialog {
+    padding: 20px;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .dialog,
+  .button,
+  .secondaryButton {
+    scroll-behavior: auto;
+    animation: none;
+    transition: none;
+  }
+
+  .button:hover,
+  .secondaryButton:hover {
+    transform: none;
+    background-position: 0% 50%;
+  }
+}
+
+@media (forced-colors: active) {
+  .overlay {
+    background: Canvas;
+  }
+
+  .dialog {
+    border: 2px solid CanvasText;
+    color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .title,
+  .body,
+  .contactList {
+    color: CanvasText;
+  }
+
+  .button,
+  .secondaryButton {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .contactList a {
+    color: LinkText;
+  }
+}

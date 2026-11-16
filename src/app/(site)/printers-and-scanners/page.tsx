@@ -9,7 +9,7 @@ import { hero, metadata as content, printingOptions } from "@/content/integratio
 import { systemPageCopy } from "@/content/integrations/systems";
 import { pageMetadata } from "@/lib/page-metadata";
 
-// Content, sources and viability notes: docs/INTEGRATIONS_CONTENT_CONTRACT.md.
+// Content, sources and viability notes: docs/content/INTEGRATIONS_CONTENT_CONTRACT.md.
 export const metadata = pageMetadata(content);
 
 export default function PrintersAndScannersPage() {

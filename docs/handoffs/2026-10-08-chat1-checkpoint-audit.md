@@ -18,9 +18,9 @@ Archivos reservados: ninguno (liberados al cerrar).
 - `.agents/skills/ui-styling/scripts/.coverage`: retirado; se guardó una copia
   fuera del repo, en el scratchpad de la sesión.
 - `docs/DECISIONS.md`: DEC-004 usa `feat/*` y registra la aclaración de Erick.
-- `docs/CLAUDE_CHAT_GUIDE.md`: Chat 6 usa `feat/*`; sin línea en blanco al final.
+- `docs/guides/CLAUDE_CHAT_GUIDE.md`: Chat 6 usa `feat/*`; sin línea en blanco al final.
 - `docs/handoffs/README.md`: sin línea en blanco al final.
-- `docs/SKILLS_VALIDATION.md`: resultado real de Claude y Figma MCP.
+- `docs/skills/SKILLS_VALIDATION.md`: resultado real de Claude y Figma MCP.
 - `docs/CURRENT_ARCHITECTURE.md`: alcance de Tailwind limitado a `src/`.
 - `docs/WORKLOG.md`: tarea activa, cierre del Chat 1 y desconocidos.
 

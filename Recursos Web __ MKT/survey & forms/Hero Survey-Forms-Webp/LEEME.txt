@@ -1,0 +1,13 @@
+Survey & Forms — assets para web
+
+webp/Hero Survey & forms/: 3 archivos finales.
+svg/Hero Survey & forms/: dos piezas de interfaz con texto en curvas y trazos vectoriales.
+Se conserva Forms and survey y el ícono de portapapeles con check y líneas.
+El formulario conserva Expected Order Frequency: y las opciones Weekly / Every Two Weeks / Monthly / As Needed, con casillas y bordes punteados.
+La foto principal se conserva sin pérdida: píxeles RGBA, dimensiones, persona, tablet y secuencia superior sin cambios. No se regeneró ninguna fotografía.
+
+Tamaños CSS originales:
+Etiqueta Forms and survey: 520 x 156 px (WebP 2080 x 624).
+IMG_1935: 526 x 268 px (WebP 2104 x 1072).
+imagenes-hero-webMesa-de-trabajo-23: 1041 x 1275 px.
+Usar height:auto y SVG para escalado de la interfaz. Se conserva la transparencia.

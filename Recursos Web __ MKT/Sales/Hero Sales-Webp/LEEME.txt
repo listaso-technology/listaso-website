@@ -1,0 +1,14 @@
+Sales — assets web de alta calidad
+
+webp/: 3 imágenes finales. Grupo-5 y Catalog están reconstruidos en vector y exportados a 4x sin pérdida. La foto de la tablet mantiene 1041 x 1275 y píxeles RGBA idénticos al PNG: no se alteraron sus datos de pantalla ni la anatomía de las manos.
+svg/: 2 fuentes con texto convertido a curvas; Grupo-5 contiene la foto de botella incrustada.
+fotos/: botella regenerada en alta resolución, con transparencia. Sigue la referencia original; detalles fotográficos y de etiqueta pueden variar. No es una fotografía de un producto real verificado.
+capas/: tarjeta Grupo-5 sin fotografía, en SVG y WebP.
+
+Tamaños CSS originales de referencia:
+Grupo-5: 368 x 375 px (WebP 1472 x 1500).
+Objeto-inteligente-vectorial1: 240 x 169 px (WebP 960 x 676).
+salesMesa-de-trabajo-10: 1041 x 1275 px.
+Usar height:auto; mantener proporciones. SVG para escalar la interfaz. Las fotos incrustadas siguen siendo raster.
+
+La fotografía principal se entregó sin pérdida para preservar fielmente el texto de la pantalla, por lo que su peso supera la meta orientativa de una foto sin UI.

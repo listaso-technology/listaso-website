@@ -1,0 +1,13 @@
+DSD — recursos para web
+
+webp/: dos assets finales.
+svg/: tarjeta IMG_1934 reconstruida con texto en curvas y lápiz vectorial.
+
+Nombre actualizado: Alabama, Corp → Customer Name 003.
+El código 1689, dirección y fechas permanecen como en el original.
+La foto principal no fue regenerada ni retocada; los píxeles RGBA se conservaron exactamente mediante WebP sin pérdida. No se crearon capas fotográficas nuevas porque no fue necesario separar ni regenerar esta foto.
+
+Uso web:
+IMG_1934.webp: archivo 3408 x 856; tamaño CSS original 852 x 214 px. SVG recomendado para escalado ilimitado de esta tarjeta.
+imagenes-hero-webMesa-de-trabajo-11.webp: 1041 x 1275 px.
+Mantener height:auto y proporciones. La transparencia original se mantiene.

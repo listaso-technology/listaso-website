@@ -14,7 +14,7 @@ Archivos reservados: ninguno (liberados).
 ## Archivos modificados
 
 **Nuevos:**
-- `docs/BRAND_ANALYSIS.md`: evidencia de las tres fuentes y contraste calculado.
+- `docs/design/BRAND_ANALYSIS.md`: evidencia de las tres fuentes y contraste calculado.
 - `.agents/skills/listaso-design-system/references/brand-foundations.md`
 - `.agents/skills/listaso-design-system/references/layout-and-surfaces.md`
 - `.agents/skills/listaso-design-system/references/imagery-and-icons.md`
@@ -29,7 +29,7 @@ Archivos reservados: ninguno (liberados).
   `listaso-accessibility-qa`, `listaso-onboarding-cro`,
   `listaso-web-performance` y `listaso-migration-parity`: una sección
   añadida al final.
-- `docs/SKILLS_CATALOG.md` y `docs/WORKLOG.md`.
+- `docs/skills/SKILLS_CATALOG.md` y `docs/WORKLOG.md`.
 
 Las carpetas de referencia (`start-version/`, Guide Sami y el PDF) no se
 modificaron.
@@ -53,7 +53,7 @@ modificaron.
 ## Validaciones
 
 - Los contrastes se calcularon con la fórmula WCAG 2.x (script local; los
-  resultados están en `docs/BRAND_ANALYSIS.md` §4).
+  resultados están en `docs/design/BRAND_ANALYSIS.md` §4).
 - No se cambió código de la app. Se repitieron `pnpm lint`, `pnpm typecheck`,
   `pnpm build` y `git diff --check` con Node 24.21.0, y todos terminaron sin
   errores.

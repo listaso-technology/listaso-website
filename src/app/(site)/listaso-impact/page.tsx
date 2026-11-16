@@ -7,7 +7,7 @@ import { hero, metadata as content, trail } from "@/content/company/impact";
 import { sectionMedia } from "@/content/media/sections";
 import { pageMetadata } from "@/lib/page-metadata";
 
-// Content: docs/COMPANY_PRICING_CONTENT_CONTRACT.md. The source page has no closing CTA band.
+// Content: docs/content/COMPANY_PRICING_CONTENT_CONTRACT.md. The source page has no closing CTA band.
 export const metadata = pageMetadata(content);
 
 export default function ImpactPage() {

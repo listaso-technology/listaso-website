@@ -19,7 +19,7 @@ export const hero: ProductHeroContent = {
   breadcrumb: "Support",
   eyebrow: "Support",
   title: { emphasis: "Real people.", rest: "In your language. With fast answers." },
-  lead: "Many of our customers came to Listaso because their last provider wouldn't answer the phone. Our bilingual team responds within times we publish right here.",
+  lead: "Get support from a bilingual team that understands your operations. Find the right contact information, support hours, and response times all in one place.",
 };
 
 export const responseTimes = {
@@ -55,7 +55,7 @@ export const urgent: SectionCopy & { steps: readonly Step[] } = {
   lead: "Here's what happens when you report that you can't take orders, deliver or collect.",
   steps: [
     { title: "We answer within 15 minutes", text: "A real person, in English or Spanish." },
-    { title: "Our developers join right away", text: "Urgent issues go straight to the team that can fix them." },
+    { title: "We escalate your issue immediately", text: "Urgent issues receive priority attention from our technical team." },
     { title: "We keep you updated", text: "You get an update every 15 minutes until it's fixed." },
     { title: "We explain what happened", text: "After the fix, we tell you the cause and what we did about it." },
   ],
@@ -63,6 +63,6 @@ export const urgent: SectionCopy & { steps: readonly Step[] } = {
 
 export const voices: SectionCopy & { quotes: typeof customers.testimonials } = {
   eyebrow: "What customers say",
-  title: { emphasis: "Support", rest: "people talk about" },
+  title: { emphasis: "Trusted", rest: "by the people we serve" },
   quotes: customers.testimonials,
 };
