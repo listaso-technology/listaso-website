@@ -1,0 +1,171 @@
+/*
+ * Pre-sales hero motion graphic (Marketing composition, 18 Nov 2026).
+ * Positions come from the supplied 1920×1080 layout, expressed as % of the
+ * artwork box (photo + overflowing cards). Only opacity and transform
+ * animate. Story, 7.2s loop: a tap on the tablet → the product card's “+”
+ * pulses and the card bumps (the item is added). Cards float gently.
+ */
+
+@layer components {
+  .artwork {
+    --loop: 7200ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 26rem);
+    aspect-ratio: 447 / 450;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 64rem) {
+    .artwork {
+      width: 100%;
+      max-width: 34rem;
+      margin-inline: auto 0;
+    }
+  }
+
+  /* Photo: rounded card with transparent corners baked in. */
+  .photo {
+    position: absolute;
+    top: 0;
+    left: 10.9%;
+    width: 82.1%;
+    height: 100%;
+    animation: photo-in 900ms var(--ease-out) both;
+  }
+
+  .photoImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.28));
+  }
+
+  .card {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .cardInner {
+    position: relative;
+    display: block;
+  }
+
+  .cardImage {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .product {
+    top: 3.2%;
+    left: 0;
+    width: 39.6%;
+    animation:
+      product-in 800ms var(--ease-out) 300ms both,
+      float 6000ms ease-in-out 1100ms infinite alternate;
+  }
+
+  .product .cardInner {
+    transform-origin: 70% 80%;
+    animation: bump var(--loop) var(--ease-out) 1600ms infinite;
+  }
+
+  .catalog {
+    top: 16.9%;
+    left: 66.2%;
+    width: 33.8%;
+    animation:
+      catalog-in 800ms var(--ease-out) 500ms both,
+      float 5000ms ease-in-out 1300ms infinite alternate-reverse;
+  }
+
+  /* “+” control on the product card (74% / 82.7% of the card image). */
+  .addPulse {
+    position: absolute;
+    top: 82.7%;
+    left: 74%;
+    width: 22%;
+    aspect-ratio: 1;
+    border: 2px solid var(--listaso-aqua);
+    border-radius: 50%;
+    opacity: 0;
+    translate: -50% -50%;
+    animation: add-pulse var(--loop) ease-out 1600ms infinite;
+  }
+
+  /* Tap on the orange juice product shown on the tablet screen. */
+  .tap {
+    position: absolute;
+    z-index: 1;
+    top: 49%;
+    left: 39.3%;
+    width: 9%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  .tap > span {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgb(255 255 255 / 0.9);
+    border-radius: 50%;
+    background: rgb(0 189 169 / 0.28);
+    opacity: 0;
+    animation: tap var(--loop) ease-out 1600ms infinite;
+  }
+
+  @keyframes photo-in {
+    from { opacity: 0; transform: translateY(1rem) scale(0.97); }
+  }
+
+  @keyframes product-in {
+    from { opacity: 0; transform: translate(-1.5rem, 0.75rem); }
+  }
+
+  @keyframes catalog-in {
+    from { opacity: 0; transform: translate(1.5rem, -0.5rem); }
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-0.4rem); }
+  }
+
+  @keyframes tap {
+    0% { opacity: 0; transform: scale(0.4); }
+    3% { opacity: 1; }
+    14% { opacity: 0; transform: scale(1.8); }
+    100% { opacity: 0; transform: scale(1.8); }
+  }
+
+  @keyframes add-pulse {
+    0%, 8% { opacity: 0; transform: scale(0.8); }
+    11% { opacity: 1; }
+    24% { opacity: 0; transform: scale(1.6); }
+    100% { opacity: 0; transform: scale(1.6); }
+  }
+
+  @keyframes bump {
+    0%, 9% { transform: none; }
+    13% { transform: scale(1.035); }
+    20%, 100% { transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo, .product, .catalog, .product .cardInner, .addPulse, .tap > span {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tap, .addPulse { display: none; }
+  }
+}

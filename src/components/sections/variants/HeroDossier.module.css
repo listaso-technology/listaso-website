@@ -6,6 +6,12 @@
  * hidden in forced colors.
  */
 
+.compactTitle.compactTitle {
+  font-size: clamp(2.25rem, 4vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
 .watermark {
   position: absolute;
   right: -0.04em;

@@ -1,18 +1,18 @@
+import Image from "next/image";
 import { Icon } from "@/components/icons/Icon";
 import { Container } from "@/components/layout/Container";
 import { TextLink } from "@/components/ui/TextLink";
 import { howItWorks, solutionsAnchor } from "@/content/home/en";
-import { homeWorkflowMedia } from "@/content/media/home";
-import { HomePhoto } from "./HomePhoto";
-import { WorkflowVideo } from "./WorkflowVideo";
+import { homeWorkflowMedia, workflowArtworkSize, type WorkflowArtwork } from "@/content/media/home";
 import { SectionHeader } from "../SectionHeader";
 import styles from "./HowItWorks.module.css";
 
 /**
  * Sales-to-delivery workflow: four steps read as one connected flow. A rail
- * links the step numbers; HomeMotion fills it and syncs the sticky photo and
- * caption on wide screens. Without JavaScript or with reduced motion every
- * step stays fully visible and the rail is drawn complete.
+ * links the step numbers; HomeMotion fills it and crossfades the sticky
+ * Marketing artwork on wide screens. Below 1024px each step shows its own
+ * artwork inline. Without JavaScript or with reduced motion every step stays
+ * fully visible and the rail is drawn complete.
  */
 export function HowItWorks() {
   const stepPhotos = homeWorkflowMedia;
@@ -36,38 +36,10 @@ export function HowItWorks() {
           <div className={styles.visualColumn}>
             <figure data-reveal="media" className={styles.visualFrame}>
               {stepPhotos.map((photo, index) => (
-                <span
-                  key={photo.base}
-                  data-flow-image={index}
-                  className={`${styles.visualImageLayer} pointer-events-none`}
-                >
-                  <HomePhoto
-                    photo={photo}
-                    sizes="(max-width: 1023px) 92vw, 40vw"
-                    className={styles.visualImage}
-                  />
+                <span key={photo.base} data-flow-image={index} className={styles.visualImageLayer}>
+                  <WorkflowPicture art={photo} sizes="(min-width: 1024px) 34vw, 1px" className={styles.visualImage} />
                 </span>
               ))}
-              <WorkflowVideo src={homeWorkflowMedia[1].video} step={1} />
-              <div aria-hidden="true" className={`${styles.visualScrim} pointer-events-none`} />
-
-              <figcaption className={styles.visualCaption}>
-                <span className={styles.visualLabel}>{howItWorks.eyebrow}</span>
-                <span className={styles.captionStage} aria-hidden="true">
-                  {howItWorks.steps.map((step, index) => (
-                    <span key={step.title} data-flow-caption={index} className={styles.captionItem}>
-                      <span className={styles.captionNumber}>{String(index + 1).padStart(2, "0")}</span>
-                      <span>{step.title}</span>
-                    </span>
-                  ))}
-                </span>
-              </figcaption>
-
-              <span aria-hidden="true" className={styles.progressRail}>
-                {howItWorks.steps.map((step, index) => (
-                  <span key={step.title} data-flow-marker={index} className={styles.progressMarker} />
-                ))}
-              </span>
             </figure>
           </div>
 
@@ -87,6 +59,9 @@ export function HowItWorks() {
                     </h3>
                   </div>
                   <p className="max-w-xl text-body text-fg-muted">{step.text}</p>
+                  <div className={styles.chapterMedia}>
+                    <WorkflowPicture art={stepPhotos[index]} sizes="(max-width: 1023px) 18rem, 1px" className={styles.chapterImage} />
+                  </div>
                   <TextLink
                     href={step.link.href}
                     className="w-fit"
@@ -103,5 +78,29 @@ export function HowItWorks() {
         </div>
       </Container>
     </section>
+  );
+}
+
+/** Pre-generated widths for the static export; alpha is preserved in WebP. */
+function WorkflowPicture({ art, sizes, className }: { art: WorkflowArtwork; sizes: string; className: string }) {
+  const { width, height, widths } = workflowArtworkSize;
+
+  return (
+    <picture>
+      <source
+        type="image/webp"
+        srcSet={widths.map((w) => `${art.base}-${w}.webp ${w}w`).join(", ")}
+        sizes={sizes}
+      />
+      <Image
+        src={`${art.base}-720.webp`}
+        width={width}
+        height={height}
+        alt={art.alt}
+        sizes={sizes}
+        loading="lazy"
+        className={className}
+      />
+    </picture>
   );
 }

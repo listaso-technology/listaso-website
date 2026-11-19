@@ -1,9 +1,8 @@
 import { FinalCta } from "@/components/sections/home/FinalCta";
 import { HomeMotion } from "@/components/sections/home/HomeMotion";
 import { AlsoSection, SyncDirections, SystemIndex } from "@/components/sections/integrations/HubSections";
-import { HeroStatement } from "@/components/sections/variants/HeroStatement";
+import { IntegrationsHero } from "@/components/sections/integrations/IntegrationsHero";
 import { Marquee } from "@/components/sections/variants/Marquee";
-import { sectionMedia } from "@/content/media/sections";
 import { hero, metadata as content, systemsSection } from "@/content/integrations/hub";
 import { accountingSystems } from "@/content/products/shared";
 import { productsBridge } from "@/content/integrations/hub";
@@ -17,7 +16,7 @@ export const metadata = pageMetadata(content);
 export default function IntegrationsPage() {
   return (
     <>
-      <HeroStatement content={hero} icon="sync" location="integrations-hero" photo={sectionMedia.accountingDesk} />
+      <IntegrationsHero content={hero} />
       <SyncDirections />
       <Marquee
         items={accountingSystems.map((system) => ({ label: system.label }))}

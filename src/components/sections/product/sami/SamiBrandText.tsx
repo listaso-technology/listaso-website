@@ -1,11 +1,11 @@
-/** Apply the SAMI wordmark styling inside otherwise plain editorial copy. */
+/** Apply the Sami wordmark casing and styling inside editorial copy. */
 export function SamiBrandText({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(SAMI AI Assistant|SAMI)/g).map((part, index) =>
-        part === "SAMI" || part === "SAMI AI Assistant" ? (
+      {text.split(/(Sami AI Assistant|SAMI AI Assistant|Sami|SAMI)/g).map((part, index) =>
+        /^(?:SAMI|Sami)(?: AI Assistant)?$/.test(part) ? (
           <span className="samiBrandName" key={`${part}-${index}`}>
-            {part}
+            {part.replace(/^SAMI/, "Sami")}
           </span>
         ) : (
           part

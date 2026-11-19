@@ -32,8 +32,8 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-2 border-[var(--listaso-cta-border)] bg-[linear-gradient(90deg,var(--listaso-cta-start),var(--listaso-cta-end))] " +
-    "font-extrabold italic text-[var(--listaso-cta-text)] shadow-[var(--listaso-cta-shadow)] " +
+    "border-2 border-[var(--listaso-cta-border)] [background:var(--listaso-cta-background,linear-gradient(90deg,var(--listaso-cta-start),var(--listaso-cta-end)))] " +
+    "font-extrabold [font-style:var(--listaso-cta-font-style,italic)] [text-shadow:var(--listaso-cta-text-shadow,none)] text-[var(--listaso-cta-text)] shadow-[var(--listaso-cta-shadow)] " +
     "hover:brightness-95 disabled:hover:brightness-100 " +
     "forced-colors:border-[ButtonText] forced-colors:bg-[ButtonFace] forced-colors:text-[ButtonText] forced-colors:shadow-none",
   secondary:

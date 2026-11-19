@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./HomeHeroArtwork.module.css";
+import { HomeHeroConnections } from "./HomeHeroConnections";
 
 /** Decorative composition supplied by Marketing; sample interface values are not page copy. */
 export function HomeHeroArtwork() {
@@ -11,32 +12,12 @@ export function HomeHeroArtwork() {
           alt=""
           fill
           preload
-          sizes="(max-width: 639px) calc((100vw - 2rem) * 0.86), (max-width: 1023px) 34rem, 42vw"
+          sizes="(max-width: 639px) calc((100vw - 2rem) * 0.86), (max-width: 1023px) 28rem, 42vw"
           className={styles.photo}
         />
       </div>
 
-      <Image
-        src="/images/home/hero/connector.svg"
-        alt=""
-        width={104}
-        height={120}
-        className={`${styles.connector} ${styles.connectorTop}`}
-      />
-      <Image
-        src="/images/home/hero/connector.svg"
-        alt=""
-        width={104}
-        height={120}
-        className={`${styles.connector} ${styles.connectorMiddle}`}
-      />
-      <Image
-        src="/images/home/hero/connector.svg"
-        alt=""
-        width={104}
-        height={120}
-        className={`${styles.connector} ${styles.connectorBottom}`}
-      />
+      <HomeHeroConnections />
 
       <Image
         src="/images/home/hero/route-load.svg"

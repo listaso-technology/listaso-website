@@ -20,6 +20,112 @@ export type PhotoSlot = {
   designBrief: string;
 };
 
+/** Licensed stock photo used in the Products hub; source and license stay auditable. */
+export type EnvatoPhotoSlot = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  envatoUrl: string;
+  itemId: string;
+  photographer: string;
+  downloadedOn: string;
+  license: "Envato Elements Lifetime Commercial License";
+  status: "placeholder" | "licensed";
+  designBrief: string;
+};
+
+export const productsHubMedia = {
+  inventoryScanner: {
+    src: "/images/products/hub/warehouse-inventory-envato.webp",
+    width: 1200,
+    height: 800,
+    alt: "Warehouse worker scanning a pallet with a barcode reader",
+    envatoUrl: "https://app.envato.com/search/photos/5b5281f6-1094-470f-941c-223e01340e80",
+    itemId: "5b5281f6-1094-470f-941c-223e01340e80",
+    photographer: "eakkachaih",
+    downloadedOn: "2026-11-17",
+    license: "Envato Elements Lifetime Commercial License",
+    status: "placeholder",
+    designBrief:
+      "Generic warehouse staff scanning inventory; stock photography, not a Listaso customer or employee.",
+  } satisfies EnvatoPhotoSlot,
+};
+
+/**
+ * “Explore Listaso” previews on /products/ (DEC-028): one Envato photo per
+ * product, unique on the site, pre-cropped to the 8:5 desktop frame
+ * (1200×750 WebP); the 4:3 mobile frame trims the sides. Masters live in
+ * `assets/media/masters/envato/products/explorer/`.
+ */
+function explorerPhoto(name: string, itemId: string, photographer: string, alt: string, designBrief: string): EnvatoPhotoSlot {
+  return {
+    src: `/images/products/hub/explorer/${name}.webp`,
+    width: 1200,
+    height: 750,
+    alt,
+    envatoUrl: `https://app.envato.com/photos/${itemId}`,
+    itemId,
+    photographer,
+    downloadedOn: "2026-11-18",
+    license: "Envato Elements Lifetime Commercial License",
+    status: "licensed",
+    designBrief,
+  };
+}
+
+export const productsExplorerMedia = {
+  preSales: explorerPhoto(
+    "pre-sales-rep-taking-order-tablet-store-counter",
+    "9bc2dc46-d102-4daf-8b42-0648eb85cb68",
+    "YuriArcursPeopleimages",
+    "A sales rep takes an order on a tablet with a store owner at her shop counter",
+    "Field sales visit: rep and store owner building an order on a tablet.",
+  ),
+  directSales: explorerPhoto(
+    "direct-sales-driver-checking-van-inventory-handheld",
+    "547e505d-d246-46a6-8d23-ced5c1984034",
+    "YuriArcursPeopleimages",
+    "A route driver checks the stock loaded in his van on a handheld device before a store stop",
+    "Direct store delivery: driver selling and invoicing from the truck inventory.",
+  ),
+  delivery: explorerPhoto(
+    "delivery-driver-confirming-route-by-van",
+    "b9383716-fdc9-4a78-a839-81ee88948599",
+    "prathanchorruangsak",
+    "A delivery driver confirms the next stop on a handheld device beside his loaded van",
+    "Route delivery: driver confirming stops next to the van.",
+  ),
+  backOffice: explorerPhoto(
+    "back-office-team-reviewing-operations-computer",
+    "738dea87-ffe0-4947-9ecc-b11102da3c44",
+    "bernardbodo",
+    "An office team reviews daily operations together at a computer",
+    "Back office: team managing orders, routes and reports from one screen.",
+  ),
+  b2bEcommerce: explorerPhoto(
+    "b2b-ecommerce-cafe-owner-ordering-online-laptop",
+    "f8338cbc-8cbb-4fa9-a8ec-6015018dbf61",
+    "Iakobchuk",
+    "A café owner places a supply order online from a laptop at his counter",
+    "Customer self-service: business buyer ordering online at any time.",
+  ),
+  forms: explorerPhoto(
+    "forms-merchandiser-photographing-produce-shelf",
+    "cf23add0-fb77-467b-8cca-93a917e89d01",
+    "DragonImages",
+    "A merchandiser photographs a fresh produce aisle with a smartphone during a store check",
+    "Forms and surveys: shelf photo captured during a store visit.",
+  ),
+  customDevelopment: explorerPhoto(
+    "custom-development-developers-reviewing-code",
+    "90966297-e58f-421a-b9ca-e50786b74669",
+    "Pressmaster",
+    "Two developers review code together on a desktop monitor",
+    "Custom development: team building reports and features.",
+  ),
+} as const;
+
 const downloadedOn = "2026-10-12";
 
 export const productMedia = {

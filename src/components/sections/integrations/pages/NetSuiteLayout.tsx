@@ -12,12 +12,12 @@ import type { SystemLayoutProps } from "../SystemPage";
  * ledger joined by a sync seam), the sync bridge between the two pillars, and
  * the features as tabs.
  */
-export function NetSuiteLayout({ system, photo }: SystemLayoutProps) {
+export function NetSuiteLayout({ system }: SystemLayoutProps) {
   const features = systemPageCopy.features(system.name);
 
   return (
     <>
-      <NetSuiteHero system={system} photo={photo} />
+      <NetSuiteHero system={system} />
       <SyncBridge system={system} />
       <ProductSection labelledBy="features-title" tone="alt">
         <Container width="wide" className="flex flex-col gap-10">

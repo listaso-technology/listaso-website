@@ -1,0 +1,192 @@
+/*
+ * Direct Store Delivery hero motion graphic (Marketing composition,
+ * 18 Nov 2026). Positions come from the supplied 1920×1080 layout, as % of
+ * the artwork box (photo + overflowing card). Only opacity and transform
+ * animate. Story, 7.2s loop: tap on the phone (0%) → “Tax 15%” glows (10%)
+ * → receipt shine runs down the printer's paper (20–40%) → the customer
+ * card pulses a confirmation (45%).
+ */
+
+@layer components {
+  .artwork {
+    --loop: 7200ms;
+    --start: 1600ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 30rem);
+    aspect-ratio: 473 / 441;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 64rem) {
+    .artwork {
+      width: 100%;
+      max-width: 36rem;
+      margin-inline: auto 0;
+    }
+  }
+
+  .photo {
+    position: absolute;
+    top: 0;
+    left: 24%;
+    width: 76%;
+    height: 100%;
+    animation: photo-in 900ms var(--ease-out) both;
+  }
+
+  .photoImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.3));
+  }
+
+  .card {
+    position: absolute;
+    z-index: 3;
+    top: 6.4%;
+    left: 0;
+    width: 62.6%;
+    pointer-events: none;
+    user-select: none;
+    animation:
+      card-in 800ms var(--ease-out) 350ms both,
+      float 6000ms ease-in-out 1150ms infinite alternate;
+  }
+
+  .cardInner {
+    position: relative;
+    display: block;
+  }
+
+  .cardImage {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Soft aqua ring over the card body (rect 21..830 × 21..193 of 852×214). */
+  .cardCheck {
+    position: absolute;
+    inset: 9.8% 2.6% 9.8% 2.5%;
+    border: 2px solid var(--listaso-aqua);
+    border-radius: 0.9rem;
+    opacity: 0;
+    animation: card-confirm var(--loop) ease-out var(--start) infinite;
+  }
+
+  /* Tap on the phone screen. */
+  .tap {
+    position: absolute;
+    z-index: 2;
+    top: 49.9%;
+    left: 67.9%;
+    width: 7%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+
+  .tap > span {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgb(255 255 255 / 0.9);
+    border-radius: 50%;
+    background: rgb(0 189 169 / 0.3);
+    opacity: 0;
+    animation: tap var(--loop) ease-out var(--start) infinite;
+  }
+
+  /* Glow around the “Tax 15%” tag baked into the photo. */
+  .taxGlow {
+    position: absolute;
+    z-index: 2;
+    top: 36.7%;
+    left: 55.3%;
+    width: 17.5%;
+    height: 7%;
+    border: 2px solid var(--listaso-aqua);
+    border-radius: 999px;
+    box-shadow: 0 0 1.25rem rgb(0 189 169 / 0.55);
+    opacity: 0;
+    translate: -50% -50%;
+    animation: tax var(--loop) ease-out var(--start) infinite;
+  }
+
+  /* Printing shine over the receipt paper. */
+  .receipt {
+    position: absolute;
+    z-index: 2;
+    top: 73.8%;
+    left: 76.6%;
+    width: 5.8%;
+    height: 14.9%;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .receipt > span {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 35%;
+    background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.85), transparent);
+    opacity: 0;
+    transform: translateY(-100%);
+    animation: print var(--loop) linear var(--start) infinite;
+  }
+
+  @keyframes photo-in {
+    from { opacity: 0; transform: translateY(1rem) scale(0.97); }
+  }
+
+  @keyframes card-in {
+    from { opacity: 0; transform: translate(-1.5rem, 0.5rem); }
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-0.4rem); }
+  }
+
+  @keyframes tap {
+    0% { opacity: 0; transform: scale(0.4); }
+    3% { opacity: 1; }
+    13% { opacity: 0; transform: scale(1.8); }
+    100% { opacity: 0; transform: scale(1.8); }
+  }
+
+  @keyframes tax {
+    0%, 8% { opacity: 0; transform: scale(0.96); }
+    12% { opacity: 1; transform: scale(1.04); }
+    22% { opacity: 0.85; transform: scale(1); }
+    30%, 100% { opacity: 0; transform: scale(1); }
+  }
+
+  @keyframes print {
+    0%, 18% { opacity: 0; transform: translateY(-100%); }
+    20% { opacity: 1; }
+    38% { opacity: 1; transform: translateY(290%); }
+    40%, 100% { opacity: 0; transform: translateY(290%); }
+  }
+
+  @keyframes card-confirm {
+    0%, 42% { opacity: 0; transform: scale(1); }
+    46% { opacity: 1; }
+    58% { opacity: 0; transform: scale(1.03); }
+    100% { opacity: 0; transform: scale(1.03); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo, .card, .cardCheck, .tap > span, .taxGlow, .receipt > span {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tap, .taxGlow, .receipt, .cardCheck { display: none; }
+  }
+}

@@ -1,0 +1,109 @@
+/*
+ * Sami logo formation, timed on the official animated logo (brand kit,
+ * 18 Nov 2026): dots gather 0.2–0.9 s (gradient, ~80 ms apart), leaf and
+ * white dots 0.95–1.15 s, isotype slides left and the wordmark sweeps
+ * 1.4–2.15 s. Curves: ease-out cubic-bezier(.2,.8,.2,1); light bounce on the
+ * leaf. Opacity, uniform scale, translate and a clip sweep only; the final
+ * frame is the untouched artwork. Clear space and sizing follow SamiLogo.
+ */
+@layer components {
+  .clearSpace {
+    display: inline-flex;
+    flex: none;
+    box-sizing: content-box;
+    padding: calc(var(--sami-logo-height, 2rem) * 0.0875);
+    line-height: 0;
+  }
+
+  .art {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: var(--sami-logo-height, 2rem);
+    aspect-ratio: 380 / 120;
+    overflow: visible;
+  }
+
+  /* Gradient copy of the dots: only visible while the S gathers. */
+  .gather {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .group {
+      animation: sami-slide 750ms cubic-bezier(0.2, 0.8, 0.2, 1) 1.4s both;
+    }
+
+    .gather {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation:
+        sami-gather-in 300ms cubic-bezier(0.34, 1.4, 0.64, 1) both,
+        sami-gather-out 200ms linear 1s forwards;
+      animation-delay: calc(200ms + var(--i) * 80ms), 1s;
+    }
+
+    .leaf {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sami-leaf 220ms cubic-bezier(0.34, 1.4, 0.64, 1) 950ms both;
+    }
+
+    .dot {
+      animation: sami-fade-in 200ms linear 1s both;
+    }
+
+    .wordmark {
+      animation: sami-wordmark 650ms cubic-bezier(0.2, 0.8, 0.2, 1) 1.5s both;
+    }
+  }
+
+  @keyframes sami-slide {
+    from {
+      translate: 130px 0;
+    }
+  }
+
+  @keyframes sami-gather-in {
+    from {
+      opacity: 0;
+      scale: 0.3;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @keyframes sami-gather-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sami-leaf {
+    from {
+      opacity: 0;
+      scale: 0.85;
+    }
+  }
+
+  @keyframes sami-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Slightly larger than the glyph box so the end frame never trims it. */
+  @keyframes sami-wordmark {
+    from {
+      clip-path: inset(-5% 100% -5% -2%);
+    }
+    to {
+      clip-path: inset(-5% -2% -5% -2%);
+    }
+  }
+}

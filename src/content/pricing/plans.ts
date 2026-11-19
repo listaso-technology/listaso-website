@@ -163,7 +163,7 @@ export const faq: SectionCopy & { items: readonly { question: string; answer: st
     },
     {
       question: "Can I try it before I pay?",
-      answer: "Book a free demo to see how Listaso fits your operation. SAMI plans also include a 14-day free trial.",
+      answer: "Book a free demo to see how Listaso fits your operation. Sami plans also include a 14-day free trial.",
     },
     {
       question: "Which accounting systems do you work with?",

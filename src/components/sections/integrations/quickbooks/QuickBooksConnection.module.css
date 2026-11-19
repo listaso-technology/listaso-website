@@ -1,0 +1,68 @@
+/* Responsive, isolated geometry and stable GSAP targets. */
+@layer components {
+  .connection { width: 100%; padding-bottom: 0.25rem; }
+  .diagram { position: relative; width: 100%; aspect-ratio: 32 / 11; }
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .wire, .wireGlow, .arrow { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+  .wire { stroke: var(--listaso-link-on-band); stroke-width: 1.5; opacity: 0.8; }
+  .wireGlow { stroke: var(--listaso-link-on-band); stroke-width: 7; opacity: 0.09; }
+  .arrow { stroke: var(--listaso-white); stroke-width: 1.5; opacity: 0.8; }
+  .particle { fill: var(--listaso-blue); stroke: var(--listaso-white); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .brand { position: absolute; top: 50%; display: grid; justify-items: center; transform: translate(-50%, -50%); }
+  .listaso { left: 17.1875%; }
+  .quickbooks { left: 82.8125%; }
+  .tile { display: grid; place-items: center; width: clamp(4.5rem, 7.5vw, 6.75rem); aspect-ratio: 1; border: 2px solid var(--listaso-link-on-band); border-radius: 24%; background: var(--listaso-white); box-shadow: 0 0 0 6px color-mix(in srgb, var(--listaso-link-on-band) 10%, transparent); }
+  .quickbooks .tile { border-radius: 50%; }
+  .listasoLogo { width: 90%; height: 90%; object-fit: contain; }
+  .qbLogo { width: 100%; height: 100%; object-fit: contain; }
+  .brandName { position: absolute; top: calc(100% + 0.65rem); color: var(--listaso-white); font-size: 0.9rem; font-weight: 700; }
+  .control { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin: 0.25rem auto 0; padding: 0.5rem 0.75rem; border: 1px solid var(--listaso-border-control); border-radius: 999px; background: var(--listaso-surface-band); color: var(--listaso-text-on-band-muted); font-size: 0.75rem; cursor: pointer; }
+  .control:focus-visible { outline: 3px solid var(--listaso-link-on-band); outline-offset: 3px; }
+  .ports { fill: var(--listaso-surface-band); stroke: var(--listaso-link-on-band); stroke-width: 1.5; opacity: 0.65; }
+  .ports path { fill: none; stroke-dasharray: 6 5; }
+  .connection[data-connection-style="sage"] .tile { border-radius: var(--listaso-radius-md); }
+  .connection[data-connection-style="sage"] .wire { stroke-dasharray: 3 5; opacity: 0.65; }
+  .connection[data-connection-style="sage"] .particle { fill: var(--listaso-link-on-band); }
+  .connection[data-connection-style="sage"] .brandName { padding-inline: 0.6rem; border-inline: 1px solid var(--listaso-link-on-band); }
+  .handshake { fill: var(--listaso-surface-band); stroke: var(--listaso-link-on-band); stroke-width: 1.5; }
+  .handshakeLines { fill: none; stroke: var(--listaso-white); stroke-width: 1; }
+  .connection[data-connection-style="acumatica"] { padding-bottom: 1.5rem; }
+  .connection[data-connection-style="acumatica"] .wire { stroke-width: 2; }
+  .connection[data-connection-style="acumatica"] .particle { fill: var(--listaso-link-on-band); }
+  .connection[data-connection-style="sap"] { padding-bottom: 1.5rem; }
+  .connection[data-connection-style="sap"] .tile { border-radius: var(--listaso-radius-sm); box-shadow: 0 0 0 5px color-mix(in srgb, var(--listaso-blue) 15%, transparent); }
+  .connection[data-connection-style="sap"] .wire { stroke-dasharray: 10 6; stroke-width: 2; }
+  .connection[data-connection-style="sap"] .particle { fill: var(--listaso-link-on-band); stroke-width: 0.7; }
+  .connection[data-connection-style="sap"] .brandName { letter-spacing: 0.06em; }
+  .sapMarkers { fill: none; stroke: var(--listaso-link-on-band); stroke-width: 1.5; opacity: 0.65; }
+  .connection[data-connection-style="netsuite"] { padding-bottom: 1.5rem; }
+  .connection[data-connection-style="netsuite"] .tile { border-radius: var(--listaso-radius-md); }
+  .connection[data-connection-style="netsuite"] .wire { opacity: .5; }
+  .connection[data-connection-style="netsuite"] .qbLogo { width: 92%; height: 92%; }
+  .document rect { fill: var(--listaso-white); stroke: var(--listaso-link-on-band); stroke-width: 1.5; }
+  .document path { fill: none; stroke: var(--listaso-surface-band); stroke-width: 1; }
+  .relay circle { fill: var(--listaso-surface-band); stroke: var(--listaso-link-on-band); stroke-width: 1.5; }
+  .relay path { fill: none; stroke: var(--listaso-white); stroke-width: 1.5; stroke-linejoin: round; }
+  .connection[data-connection-style="zoho"] { padding-bottom: 1.5rem; }
+  .connection[data-connection-style="zoho"] .tile { border-radius: 28%; }
+  .connection[data-connection-style="zoho"] .qbLogo { width: 82%; height: 82%; }
+  .connection[data-connection-style="zoho"] .wire { opacity: .65; stroke-width: 2; }
+  .record rect { fill: var(--listaso-link-on-band); stroke: var(--listaso-white); stroke-width: 1; }
+  .record path { fill: none; stroke: var(--listaso-surface-band); stroke-width: 1.5; stroke-linecap: round; }
+  .workflow { fill: none; stroke: var(--listaso-link-on-band); stroke-width: 1; opacity: .6; }
+  .workflow rect { fill: var(--listaso-surface-band); }
+  @media (max-width: 39.99rem) {
+    .diagram { aspect-ratio: 2.3; }
+    .tile { width: clamp(3.75rem, 18vw, 4.75rem); }
+    .brandName { font-size: 0.8rem; }
+    .control { margin-top: 0.75rem; }
+    .wireGlow { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .control { display: none; } }
+  @media (forced-colors: active) {
+    .tile, .control { border: 1px solid CanvasText; }
+    .wire, .arrow, .ports { stroke: CanvasText; }
+    .wireGlow { display: none; }
+    .particle { fill: Highlight; stroke: CanvasText; }
+  }
+}

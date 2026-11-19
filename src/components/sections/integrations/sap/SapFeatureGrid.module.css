@@ -15,6 +15,8 @@
     gap: 2rem;
   }
 
+  .compactLayout { gap: 2rem; }
+
   .photo {
     max-height: 22rem;
   }

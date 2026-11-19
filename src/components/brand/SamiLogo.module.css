@@ -1,0 +1,22 @@
+/*
+ * SAMI logo clear space (manual v1.0, p. 5): 0.25 H on all four sides, where H
+ * is the isotype height (94 of the 120 viewBox units). The exports already
+ * carry a 13-unit margin (0.138 H), so the wrapper adds the remaining
+ * 10.5 units: 0.0875 of the rendered box height.
+ */
+@layer components {
+  .clearSpace {
+    display: inline-flex;
+    flex: none;
+    box-sizing: content-box;
+    padding: calc(var(--sami-logo-height, 2rem) * 0.0875);
+    line-height: 0;
+  }
+
+  .art {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: var(--sami-logo-height, 2rem);
+  }
+}

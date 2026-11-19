@@ -3,11 +3,10 @@ import { HomeMotion } from "@/components/sections/home/HomeMotion";
 import { DriversSection } from "@/components/sections/product/direct-sales/DriversSection";
 import { ConnectedSolutions } from "@/components/sections/product/direct-sales/ConnectedSolutions";
 import { FeatureCategories } from "@/components/sections/product/direct-sales/FeatureCategories";
-import { TruckStockPanel } from "@/components/sections/product/direct-sales/DsdHeroMedia";
+import { DsdHeroArtwork } from "@/components/sections/product/direct-sales/DsdHeroArtwork";
 import { IntegrationsBand } from "@/components/sections/product/IntegrationsBand";
 import { HeroStatement } from "@/components/sections/variants/HeroStatement";
 import { NextPage } from "@/components/sections/variants/NextPage";
-import { sectionMedia } from "@/content/media/sections";
 import { featureCategories, features, hardware, hero, metadata as content } from "@/content/products/direct-sales";
 import { HardwareSection } from "@/components/sections/product/direct-sales/HardwareSection";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -22,8 +21,7 @@ export default function DirectSalesPage() {
         content={hero}
         icon="truck"
         location="direct-sales-hero"
-        photo={sectionMedia.truckMountain}
-        overlay={<TruckStockPanel />}
+        media={<DsdHeroArtwork />}
       />
       <FeatureCategories section={features} categories={featureCategories} />
       <DriversSection />

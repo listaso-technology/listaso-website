@@ -1,14 +1,13 @@
 import { FinalCta } from "@/components/sections/home/FinalCta";
 import { HomeMotion } from "@/components/sections/home/HomeMotion";
-import { StopPanel } from "@/components/sections/product/delivery/DeliveryHeroMedia";
+import { DeliveryHeroArtwork } from "@/components/sections/product/delivery/DeliveryHeroArtwork";
 import { WhyItMatters } from "@/components/sections/product/delivery/WhyItMatters";
 import { IntegrationsBand } from "@/components/sections/product/IntegrationsBand";
 import { RelatedProducts } from "@/components/sections/product/RelatedProducts";
 import { FeatureIndex } from "@/components/sections/variants/FeatureIndex";
 import { HeroEditorial } from "@/components/sections/variants/HeroEditorial";
 import { NextPage } from "@/components/sections/variants/NextPage";
-import { productMedia } from "@/content/media/products";
-import { magnificMedia } from "@/content/media/magnific";
+import { deliveryFeaturesClip } from "@/content/media/delivery";
 import { features, hero, metadata as content, related } from "@/content/products/delivery";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -22,10 +21,9 @@ export default function DeliveryPage() {
         content={hero}
         icon="delivery"
         location="delivery-hero"
-        photo={productMedia.deliveryHandTruck}
-        overlay={<StopPanel />}
+        media={<DeliveryHeroArtwork />}
       />
-      <FeatureIndex id="features-title" section={features} photo={magnificMedia.vanBoxes} />
+      <FeatureIndex id="features-title" section={features} photo={deliveryFeaturesClip} />
       <WhyItMatters />
       <RelatedProducts products={related} />
       <IntegrationsBand />

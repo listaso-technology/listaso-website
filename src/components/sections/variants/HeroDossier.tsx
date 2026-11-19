@@ -16,6 +16,10 @@ type HeroDossierProps = {
   /** Actions under the lead. */
   actions?: ReactNode;
   trail?: readonly BreadcrumbLink[];
+  /** Compact editorial rhythm; opt-in for a paired copy/animation hero. */
+  compact?: boolean;
+  /** Supporting details below the copy in the left column. */
+  details?: ReactNode;
 };
 
 /**
@@ -51,25 +55,25 @@ export function HeroEmblem({ className }: { className?: string }) {
  * as an outlined watermark. The right column holds a photo, fact box or
  * contact block, or the brand emblem when the page has none.
  */
-export function HeroDossier({ content, aside, actions, trail }: HeroDossierProps) {
+export function HeroDossier({ content, aside, actions, trail, compact = false, details }: HeroDossierProps) {
   return (
     <GridPattern
       as="section"
       aria-labelledby="hero-title"
       data-story-section
-      className="border-b border-line-subtle pt-12 pb-16 lg:pt-16 lg:pb-24"
+      className={cx("border-b border-line-subtle", compact ? "py-8 lg:py-12" : "pt-12 pb-16 lg:pt-16 lg:pb-24")}
     >
       <span aria-hidden="true" className={styles.watermark}>
         {content.eyebrow}
       </span>
-      <Container width="wide" className="flex flex-col gap-10">
+      <Container width="wide" className={cx("flex flex-col", compact ? "gap-6 lg:gap-8" : "gap-10")}>
         <Breadcrumbs current={content.breadcrumb} trail={trail} />
-        <div className={cx("grid gap-12 lg:grid-cols-12 lg:gap-16", aside ? "lg:items-end" : "lg:items-center")}>
-          <div data-reveal="group" className="flex min-w-0 flex-col gap-6 lg:col-span-7">
+        <div className={cx("grid lg:grid-cols-12", compact ? "items-center gap-8 lg:gap-10" : "gap-12 lg:gap-16", compact || !aside ? "lg:items-center" : "lg:items-end")}>
+          <div data-reveal="group" className={cx("flex min-w-0 flex-col", compact ? "gap-4 lg:col-span-6" : "gap-6 lg:col-span-7")}>
             <p data-reveal-item className={cx(dossier.bracket, "text-eyebrow font-bold uppercase text-fg-accent")}>
               {content.eyebrow}
             </p>
-            <h1 id="hero-title" data-reveal="mask" className={cx(dossier.display, "overflow-hidden font-bold text-balance text-fg-heading")}>
+            <h1 id="hero-title" data-reveal="mask" className={cx(dossier.display, "overflow-hidden font-bold text-balance text-fg-heading", compact && styles.compactTitle)}>
               <span data-reveal-content className="block">
                 <Signature text={content.title} />
               </span>
@@ -82,8 +86,9 @@ export function HeroDossier({ content, aside, actions, trail }: HeroDossierProps
                 {actions}
               </div>
             ) : null}
+            {details}
           </div>
-          <div className="min-w-0 lg:col-span-5">
+          <div className={cx("min-w-0", compact ? "lg:col-span-6" : "lg:col-span-5")}>
             {aside ?? <HeroEmblem className="max-w-[14rem] sm:max-w-[20rem] lg:max-w-none" />}
           </div>
         </div>

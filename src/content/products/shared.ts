@@ -37,7 +37,7 @@ export const productCatalog = {
   },
   "direct-sales": {
     href: "/direct-sales/",
-    name: "Direct store delivery",
+    name: "Direct Store Delivery",
     summary: "Sell, invoice and collect right from the truck.",
     icon: "truck",
   },
@@ -55,7 +55,7 @@ export const productCatalog = {
   },
   "back-office": {
     href: "/back-office/",
-    name: "Back Office",
+    name: "BackOffice",
     summary: "Customers, prices, orders and reports in one place.",
     icon: "analytics",
   },
@@ -67,19 +67,19 @@ export const productCatalog = {
   },
   forms: {
     href: "/forms/",
-    name: "Forms and surveys",
+    name: "Forms and Surveys",
     summary: "Shelf photos, checklists and signatures at every visit.",
     icon: "forms",
   },
   sami: {
     href: "/sami/",
-    name: "SAMI",
+    name: "Sami",
     summary: "Ask your business anything and get answers in seconds.",
     icon: "ai",
   },
   "custom-development": {
     href: "/custom-development/",
-    name: "Custom development",
+    name: "Custom Development",
     summary: "Reports and features built for your operation.",
     icon: "report",
   },

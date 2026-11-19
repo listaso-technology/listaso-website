@@ -1,8 +1,9 @@
-import { BrandAsset } from "@/components/brand/BrandAsset";
+import Image from "next/image";
 import { Icon } from "@/components/icons/Icon";
-import { quickBooksCertified, systemPageCopy, type IntegrationSystem } from "@/content/integrations/systems";
+import { quickBooksCertified, quickBooksCredential, systemPageCopy, type IntegrationSystem } from "@/content/integrations/systems";
 import { QuickBooksRatingChip } from "../SystemExtras";
 import { Direction } from "../SyncTable";
+import { QuickBooksConnection } from "./QuickBooksConnection";
 import styles from "./QuickBooksHeroMedia.module.css";
 
 /** Short rows read better in the hero; the full list is in the sync section. */
@@ -10,11 +11,8 @@ const HERO_ROW_LIMIT = 5;
 const HERO_ROW_MAX_LENGTH = 48;
 
 /**
- * QuickBooks hero composition: Listaso and QuickBooks joined by a sync bar
- * (a pulse travels it a few times), the sync card with the first short rows
- * of the table, the two certified editions and the App Store rating. Product
- * UI stays light over the brand band; QuickBooks is named as text (no logo).
- * Motion is finite; static with reduced motion.
+ * Server-rendered preview and credential. Only the logo connection requires
+ * browser animation; approved sync rows, editions and rating stay in HTML.
  */
 export function QuickBooksHeroMedia({ system }: { system: IntegrationSystem }) {
   const rows = system.sync.filter((row) => row.item.length <= HERO_ROW_MAX_LENGTH).slice(0, HERO_ROW_LIMIT);
@@ -28,45 +26,48 @@ export function QuickBooksHeroMedia({ system }: { system: IntegrationSystem }) {
       </svg>
       <span aria-hidden="true" className={styles.glow} />
 
-      <div role="img" aria-label={systemPageCopy.exampleLabel(system.name)} data-theme="light" className={styles.card}>
-        <span aria-hidden="true" className={styles.bridge}>
-          <span className={styles.tile}>
-            <BrandAsset id="listaso-symbol-multicolor" height={40} alt="" />
-          </span>
-          <span className={styles.wire}>
-            <span className={styles.pulse} />
-            <span className={styles.hub}><Icon name="sync" size={20} /></span>
-          </span>
-          <span className={styles.systemTile}>{system.name}</span>
-        </span>
+      <QuickBooksConnection label={systemPageCopy.exampleLabel(system.name)} />
 
-        <span aria-hidden="true" className={styles.head}>
-          <span className={styles.headTitle}>{systemPageCopy.exampleTitle}</span>
-          <span className={styles.status}>
-            <Icon name="check" size={16} />
-            {systemPageCopy.exampleStatus}
-          </span>
-        </span>
-
-        <span aria-hidden="true" className={styles.rows}>
-          {rows.map((row, index) => (
-            <span key={row.item} className={styles.row} style={{ animationDelay: `${700 + index * 110}ms` }}>
-              <span className={styles.rowDot} />
-              <span className={styles.rowItem}>{row.item}</span>
-              <span className={styles.rowDirection}>
-                <Direction direction={row.direction} name={system.name} />
-              </span>
+      <div className={styles.details}>
+        <div aria-label={systemPageCopy.exampleLabel(system.name)} data-theme="light" className={styles.card}>
+          <span className={styles.head}>
+            <span className={styles.headTitle}>{systemPageCopy.exampleTitle}</span>
+            <span className={styles.status}>
+              <Icon name="check" size={16} />
+              {systemPageCopy.exampleStatus}
             </span>
-          ))}
-        </span>
-      </div>
+          </span>
 
-      <div aria-hidden="true" data-theme="light" className={styles.editions}>
+          <span className={styles.rows}>
+            {rows.map((row) => (
+              <span key={row.item} className={styles.row}>
+                <span className={styles.rowDot} />
+                <span className={styles.rowItem}>{row.item}</span>
+                <span className={styles.rowDirection}>
+                  <Direction direction={row.direction} name={system.name} />
+                </span>
+              </span>
+            ))}
+          </span>
+        </div>
+
+        <div data-theme="light" className={styles.credential}>
+          <Image src={quickBooksCredential.image} alt="" width={quickBooksCredential.width} height={quickBooksCredential.height} className={styles.credentialImage} />
+          <div className={styles.credentialCopy}>
+            <p className={styles.credentialEdition}>{quickBooksCredential.edition}</p>
+            <p className={styles.credentialTitle}>{quickBooksCredential.title}</p>
+            <a href="#certified-title" className={styles.credentialLink}>{quickBooksCertified.eyebrow} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+      </div>
+      <div data-theme="light" className={styles.editions}>
         {quickBooksCertified.listings.map((listing) => (
-          <span key={listing.href} className={styles.edition}>
+          <a key={listing.href} href={listing.href} target="_blank" rel="noopener noreferrer" className={styles.edition} data-analytics-event="external_appstore_click" data-analytics-label={listing.label}>
             <Icon name="success" size={16} />
             {listing.label}
-          </span>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         ))}
       </div>
 

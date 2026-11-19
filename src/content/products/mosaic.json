@@ -1,0 +1,69 @@
+{
+  "aspectRatio": "1196 / 861",
+  "centerTitle": {
+    "firstLine": "ONE CONNECTED",
+    "emphasis": "SYSTEMS"
+  },
+  "centerFrame": {
+    "left": 31.61,
+    "top": 35.42,
+    "width": 41.47,
+    "height": 27.06
+  },
+  "tiles": [
+    {
+      "id": "sales",
+      "label": "SALES",
+      "product": "pre-sales",
+      "image": "/images/products/hub/tiles/sales.webp",
+      "imageSize": [244, 477],
+      "frame": { "left": 9.45, "top": 7.08, "width": 20.4, "height": 55.4 },
+      "badge": { "left": 1.67, "top": 2.44, "width": 18.98, "height": 4.41 }
+    },
+    {
+      "id": "inventory",
+      "label": "INVENTORY",
+      "product": "inventory",
+      "image": "/images/products/hub/tiles/inventory.webp",
+      "imageSize": [242, 224],
+      "frame": { "left": 31.61, "top": 7.08, "width": 20.23, "height": 26.02 },
+      "badge": { "left": 32.19, "top": 2.44, "width": 18.98, "height": 4.41 }
+    },
+    {
+      "id": "delivery",
+      "label": "DELIVERY",
+      "product": "delivery",
+      "image": "/images/products/hub/tiles/delivery.webp",
+      "imageSize": [502, 224],
+      "frame": { "left": 53.51, "top": 7.08, "width": 41.97, "height": 26.02 },
+      "badge": { "left": 72.16, "top": 2.44, "width": 19.06, "height": 4.41 }
+    },
+    {
+      "id": "b2b-ecommerce",
+      "label": "B2B ECOMMERCE",
+      "product": "b2b-ecommerce",
+      "image": "/images/products/hub/tiles/ecommerce.webp",
+      "imageSize": [465, 242],
+      "frame": { "left": 9.28, "top": 64.46, "width": 38.88, "height": 28.11 },
+      "badge": { "left": 1.76, "top": 92.92, "width": 26.92, "height": 4.41 }
+    },
+    {
+      "id": "back-office",
+      "label": "BACKOFFICE",
+      "product": "back-office",
+      "image": "/images/products/hub/tiles/backoffice.webp",
+      "imageSize": [281, 241],
+      "frame": { "left": 49.41, "top": 64.81, "width": 23.49, "height": 28 },
+      "badge": { "left": 51.25, "top": 92.92, "width": 20.15, "height": 4.41 }
+    },
+    {
+      "id": "dsd",
+      "label": "DSD",
+      "product": "direct-sales",
+      "image": "/images/products/hub/tiles/dsd.webp",
+      "imageSize": [257, 493],
+      "frame": { "left": 74.41, "top": 35.31, "width": 21.49, "height": 57.26 },
+      "badge": { "left": 79.26, "top": 92.92, "width": 18.98, "height": 4.41 }
+    }
+  ]
+}

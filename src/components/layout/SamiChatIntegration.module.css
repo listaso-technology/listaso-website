@@ -1,4 +1,11 @@
+/* Handoff dialogs always use the Sami skin, on every page. */
 .overlay {
+  --listaso-cta-background: linear-gradient(90deg, #ff1a73, #2b7fff, #00bfa9) border-box;
+  --listaso-cta-text: #ffffff;
+  --listaso-cta-border: transparent;
+  --listaso-cta-shadow: 0 6px 18px rgb(7 21 48 / 0.35);
+  --listaso-cta-text-shadow: 0 1px 2px rgb(7 21 48 / 0.45);
+
   position: fixed;
   z-index: 2147483000;
   inset: 0;
@@ -11,11 +18,13 @@
 
 .dialog {
   width: min(100%, 448px);
-  border: 1px solid var(--listaso-border-subtle);
+  border: 1px solid transparent;
   border-radius: var(--listaso-radius-lg);
   padding: 24px;
   color: var(--listaso-text-default);
-  background: var(--listaso-surface-raised);
+  background:
+    linear-gradient(var(--listaso-surface-raised), var(--listaso-surface-raised)) padding-box,
+    linear-gradient(45deg, #ff1a73, #2b7fff, #00bfa9) border-box;
   box-shadow: var(--listaso-shadow-e3);
   text-align: center;
 }
@@ -82,14 +91,14 @@
 
 .button {
   color: var(--listaso-cta-text);
-  background: linear-gradient(
-    110deg,
-    var(--listaso-cta-start) 0%,
-    var(--listaso-cta-end) 100%
+  background: var(
+    --listaso-cta-background,
+    linear-gradient(110deg, var(--listaso-cta-start) 0%, var(--listaso-cta-end) 100%)
   );
   background-size: 140% 100%;
   background-position: 0% 50%;
   box-shadow: var(--listaso-cta-shadow);
+  text-shadow: var(--listaso-cta-text-shadow, none);
 }
 
 .button:hover,

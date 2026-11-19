@@ -14,6 +14,14 @@ const ZOHO_WIDGET_URL =
   "https://salesiq.zohopublic.com/widget?wc=siq4dcb6db877368403e1fee26f2556235b0945e5968cb0af6774a92b016fe0d274";
 const ANYTHINGLLM_WIDGET_URL =
   "https://ai.listaso.com/embed/anythingllm-chat-widget.min.js";
+// Short Sami audiologo (~2.2 s, brand kit 18 Nov 2026): the guidelines use it
+// for notifications. Plays once per finished reply; "off" in localStorage
+// under SOUND_KEY mutes it.
+const REPLY_SOUND_URL = "/brand/sami/audio/sami-audiologo-corto.mp3";
+const REPLY_SOUND_VOLUME = 0.45;
+const SOUND_KEY = "listaso_sami_sound";
+const ASSISTANT_MESSAGE = ".allm-anything-llm-assistant-message";
+const LOADING_INDICATOR = ".allm-dot-falling";
 
 type Language = "en" | "es";
 type DialogState =
@@ -29,6 +37,7 @@ type ChatRuntime = {
   debounce: number | null;
   historyNode: Element | null;
   markerCount: number;
+  replyCount: number;
   getActive: () => boolean;
   clearActive: () => void;
 };
@@ -113,6 +122,23 @@ function currentLanguage(): Language {
   if (pageLanguage) return pageLanguage.startsWith("es") ? "es" : "en";
 
   return navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
+}
+
+let replyAudio: HTMLAudioElement | null = null;
+
+/** Sami short audiologo when an answer finishes. Autoplay rules allow it after the visitor sends a message. */
+function playReplySound() {
+  if (safeStorageGet(SOUND_KEY) === "off") return;
+  try {
+    replyAudio ??= new Audio(REPLY_SOUND_URL);
+    replyAudio.volume = REPLY_SOUND_VOLUME;
+    replyAudio.currentTime = 0;
+    void replyAudio.play().catch(() => {
+      // Blocked or unavailable audio never affects the chat.
+    });
+  } catch {
+    // Audio is optional.
+  }
 }
 
 function countMarkers(text: string) {
@@ -273,9 +299,19 @@ function startRuntime(runtime: ChatRuntime) {
     if (history !== runtime.historyNode) {
       runtime.historyNode = history;
       runtime.markerCount = countMarkers(history?.innerText ?? "");
+      // Restored or reopened history sets the baseline without a sound.
+      runtime.replyCount = history?.querySelectorAll(ASSISTANT_MESSAGE).length ?? 0;
       return;
     }
     if (!history) return;
+
+    const replies = history.querySelectorAll(ASSISTANT_MESSAGE).length;
+    if (replies > runtime.replyCount && !history.querySelector(LOADING_INDICATOR)) {
+      runtime.replyCount = replies;
+      playReplySound();
+    } else if (replies < runtime.replyCount) {
+      runtime.replyCount = replies;
+    }
 
     const nextCount = countMarkers(history.innerText ?? "");
     if (nextCount > runtime.markerCount && !runtime.popupShown) {
@@ -316,8 +352,9 @@ function startRuntime(runtime: ChatRuntime) {
     "data-embed-id": "014dc44d-ec8e-40da-bced-497a2947805a",
     "data-base-api-url": "https://ai.listaso.com/api/embed",
     "data-assistant-name": "Sami",
-    "data-brand-image-url": "/brand/sami/sami-logo.webp",
-    "data-assistant-icon": "/brand/sami/sami-logo.webp",
+    // Header: horizontal light-background lockup; avatar: isotype (manual v1.0).
+    "data-brand-image-url": "/brand/sami/sami-logo-horizontal-fondo-claro.svg",
+    "data-assistant-icon": "/brand/sami/sami-isotipo.svg",
     "data-greeting": currentLanguage() === "es"
       ? "¡Hola! Soy Sami, ¿en qué le puedo ayudar?"
       : "Hi! I'm Sami, how can I help?",
@@ -325,8 +362,10 @@ function startRuntime(runtime: ChatRuntime) {
       "I need more info on Inventory App, What ERP's is it compatible with?, Ask me anything",
     "data-no-sponsor": "false",
     "data-button-color": "#02090D",
-    "data-user-bg-color": "#0960FF",
-    "data-assistant-bg-color": "#E9F3F6",
+    // Sami skin (src/styles/sami-chat-widget.css): Marino user bubbles,
+    // white assistant cards.
+    "data-user-bg-color": "#0B2540",
+    "data-assistant-bg-color": "#FFFFFF",
     "data-position": "bottom-right",
     "data-sponsor-text": "Powered by Listaso AI",
     "data-sponsor-link": "https://listaso.com",
@@ -363,6 +402,7 @@ export function SamiChatIntegration() {
       debounce: null,
       historyNode: null,
       markerCount: 0,
+      replyCount: 0,
       getActive: () => {
         const timestamp = Number(safeStorageGet(ACTIVE_KEY) ?? 0);
         return timestamp > 0 && Date.now() - timestamp < ACTIVE_TTL_MS;

@@ -272,6 +272,8 @@
     padding: 1.25rem 1.5rem;
     border: 1px solid var(--listaso-border-subtle);
     border-radius: var(--listaso-radius-lg);
+    /* Clip the accent rail to the rounded corners. */
+    overflow: clip;
     background: var(--listaso-surface-raised);
     box-shadow: var(--listaso-shadow-e1);
   }
@@ -280,7 +282,6 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: 4px;
-    border-radius: var(--listaso-radius-lg) 0 0 var(--listaso-radius-lg);
     content: "";
     background: linear-gradient(180deg, var(--listaso-aqua), var(--listaso-magenta));
   }

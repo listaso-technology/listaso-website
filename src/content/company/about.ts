@@ -9,7 +9,7 @@ export const metadata = {
   path: "/about/",
   title: "About Listaso | Since 2015",
   description:
-    "Sales, delivery and inventory software for distributors, specialists in food and beverage. Since 2015, 400+ customers, bilingual team in Miami and El Salvador.",
+    "Sales, delivery and inventory software for distributors, specialists in food and beverage. Since 2015, 500+ customers, bilingual team in Miami and El Salvador.",
 } as const;
 
 export const hero: ProductHeroContent = {
@@ -24,7 +24,7 @@ export const story: SectionCopy & { paragraphs: readonly string[] } = {
   title: { emphasis: "Since 2015,", rest: "growing with our customers" },
   paragraphs: [
     "Listaso was founded in October 2015, but our work with distributors started earlier. Some of our customers have been with our team since before Listaso existed.",
-    "Today, more than 400 distributors rely on Listaso to manage orders, warehouse operations, deliveries, and payments. Nearly one in three of our customers has been with us for more than five years.",
+    "Today, more than 500 distributors rely on Listaso to manage orders, warehouse operations, deliveries, and payments. Nearly one in three of our customers has been with us for more than five years.",
     "With a bilingual team in Miami and El Salvador, we work closely with businesses across the Americas, supporting them in both English and Spanish.",
   ],
 };

@@ -58,8 +58,8 @@ export function SamiZohoEmbed({ formUrl }: SamiZohoEmbedProps) {
       <iframe
         ref={frameRef}
         src={formUrl}
-        title="Start Your 14-Day SAMI Free Trial"
-        aria-label="Start Your 14-Day SAMI Free Trial"
+        title="Start Your 14-Day Sami Free Trial"
+        aria-label="Start Your 14-Day Sami Free Trial"
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
         onError={() => setLoadFailed(true)}

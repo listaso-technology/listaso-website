@@ -2,6 +2,7 @@
   position: relative;
   isolation: isolate;
   width: min(100%, 40rem);
+  min-width: 0;
   aspect-ratio: 0.9;
   margin-inline: auto;
 }
@@ -22,8 +23,7 @@
   transform: scale(1.06);
 }
 
-.card,
-.connector {
+.card {
   position: absolute;
   height: auto;
   pointer-events: none;
@@ -32,11 +32,6 @@
 
 .card {
   z-index: 2;
-}
-
-.connector {
-  z-index: 1;
-  width: 17%;
 }
 
 .routeLoad {
@@ -63,27 +58,9 @@
   width: 50%;
 }
 
-.connectorTop {
-  top: 21%;
-  left: 49%;
-  transform: rotate(12deg);
-}
-
-.connectorMiddle {
-  top: 46%;
-  left: 48%;
-  transform: rotate(180deg);
-}
-
-.connectorBottom {
-  bottom: 10%;
-  left: 46%;
-  transform: rotate(18deg);
-}
-
-@media (max-width: 639px) {
-  .connector {
-    display: none;
+@media (min-width: 40rem) and (max-width: 63.9375rem) {
+  .artwork {
+    width: min(100%, 32rem);
   }
 }
 

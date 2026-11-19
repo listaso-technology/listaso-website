@@ -217,7 +217,7 @@ export function SamiTrialForm({
     return (
       <div role="status">
         <StatusMessage status="success" title="Request received">
-          Our team will contact you with the next steps to start your SAMI free
+          Our team will contact you with the next steps to start your Sami free
           trial.
         </StatusMessage>
       </div>
@@ -233,7 +233,7 @@ export function SamiTrialForm({
         onSubmit={onSubmit}
         noValidate
         className="flex flex-col gap-6"
-        aria-label="Start Your 14-Day SAMI Free Trial"
+        aria-label="Start Your 14-Day Sami Free Trial"
       >
         <fieldset
           disabled={sending}

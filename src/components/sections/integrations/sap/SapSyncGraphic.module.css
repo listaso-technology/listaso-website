@@ -1,0 +1,8 @@
+/* Scoped GSAP highlight targets; no React updates per frame. */
+.root :global(dl > div), .channel { position: relative; isolation: isolate; }
+.root :global(dl > div)::before, .channel::before { content: ""; position: absolute; inset: 0 -8px; z-index: -1; border-radius: 6px; background: var(--listaso-text-accent); opacity: calc(var(--sync-highlight, 0) * .14); pointer-events: none; }
+.lane { position: relative; height: 30px; border-bottom: 1px solid var(--listaso-border-subtle); }
+.arrow { position: absolute; left: 48%; top: 0; color: var(--listaso-text-accent); }
+.packet { position: absolute; top: 8px; left: 0; width: 26px; height: 20px; opacity: 0; color: var(--listaso-text-accent); }
+.returnPacket { top: 20px; }
+@media (prefers-reduced-motion: reduce) { .packet { display: none; } }

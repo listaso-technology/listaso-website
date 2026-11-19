@@ -15,9 +15,11 @@ type HeroEditorialProps = {
   content: ProductHeroContent;
   icon: IconName;
   location: string;
-  photo: AnyPhoto;
+  photo?: AnyPhoto;
   /** Example panel over the photo (one glass surface at most). */
   overlay?: ReactNode;
+  /** Replaces the photo column with a custom composition (e.g. a motion graphic). */
+  media?: ReactNode;
   trail?: readonly BreadcrumbLink[];
 };
 
@@ -26,7 +28,7 @@ type HeroEditorialProps = {
  * typing caret on the navy band, a tall photo with a navy halftone screen,
  * and a proof row with the approved ratings at the bottom.
  */
-export function HeroEditorial({ content, icon, location, photo, overlay, trail }: HeroEditorialProps) {
+export function HeroEditorial({ content, icon, location, photo, overlay, media, trail }: HeroEditorialProps) {
   return (
     <section aria-labelledby="hero-title" data-surface="band" data-story-section className={cx(styles.backdrop, "overflow-hidden")}>
       <Container width="wide" className="grid gap-12 pt-12 pb-12 lg:grid-cols-12 lg:gap-8 lg:pt-16">
@@ -49,16 +51,20 @@ export function HeroEditorial({ content, icon, location, photo, overlay, trail }
           </div>
         </div>
 
-        <div data-reveal="media" className="relative lg:col-span-5">
-          <div className={cx(effects.halftone, "relative aspect-[4/5] overflow-hidden rounded-lg bg-surface-soft")}>
-            <FillPhoto photo={photo} sizes="(min-width: 1024px) 40vw, 92vw" eager />
-          </div>
-          {overlay ? (
-            <div className="relative z-10 -mt-20 flex justify-center px-4 lg:absolute lg:bottom-8 lg:-left-20 lg:mt-0 lg:block lg:px-0">
-              {overlay}
+        {media ? (
+          <div className="relative flex items-center lg:col-span-5">{media}</div>
+        ) : photo ? (
+          <div data-reveal="media" className="relative lg:col-span-5">
+            <div className={cx(effects.halftone, "relative aspect-[4/5] overflow-hidden rounded-lg bg-surface-soft")}>
+              <FillPhoto photo={photo} sizes="(min-width: 1024px) 40vw, 92vw" eager />
             </div>
-          ) : null}
-        </div>
+            {overlay ? (
+              <div className="relative z-10 -mt-20 flex justify-center px-4 lg:absolute lg:bottom-8 lg:-left-20 lg:mt-0 lg:block lg:px-0">
+                {overlay}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </Container>
 
       <div className="border-t border-line-subtle">

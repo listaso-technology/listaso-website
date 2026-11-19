@@ -1,7 +1,7 @@
 import { Icon } from "@/components/icons/Icon";
 import { Container } from "@/components/layout/Container";
-import { FillPhoto } from "@/components/sections/variants/HeroParts";
-import { magnificMedia } from "@/content/media/magnific";
+import { EditorialVideo } from "@/components/media/EditorialVideo";
+import { b2bFeaturesClip } from "@/content/media/b2b-ecommerce";
 import { features, spotlightTitles } from "@/content/products/b2b-ecommerce";
 import { SectionHeader } from "../../SectionHeader";
 import { ProductSection } from "../ProductSection";
@@ -15,7 +15,7 @@ const rest = features.items.filter((item) => !(spotlightTitles as readonly strin
 
 /**
  * Store features. The three customer-facing essentials share a navy stage
- * with the store photo (formerly a separate image band); the other six follow
+ * with a store clip (Envato, decorative); the other six follow
  * as a hairline spec grid. Same copy as the source grid.
  */
 export function StoreFeatures() {
@@ -25,13 +25,7 @@ export function StoreFeatures() {
         <SectionHeader id="features-title" eyebrow={features.eyebrow} title={features.title} lead={features.lead} />
         <StoreShowcase
           spotlight={spotlight}
-          photo={
-            <FillPhoto
-              photo={magnificMedia.designerLaptop}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className={styles.photo}
-            />
-          }
+          photo={<EditorialVideo clip={b2bFeaturesClip} className={styles.photo} />}
         />
         <ul data-reveal="group" className={styles.specs}>
           {rest.map((item, index) => (

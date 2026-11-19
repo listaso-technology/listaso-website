@@ -356,6 +356,15 @@ export const systemPageCopy = {
   exampleStatus: "No double entry",
 } as const;
 
+/** Badge and exact wording supplied by Erick on 18 November 2026. */
+export const quickBooksCredential = {
+  title: "Certified ProAdvisor",
+  edition: "QuickBooks Online",
+  image: "/brand/integrations/quickbooks-certified-proadvisor.webp",
+  width: 1364,
+  height: 1812,
+} as const;
+
 /** QuickBooks only: certified app listings and an App Store review. */
 export const quickBooksCertified: SectionCopy & {
   listings: readonly { href: string; label: string }[];
