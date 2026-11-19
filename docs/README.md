@@ -61,6 +61,7 @@ se guardan fuera del repositorio; sólo se enlazan documentos durables existente
 
 ### Publicación y CI
 
+- [DEPLOY_CLOUDFLARE_PREVIEW.md](deployment/DEPLOY_CLOUDFLARE_PREVIEW.md) — Prueba propuesta en pages.dev desde artefactos CI, sin DNS ni cambios al VPS.
 - [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) — Guía maestra: estado confirmado del VPS, publicación por artefactos, rollback y playbook de migración a listaso.com.
 - [CI_CLOUDFLARE.md](deployment/CI_CLOUDFLARE.md) — CI con GitHub Actions y deployment temporal con Cloudflare Pages.
 - [DEPLOY_LISTASO_NET.md](deployment/DEPLOY_LISTASO_NET.md) — Publicación de prueba en Listaso.net.

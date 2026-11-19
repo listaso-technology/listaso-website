@@ -1,5 +1,27 @@
 # Estado de trabajo
 
+## Cerrado — frase plural del mosaico Products (19 de noviembre de 2026)
+
+- Codex, solicitud de Erick: “ONE CONNECTED SYSTEMS” pasa a “CONNECTED
+  SYSTEMS” en mosaic.json. Conservadas las dos líneas y composición.
+- JSON válido y diff revisado; cambio editorial puntual.
+
+
+## Cerrado — logo de Zoho en la órbita de /integrations/ (19 de noviembre de 2026)
+
+- Responsable: Claude (sesión lateral del video promocional), `dev`, sin commit. Reportado: Zoho aparecía como imagen rota al grabar `/integrations/` en localhost con la grabación de pantalla de macOS.
+- Diagnóstico: `public/brand/integrations/zoho-icon.svg` existe, es SVG válido, responde HTTP 200 y se dibuja bien en Chromium y en WebKit (Vista Rápida); ruta y nombre coinciden con los otros siete logos. Causa probable: los ocho logos usaban la carga diferida por defecto de `next/image` (`loading="lazy"`); con la pestaña en segundo plano o en móvil (órbita bajo el texto) no cargaban hasta verse, y Zoho, el SVG más pesado (8 KB), era el último en aparecer durante la grabación.
+- Cambio: `loading="eager"` en el `Image` de `src/components/sections/integrations/IntegrationsOrbit.tsx` (órbita del hero, por encima del pliegue). Sin assets nuevos ni otros archivos de código.
+- Validación: navegador dev en desktop y móvil 375×812, claro y oscuro: 8/8 logos cargados al terminar la carga sin hacer scroll (antes, en móvil, 0/8 hasta desplazarse). `pnpm lint`, `pnpm typecheck`, `pnpm docs:check` y `git diff --check` correctos. No verificado en Safari real ni repitiendo la grabación de pantalla. Reservas liberadas.
+
+## Cerrado — guía de prueba en Cloudflare Pages (19 de noviembre de 2026)
+
+- Responsable: Codex, `dev`. Erick solicita guía Markdown; no ejecutar publicación ni configurar cuentas, CI/CD, DNS o servidor. Entregado `docs/deployment/DEPLOY_CLOUDFLARE_PREVIEW.md`, entrada en `docs/README.md` y esta entrada puntual. Trabajo concurrente de video y cambios previos preservados; reservas liberadas.
+- Ruta propuesta: artefacto verificado del push a qa, subida manual desde Mac a preview de proyecto Pages separado, sin custom domains; futura automatización sólo tras implementación/aprobación aparte. No reemplazar la integración Git Pages documentada anteriormente.
+- Inspección: export estático confirmado; dev adelanta origin/dev en tres commits y tiene cambios locales ajenos. Public: 235 archivos, out local: 607; ninguno supera 25 MiB, sin acreditar que ese out sea una candidata CI aprobada.
+- Guía: permisos individuales/OAuth, encabezados Pages propuestos en fuente antes de empaquetar, candidato qa por artefacto, comprobación SHA/límites, Wrangler fijado tras revisión, proyecto separado y preview qa, pruebas/recuperación, especificación de CD posterior y límites de migración `.com`/CMS. Fuentes oficiales de Cloudflare consultadas. No sustituye la integración Git histórica ni autoriza cambios externos.
+- Validación: `pnpm docs:check` correcto (61 archivos, 301 referencias), `git diff --check` correcto y sintaxis de 14 bloques Bash con `bash -n`, sin ejecutarlos. Sin pruebas de aplicación, instalación de herramientas, commit, push o deploy. Siguiente paso: revisar guía con Erick/Edgar, confirmar permisos/destino y aprobar por separado implementación y publicación.
+
 ## Revisión de cambios para subida (19 de noviembre de 2026)
 
 - Codex revisó el árbol completo de `dev`: experiencia de Home, Products,
@@ -57,11 +79,53 @@
 - Límites encontrados: Premiere no importa SVG ni WebM (logos vía After
   Effects; pedir a Diseño el .mov ProRes 4444 del logo animado de Sami);
   `import_folder` del MCP falla con bins (usar `import_media`).
-- **After Effects no responde**: el comando `getProjectInfo` sigue en cola en
-  `~/Documents/ae-mcp-bridge`; revisar ventana flotante del panel, Auto-run y
-  la preferencia de scripts.
-- Siguiente acción: dejar operativo el panel de AE y crear las comps del
-  storyboard. Producción completa espera aprobación de Marketing, música con
+- After Effects: el primer error se debía a que hay AE 2026 y 2027 instalados;
+  la preferencia de scripts se había activado sólo en 2027 y el panel corre en
+  2026. Corregido por Erick; **AE 2026 (26.5) conectado**. Creadas vía MCP las
+  8 comps del storyboard (1920×1080, 30 fps, fondo `#00375b`): `01_Open` 4 s,
+  `02_Promise` 8 s, `03_Workflow` 20 s, `04_Products` 11 s,
+  `04b_Integrations` 5 s, `05_Sami` 8 s, `06_Numbers` 8 s, `07_Close` 8 s.
+  El MCP de AE no guarda proyectos: Erick debe guardarlo como
+  `Listaso_Launch_Motion.aep` en la carpeta del deploy.
+- Animación de textos (19 nov 2026): 29 capas de texto en Montserrat con
+  expresiones de entrada/salida (Corporate ≈ `cubic-bezier(0.2,0,0,1)`;
+  curvas de Sami en 05; conteo 0→500+ y 0→3,000+ en 06), copy de
+  `src/content/`. Énfasis en aqua `#00bda9`. Enviadas por el puente de AE con
+  un script local que usa sólo los comandos permitidos del MCP
+  (`~/Documents/Listaso.com Deploy/scripts/`). `01_Open` sin capas (requiere
+  importar el SVG del logo, que el MCP no puede hacer). CTA de `07_Close`
+  "Explore the new listaso.com" sigue REQUIERE VALIDACIÓN.
+- Envato (19 nov 2026): Erick descargó los 5 clips y la música elegidos
+  (lista y URLs en la sección 7 del storyboard; IDs de licencia pendientes de
+  registrar). Importados en Premiere (`06_Stock`, `04_Audio`) junto al ProRes
+  del logo animado de Sami. En `MASTER_16x9_72s`: clips del flujo en V1
+  15–32 s, fondo G1 + logo de Sami 48–56 s, aéreo 56–64 s (opacidad 25 %,
+  falta capa marina), música WAV 0–72 s a −6 dB con fade final de 4 s.
+  Escala 50 % en los clips 4K. Proyecto guardado.
+- Animaciones de la web en el video (19 nov 2026): capturas cuadro a cuadro
+  (1920×1080, 30 fps, tema oscuro, tiempo virtual) del build local con
+  `~/Documents/Listaso.com Deploy/scripts/capture-web.mjs` (Playwright de la
+  caché npx + Google Chrome; sin dependencias en el repo; bloquea Zoho
+  SalesIQ, widget de chat y analítica). Clips: hero de Home, flujo, cifras,
+  conversación de ejemplo de Sami, mosaico de Products e integraciones.
+- Renders de AE con `aerender` (ProRes 4444 con alfa; 04b y 07 también con
+  fondo marino) en `Assets/AE_Renders/`.
+- Máster rehecho para coherencia con el sitio: 0–4 aéreo (provisional, falta
+  logo), 4–12 hero real de Home, 12–15 encabezado del flujo, 15–32 stock +
+  títulos de AE, 32–43 mosaico de Products, 43–48 integraciones (AE, texto),
+  48–50,5 logo de Sami (secuencia PNG con alfa; el .mov salía con fondo negro),
+  50,5–56 conversación de ejemplo, 56–64 tarjetas de cifras del sitio
+  (reencuadre 128 %), 64–72 cierre (AE). Proyecto guardado.
+- Borrador exportado (19 nov 2026): `~/Documents/Listaso.com Deploy/Exports/Listaso_Launch_MASTER_16x9_draft01.mp4` (H.264 + AAC, 1920×1080, 72 s, 88 MB, preset Match Source – High bitrate vía Media Encoder). Pendiente de revisión de Erick y Marketing.
+- Corrección: el "logo de Zoho roto" no era un error del sitio; el script de
+  captura bloqueaba toda URL con `zoho` (para quitar SalesIQ) y con ello
+  `/brand/integrations/zoho-icon.svg`. Lista de bloqueo acotada y captura de
+  integraciones repetida: los ocho logos cargan (sesión de verificación sin
+  cambios en el repo).
+- Pendiente: los textos de cifras ahora incluyen Since 2015, 2M+ y $1.8B+
+  (copy aprobado del Home) — confirmar con Marketing; logo en 01/07; revisar
+  música por oído; capturas definitivas cuando la UI se congele (las actuales
+  son del servidor local). Producción completa espera aprobación de Marketing, música con
   licencia y UI congelada.
 - Sin commit ni push.
 

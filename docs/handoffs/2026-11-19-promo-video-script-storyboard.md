@@ -155,7 +155,8 @@ Grabar del build candidato a `.com`, 1920×1080 (y 1080×1920 para vertical),
 
 Estado 19 nov 2026: la parte de Premiere ya está creada en
 `~/Documents/Listaso.com Deploy/Listaso Deploy.prproj` (bins, 7 secuencias,
-marcadores del máster). After Effects pendiente de conexión.
+marcadores del máster). After Effects 2026: las 8 comps están creadas
+(pendiente guardar como `Listaso_Launch_Motion.aep`).
 
 
 - **After Effects** `Listaso_Launch_Motion.aep`: comps 1920×1080, 30 fps:
@@ -175,3 +176,25 @@ marcadores del máster). After Effects pendiente de conexión.
 3. Permiso de logos de ERP (si no, se quedan como texto).
 4. Pista musical con licencia comercial para redes.
 5. UI congelada para grabar capturas; fecha de cutover.
+
+## 7. Recursos de Envato (selección 19 nov 2026)
+
+Selección con `listaso-media-curation`: B-roll contextual, sin interfaz, sin
+marcas visibles, ninguno usado ya en el sitio. Erick los descarga con la
+licencia del proyecto y los coloca en
+`~/Documents/Listaso.com Deploy/Assets/Stock/` y `Assets/Audio/`.
+
+| Escena | Uso | Recurso | Autor | Máster |
+|---|---|---|---|---|
+| 3 · "Your rep takes the order" | Fondo del beat 1 | [Man in Suit Using Tablet in Grocery Store](https://app.envato.com/stock-video/7762ef07-f667-49fc-9d38-84c23819f453) | LENSLOGIC | 1080p, 23.98 fps, 7 s |
+| 3 · "Your warehouse prepares it" | Fondo del beat 2 | [Warehouse Worker Scanning Boxes With Barcode Scanner](https://app.envato.com/stock-video/137caba9-c668-45fa-8b4a-10a2f702b92b) | Wavebreakmedia | 1080p, 23.98 fps, 14 s |
+| 3 · "Your driver delivers and collects" | Fondo del beat 3 | [Delivery Man Unloading Boxes From Truck By Building](https://app.envato.com/stock-video/9e74ab44-d563-4024-bcd6-adbafab8a6fe) | kitreel | 4K, 23.98 fps, 12 s |
+| 3 · "Your office stays informed" | Fondo del beat 4 | [Man Working on Laptop in Warehouse Office](https://app.envato.com/stock-video/d45be36b-3561-4c46-b7c6-1690f726d055) | Wavebreakmedia | 4K DCI, 23.98 fps, 12 s |
+| 6 · Cifras | Fondo con capa marina 70–80 % | [Aerial: Truck Arriving at Distribution Center Loading Dock](https://app.envato.com/stock-video/0b82ed87-ee6b-431e-b5df-7d203a700f25) | Strikernia | 4K, 23.98 fps, 40 s |
+| Todo el video | Música (120 BPM: compás = 2 s, cortes de escena en compás) | [Corporate Modern](https://app.envato.com/music/9fbb2db4-a64a-47de-8b96-b0e95a2ba1a0) | DmytroIgnatov | 2:15, sin vocales, Claim Clear, sin P.R.O. |
+
+- Los clips son de 23.98 fps; en las secuencias de 30 fps se usan con
+  interpretación de footage, sin cámara lenta forzada.
+- Las capturas reales del sitio (escenas 2 y 4) no son stock: se graban del
+  build final.
+- Después de descargar, registrar ID de licencia por recurso en el WORKLOG.
