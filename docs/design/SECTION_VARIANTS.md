@@ -75,7 +75,7 @@ de 768/1280/1920 y `next/image` de respaldo; `loading="eager"` y
 | AccountMate | Espejo (foto en arco) + marquesina de la sync | Dial de sync por dirección · Línea de tiempo de funciones · Otros sistemas · Next |
 | Printers and scanners | Statement sin CTAs | Bento de opciones · Tabla de modelos · Dispositivos · Next |
 
-**Cifras de marca.** La sección "Since 2015 · 400+ · 2,000+ · 2M+ · $1.8B+" se
+**Cifras de marca.** La sección "Since 2015 · 500+ · 3,000+ · 2M+ · $1.8B+" se
 muestra sólo en la Homepage y, cuando exista, en About us (decisión de Erick,
 13 de octubre de 2026). Se retiró de las 19 páginas de Products e
 Integrations.

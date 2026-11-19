@@ -56,7 +56,7 @@ requisitos de teléfonos y tabletas.
 
 | Recurso | Origen | Uso |
 | --- | --- | --- |
-| Cifras de marca (Since 2015, 400+, 2,000+, 2M+, $1.8B+) | `ProofStrip` de la Homepage, aprobado en DEC-013 | **Retiradas** el 13 de octubre de 2026 por decisión de Erick: sólo Homepage y About us |
+| Cifras de marca (Since 2015, 500+, 3,000+, 2M+, $1.8B+) | `ProofStrip` de la Homepage, aprobado en DEC-013 | **Retiradas** el 13 de octubre de 2026 por decisión de Erick: sólo Homepage y About us |
 | Calificación 5.0 en QuickBooks App Store y `Stars` | Homepage (DEC-013) | Hero y sección certificada de QuickBooks |
 | Reseña de Mark Somwaru | `customers.testimonials` (DEC-013 D8) | Sage 100 |
 | `FinalCta`, `HomeMotion`, `SectionHeader`, `Signature`, `brandMesh` | Homepage | Todas |
@@ -184,6 +184,20 @@ de Cloudflare.
 
 Fuente: solicitud directa de Erick en el chat. Sólo `/integrations/`: hero usa “Listaso works with your accounting system, not instead of it. Keep your data connected, reduce manual entry, and avoid duplicate work.” La aclaración usa “Available data and sync directions vary by system. Explore each integration below for details.” Se sustituyen Also por MORE OPTIONS y el título del bloque de hardware por Printers and Scanners. No se cambian enlaces, descripción de hardware, diseño, imágenes, orden, tablas ni afirmaciones en otras secciones o páginas.
 
+## Hub Integrations — constelación animada del hero (17 de noviembre de 2026)
+
+Instrucción de Erick con referencia visual y archivos SVG proporcionados. El
+hero sitúa Listaso en el centro y los ocho sistemas contables a su alrededor;
+cada logo enlaza a su ruta existente. Los SVG se copian sin modificar desde
+`Recursos Web __ MKT/LOGOS Integrations/` a `public/brand/integrations/`.
+La animación GSAP usa un vaivén sutil y flujo en los conectores, pausa al salir
+del viewport, al ocultarse la pestaña, al hover/foco o mediante un control
+visible, y se mantiene estática con movimiento reducido. Los logos conservan
+sus colores recibidos. El permiso/cumplimiento de marcas de terceros y su
+revisión legal siguen siendo una comprobación previa a publicación según la
+nota de la sección C; la entrega de archivos del usuario autoriza la adaptación
+en este prototipo local.
+
 ## QuickBooks — brief editorial (11 de noviembre de 2026)
 
 Fuente: solicitud directa de Erick. Sólo `/quickbooks/`: encabezado “QuickBooks in every part of your operation”; nueve nombres de funcionalidades capitalizados según brief; Product History, Mobile Printing y GPS Tracking con sus nuevas descripciones exactas. Impresión conserva compatible Bluetooth printers y GPS conserva during working hours. El párrafo de certificación usa certified integration, customer reviews y years of experience sin valoración numérica; Desktop y Online se identifican en la disponibilidad del hero y en los enlaces contiguos del bloque. Se conservan las insignias/reseñas y su valoración independiente, datos/direcciones de sincronización, disponibilidad, enlaces, medios y demás sistemas.
@@ -220,3 +234,160 @@ Fuente: solicitud directa de Erick. Sólo `/sage/`: descripción del hero y tít
 ## Impresoras y escáneres — actualización editorial (12 de noviembre de 2026)
 
 - Descripción principal y textos de Android Printing y Bluetooth Thermal Printers actualizados. Erick confirmó mantener la expresión “Android services”. AirPrint, modelos de compatibilidad, orden y demás contenido se conservan.
+
+## Hub — iconos y continuidad de la red (17 de noviembre de 2026)
+
+Erick reemplazó los ocho SVG por versiones actualizadas. Los recursos finales
+usan sufijo `-icon.svg`; los nombres siguen visibles debajo y cada elemento
+es un enlace con `integration_card_click`. El hero adopta el fondo navy, grilla
+suave y red abierta de la referencia entregada, preservando el copy aprobado.
+Las posiciones y las líneas comparten coordenadas para desktop y móvil.
+Los iconos permanecen anclados; tres partículas recorren rutas cerradas en un
+ciclo de 24 segundos con velocidad periódica y continuidad en la unión.
+No hay lecturas de layout ni actualizaciones de React durante el loop: la
+geometría se muestrea al configurar el breakpoint y sólo se escriben transforms.
+GSAP revierte al desmontar y reconfigura con `matchMedia`; hover, foco, pausa
+manual, viewport y visibilidad controlan la reproducción. Con movimiento
+reducido se muestra la red estática con todas sus acciones disponibles.
+
+## Hub — Listaso como único centro de comunicación (18 de noviembre de 2026)
+
+Erick aclara el mensaje visual: cada ERP se conecta directamente con Listaso.
+Se retiran el perímetro y todos los segmentos entre fabricantes. Los ocho
+trayectos parten de Listaso y terminan en su ERP; el punto sale del centro y
+vuelve por la misma línea con easing sinusoidal. La secuencia dura 32s y deja
+como máximo dos puntos activos al solapar el final y el comienzo de trayectos.
+No comunica intercambio entre ERPs ni modifica las tablas de sincronización:
+los tipos de datos y direcciones disponibles siguen dependiendo del sistema.
+Se mantienen pausas, estado estático con movimiento reducido, enlaces,
+nombres, composición y analítica.
+
+## Hub — ritmo y alineación tecnológica (18 de noviembre de 2026)
+
+Erick solicita más actividad simultánea y nodos mejor alineados. Los ocho
+logos comparten tamaño y ejes simétricos alrededor de Listaso. Cada viaje de
+ida/vuelta dura 3.6s y las ocho rutas tienen fases distribuidas para mantener
+varios puntos visibles entre los logos. El ciclo global de 3.6s conserva continuidad y las conexiones exclusivas
+ERP/Listaso. Los bordes aqua, una línea de respaldo translúcida y marcas
+estáticas en el centro refuerzan la apariencia técnica. Se conservan las
+etiquetas, enlaces, pausas y movimiento reducido; no se anima layout ni blur.
+
+## Hub — legibilidad del hero móvil (18 de noviembre de 2026)
+
+Por solicitud de Erick, la red a menos de 640px utiliza proporción 4:5 para
+separar las filas. Los iconos tienen un mínimo de 52px; cada etiqueta ocupa
+92px y usa texto de 12px, con los nombres completos. La fila inferior reserva
+espacio para etiquetas y pausa. Título/lead ajustan su escala móvil y el glow
+de partículas se elimina en ese breakpoint. La geometría SVG comparte las
+coordenadas compactas de los logos y conserva los viajes de 3.6s, enlaces y
+pausas. Desktop mantiene la composición anterior.
+
+## QuickBooks — logos conectados y credencial (18 de noviembre de 2026)
+
+Erick solicita animar la comunicación Listaso/QuickBooks y destacar el badge
+que entrega en el chat y en `Recursos Web __ MKT/LOGOS Integrations/`.
+`QuickBooksConnection` aísla GSAP: dos canales curvos con puntos de ida/vuelta,
+ciclo de 4.8s, geometría muestreada al montar, sin lecturas de layout por frame.
+El componente revierte con useGSAP/matchMedia y pausa por usuario, hover, foco,
+viewport y pestaña oculta. Movimiento reducido deja los logos y trazos estáticos.
+Se usa el icono SVG recibido de QuickBooks y el símbolo oficial de Listaso.
+
+La insignia original se copia sin modificar a
+`public/brand/integrations/quickbooks-certified-proadvisor.webp` (68KB), con
+texto exacto “Certified ProAdvisor” y “QuickBooks Online”. Es una credencial
+separada de los listados de integración Desktop/Online, cuyos destinos y
+analytics permanecen. No se añade fecha, duración ni alcance a la certificación.
+El hero conserva título, lead, plan, CTA, cinco filas cortas de sincronización,
+rating y la sección de certificación/reseña existente. En móvil la credencial
+se sitúa antes del preview, sin ocultar sus filas.
+
+## Sage 100 — hero conectado (18 de noviembre de 2026)
+
+Por solicitud de Erick, el hero usa ambos logos y el puente animado compartido
+con QuickBooks, parametrizado con Sage 100 y su SVG. Conserva pausa, fallback
+estático, cleanup y escala móvil. Se sustituye la foto del hero por el diagrama;
+se mantienen copy, CTA y preview de sincronización y las secciones inferiores.
+
+## QuickBooks y Sage — identidades de movimiento (18 de noviembre de 2026)
+
+Por solicitud de Erick, el puente compartido ofrece variantes explícitas.
+QuickBooks usa arcos continuos con círculos, ida por arriba y vuelta por abajo,
+en ciclo de 3.8s. Sage utiliza circuitos con esquinas redondeadas, paquetes
+cuadrados, puertos y tiles rectangulares, con ciclo de 5.8s. El recorrido de
+cada canal tiene dirección fija y modulación periódica de velocidad, con
+reinicio cubierto por los logos. Sólo cambia la representación visual; no
+implica distintas velocidades reales de integración ni capacidades nuevas.
+Las variantes comparten pausas, cleanup, movimiento reducido y geometría
+responsive. Certificación y contenido de QuickBooks permanecen intactos.
+
+## Acumatica — doble hélice vertical (18 de noviembre de 2026)
+
+Erick solicita identidad propia para este hero. Los logos se disponen en
+vertical y dos canales sinuosos transportan paquetes romboidales que convergen
+en un nodo central; ciclo de 6.2s con pausas y movimiento reducido. En móvil
+el marco es cuadrado, con etiquetas fuera de los logos. El hero conserva copy
+aprobado y CTA; la información completa de sincronización permanece en el
+SpecSheet y la tabla, sin repetir el preview encima. La foto original sigue
+utilizándose en las funcionalidades. No se cambian claims ni direcciones reales.
+
+## Acumatica — composición horizontal continua (18 de noviembre de 2026)
+
+Por instrucción posterior de Erick, la doble hélice y los logos se orientan
+horizontalmente. Se retiran el botón de pausa y la pausa por hover/foco sólo
+en esta variante. Se mantienen reduced motion, visibilidad y cleanup. Esta
+petición explícita sustituye la pauta de pausa manual de la Skill para Acumatica;
+no cambia los controles de QuickBooks ni de Sage.
+
+## SAP — bus horizontal segmentado (18 de noviembre de 2026)
+
+Por solicitud explícita de Erick, SAP reutiliza HeroDossier, DossierBox y el
+puente de logos mediante una variante propia: dos canales segmentados y cuatro
+cápsulas escalonadas en ciclo de 4.2s, con sentido fijo por canal y marcos
+rectangulares. Usa el SVG entregado de SAP y el símbolo oficial de Listaso.
+No pausa por hover ni muestra botón manual, siguiendo la preferencia solicitada
+para esta secuencia de heroes. Conserva movimiento reducido, cleanup y pausa
+fuera de viewport o al ocultarse la pestaña. La ilustración ocupa una banda navy
+local para conservar contraste en ambos temas; el dossier mantiene todos sus
+datos y direcciones. Sus filas permiten wrap para el ancho móvil. No se añaden
+claims, dependencias ni cambios de copy.
+
+### Alineación y ritmo local de SAP
+
+El hero usa la variante compacta optativa de HeroDossier: columnas iguales y
+alineadas al centro para título y animación. El dossier completo queda entre el hero y características, alineado a la
+izquierda, con 32/48px de separación superior. Ocupa media columna en desktop
+y todo el ancho en móvil, con filas que permiten wrap. Se reducen los espacios
+del hero y SapFeatureGrid sin cambiar los defaults de otras páginas, contenido,
+CTA, datos ni direcciones de sincronización.
+
+### Sección visual de sincronización SAP
+
+La fotografía editorial permanece en SapFeatureGrid. Después de características,
+el dossier acompaña una ilustración SVG propia de almacén y reparto y siete
+canales animados según system.sync. SAP a la izquierda y Listaso a la derecha:
+`in` avanza hacia Listaso, `out` vuelve a SAP y `both` tiene ambos sentidos.
+No repite el gráfico del hero. GSAP está aislado, con reduced motion estático,
+cleanup y suspensión por visibilidad. Dos columnas en desktop y apilado móvil.
+
+El gráfico sincroniza una fila de la tabla con su canal cada 2.8s. Los vehículos
+SVG siguen el sentido de cada dato; inventario usa dos camiones opuestos. El
+resaltado es decorativo, sin anuncios live ni cambios en las direcciones.
+
+### Hero NetSuite — documentos en tránsito
+
+NetSuite reutiliza el motor de conexiones con variante propia: tres canales
+curvos horizontales y documentos SVG que convergen en un nodo central, ciclo
+de 4.8s. Logos oficiales locales Listaso y Oracle NetSuite, nombres debajo;
+se conservan los datos direccionales y CTA actuales. Sin pausa hover/manual,
+con reduced motion estático y suspensión por visibilidad. Móvil conserva
+ambos logos en horizontal y apila las listas; desktop usa hero a dos columnas.
+
+### Hero Zoho — registros y bloques de flujo
+
+Zoho sustituye los tiles fotográficos del hero por una composición horizontal
+con logos oficiales locales y nombres visibles. Dos canales opuestos rodean
+cuatro bloques centrales; registros SVG con check recorren la conexión, ciclo
+4.4s. Reutiliza el motor GSAP con variante zoho, sin pausa hover/manual y con
+reduced motion estático y suspensión por visibilidad. HeroMosaic incorpora un
+slot media optativo, conservando su layout original para otros consumidores.
+Copy, CTA, tabla con filtros y features se conservan.

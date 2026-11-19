@@ -16,3 +16,6 @@ next-env.d.ts
 .coverage
 __pycache__/
 *.pyc
+
+# Media masters (originals, large; see assets/media/README.md)
+assets/media/masters/

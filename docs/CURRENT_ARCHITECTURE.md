@@ -52,6 +52,43 @@ Component. El hub existente `/integrations/` enlaza ahora al índice de
 Products. Menú y footer incluyen `All Products`. Ambas rutas siguen `noindex`.
 Ver `docs/content/PRODUCTS_HUB_CONTENT_CONTRACT.md` para copy, apps y pendientes.
 
+Actualización 17 de noviembre de 2026: `ProductsMosaicHero` usa el layout
+copy-left/mosaico-right aprobado por Diseño. Las seis imágenes WebP se separan
+del collage fuente; `src/content/products/mosaic.json` conserva los encuadres y
+badges como datos tipados desde `mosaic.ts`; cada tile enlaza a su página con
+entrada animada escalonada en CSS. El explorador y conexiones siguen después;
+`ProductsHero` anterior va antes del CTA final como H2.
+
+Actualización 17 de noviembre de 2026: el diagrama de `ProductsHero` aparece
+antes del copy, que ahora usa el eyebrow “Products”, un H2 de overview y una
+descripción. Se eliminaron sus CTA y chips; los cuatro logos enlazan a las
+páginas de producto y mantienen analítica, accesibilidad de teclado y foco.
+
+`ProductExplorer` sigue siendo un Client Component acotado al estado de
+selección. GSAP/ScrollTrigger sincronizan el producto activo con el scroll
+nativo de la lista; click y teclado conservan la selección manual y los enlaces
+directos. En desktop, un preview único queda sticky junto a la lista; en móvil,
+el preview aparece debajo de la fila seleccionada dentro del flujo, para mantener
+visibles las opciones y leer el contenido sin una tarjeta superpuesta. El scroll
+no se captura; GSAP limpia los triggers al desmontar/cambiar breakpoint y reduce
+las transiciones con `prefers-reduced-motion`. Al cambiar producto, la imagen
+anterior y la nueva se cruzan con opacity; el marco de la tarjeta permanece
+estable.
+
+Actualización 17 de noviembre de 2026: el panel sigue fijo durante el recorrido
+desktop y cada producto recibe un tramo de lectura. La tarjeta y su texto entran
+lateralmente según la dirección del scroll. En móvil, la tarjeta seleccionada
+queda inline. La lista combina nombres más legibles y descripciones cortas; los
+espacios entre filas se reducen. Las fichas muestran badges SVG locales de App
+Store y Google Play sólo para enlaces oficiales disponibles; SAMI, BackOffice,
+Forms and Surveys y Custom Development enlazan a la aplicación de escritorio.
+
+Actualización de composición: “AI Assistant” etiqueta el grupo inicial de
+SAMI, sin cambiar el nombre propio del producto. En el pie de la tarjeta, las
+apps y sus nombres quedan a la izquierda; “Explore product” queda a la derecha.
+Los badges de tienda y enlaces de acción aumentan de tamaño, manteniendo el
+apilado responsive en móvil.
+
 ## Aplicación actual — 12 de noviembre de 2026
 
 El inventario por carpeta y los archivos de configuración se mantienen en

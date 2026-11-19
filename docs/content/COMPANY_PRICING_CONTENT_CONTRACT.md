@@ -126,3 +126,43 @@ Todas las fotos son temporales (Unsplash, licencia libre), autohospedadas en
 
 - Sólo hero: Share your experience y We'd love to hear about your experience! Your review helps other businesses get to know Listaso. Breadcrumb, etiquetas Rate Listaso e introducción/formulario conservados.
 - Encabezado sobre reseñas: una sola puntuación derivada de ratingSummary.score y una estrella visible, con etiqueta stars para lector de pantalla. Se retiran el texto largo y la puntuación duplicada de ese bloque; snapshot superior, distribución, datos, nombres, fechas y testimonios intactos. Formulario y endpoint sin cambios.
+
+## Plans — comparación en desplegables (18 de noviembre de 2026)
+
+Cada categoría usa details/summary nativos, con título y cantidad de funciones.
+Primera categoría abierta por defecto; apertura independiente y sin JS. Cada
+una contiene tabla semántica, columnas fijas 40/20/20/20, precios y medidores
+en su encabezado. Scroll horizontal local en móvil con primera columna fija.
+No se modifican disponibilidades ni precios.
+
+### Interacción de comparación (19 de noviembre de 2026)
+
+Apertura/cierre progresivos de 360ms mediante details-content donde hay
+soporte; reduced motion sin transición. La tabla es ahora Client Component
+para guardar selección de columna por categoría. Cada encabezado de plan es
+un botón con aria-pressed; resalta su columna para guiar la lectura.
+
+### Apartado activo visible (19 de noviembre de 2026)
+
+Los details comparten name para mantener un solo apartado abierto. Summary
+permanece sticky bajo el header dentro de su apartado. Al cambiar de categoría
+se espera el cierre previo y se revela su título si queda fuera del viewport,
+con desplazamiento inmediato bajo reduced motion. Selección de plan conservada.
+
+### Encabezados persistentes (19 de noviembre de 2026)
+
+Cada tabla tiene scroll interno vertical limitado por svh. Las celdas del
+encabezado permanecen sticky en el área de scroll y la primera columna fija
+al desplazar horizontalmente. Encabezados compactos conservan selección,
+precios y medidores, tanto en móvil como desktop.
+
+### Conexión de comparación con Sami (19 de noviembre de 2026)
+
+Tras los acordeones se presenta un CTA a /sami/ con título, descripción y
+label de board.samiAddon. Evento cta_sami_click en plans-comparison.
+
+### Comparación móvil compacta (19 de noviembre de 2026)
+
+Bajo 640px cada función se presenta sobre sus tres resultados, con etiquetas
+visuales de plan y encabezado fijo compacto. Precios y medidores permanecen
+en desktop. CTA Sami después de los acordeones, apilado hasta 1024px.

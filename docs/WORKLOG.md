@@ -1,5 +1,1129 @@
 # Estado de trabajo
 
+## Revisión de cambios para subida (19 de noviembre de 2026)
+
+- Codex revisó el árbol completo de `dev`: experiencia de Home, Products,
+  integraciones, productos, Sami/chat, comparación de planes, medios, marca,
+  Skills y handoffs de video promocional.
+- Preparación en tres commits temáticos; sin push ni cambios de rama.
+- Validación: `pnpm lint`, `pnpm typecheck`, `pnpm docs:check`,
+  `pnpm exec next build --webpack` y `git diff --check` correctos. El `pnpm
+  build` predeterminado con Turbopack no avanzó durante más de un minuto y se
+  interrumpió; webpack completó el export de 44 rutas. Runtime local: Node
+  26.11.1 (el proyecto fija Node 24.22.3 para CI).
+- `assets/media/masters/` (6 GB) está excluido por `.gitignore`; no entra en los
+  commits. Los activos fuente de Sami y los medios públicos sí se conservan.
+
+## Cerrado — comparación y CTA responsive (19 de noviembre de 2026)
+
+- Codex: CompareTable TSX/CSS. CTA Sami después de todos los apartados;
+  apilado hasta desktop. Móvil presenta función y tres resultados con etiquetas
+  de plan; encabezado fijo compacto, sin precios/medidores en móvil.
+- Navegador 320/390/768/1280: compare contenido sin desbordamiento horizontal,
+  tabla adapta su ancho y CTA queda dentro de sus gutters.
+
+
+## Cerrado — CTA Sami junto a comparación (19 de noviembre de 2026)
+
+- Codex, solicitud de Erick: CTA contextual debajo de la tabla de /plans/.
+  CompareTable reutiliza título, descripción y enlace de board.samiAddon,
+  Button y SamiBrandText. Móvil apilado, botón a ancho completo; desktop en fila.
+- Enlace /sami/ y evento cta_sami_click, location plans-comparison.
+
+
+## Abierto — MCP de Adobe y guion del video promocional (19 de noviembre de 2026)
+
+- Responsable: Claude, `dev`, por solicitud de Erick ("implementar todo el
+  plan"). Archivos: `docs/handoffs/2026-11-19-promo-video-script-storyboard.md`,
+  la guía de instalación, el plan, `docs/README.md` y este worklog.
+- Fuera del repositorio: MCP clonados en `~/adobe-mcp/` (Premiere `b866e64`,
+  AE `88d5fbf`), compilados; panel CEP copiado a
+  `~/Library/Application Support/Adobe/CEP/extensions/MCPBridgeCEP`;
+  `premiere-pro` (telemetría y update check en 0) y `after-effects`
+  registrados con `claude mcp add --scope user`; ambos Connected.
+- No ejecutado por Claude (ajustes de seguridad / `sudo`): PlayerDebugMode
+  CEP 11–13, copia del panel de AE a `ScriptUI Panels`, preferencia "Allow
+  Scripts to Write Files and Access Network". Los ejecuta Erick.
+- Guion y storyboard del máster de 72 s y cortes por formato con copy de
+  `src/content/`. REQUIERE VALIDACIÓN: CTA de cierre, audiologo de Sami con
+  música, logos de ERP.
+- Erick aplicó los ajustes. **Premiere 27.0 conectado** (proyecto vacío
+  `~/Documents/Listaso.com Deploy/Listaso Deploy.prproj`, autorizado por Erick
+  para trabajar directamente). Creado y guardado vía MCP: bins `01_AE_Renders`,
+  `02_Screens`, `03_Brand`, `04_Audio`, `05_Sequences`; 7 secuencias a 30 fps
+  (máster 1920×1080 con 7 marcadores de escena; 9:16 1080×1920; feed
+  1080×1350; bumpers); importados fondos G1/G2 de Sami y audiologos (copias en
+  `Assets/` junto al proyecto).
+- Límites encontrados: Premiere no importa SVG ni WebM (logos vía After
+  Effects; pedir a Diseño el .mov ProRes 4444 del logo animado de Sami);
+  `import_folder` del MCP falla con bins (usar `import_media`).
+- **After Effects no responde**: el comando `getProjectInfo` sigue en cola en
+  `~/Documents/ae-mcp-bridge`; revisar ventana flotante del panel, Auto-run y
+  la preferencia de scripts.
+- Siguiente acción: dejar operativo el panel de AE y crear las comps del
+  storyboard. Producción completa espera aprobación de Marketing, música con
+  licencia y UI congelada.
+- Sin commit ni push.
+
+## Cerrado — encabezados de planes persistentes (19 de noviembre de 2026)
+
+- Codex: CompareTable TSX/CSS y contrato Pricing. Tabla con scroll interno
+  limitado al viewport, encabezados sticky verticales y primera columna fija
+  horizontal. Conserva título del apartado y selección de plan.
+- Lint/typecheck correctos. Navegador: scroll interno 488/704px y header
+  permanece alineado al borde superior del área; región móvil 356px.
+
+
+## Cerrado — apartado exclusivo y título visible /plans/ (19 de noviembre de 2026)
+
+- Codex: CompareTable TSX/CSS. Details comparten name para exclusividad
+  nativa, summary sticky bajo header y ajuste de scroll al terminar el cambio
+  sólo si el título activado queda fuera de vista. Timer con cleanup y
+  reduced motion sin desplazamiento suave.
+- Navegador confirma un único abierto al cambiar Sales/Warehouse/Delivery y
+  título a 80px en desktop/móvil; tabla desplegada presente (325px Delivery).
+- Typecheck correcto; lint y build verificados al cierre.
+
+
+## Cerrado — aviso de prueba sólo para clientes actuales (19 de noviembre de 2026)
+
+- Responsable: Claude, `dev`, por solicitud de Erick. `src/content/products/sami.ts`
+  y contrato de producto: la nota bajo el CTA del hero de `/sami/` dice
+  “Free trial for current Listaso customers only.”.
+- Erick confirmó el cambio para piezas: las skills `sami-brand-pieces` y
+  `sami-motion` (referencias y plantillas) y la referencia de marca usan el
+  mismo aviso; ZIP regenerados.
+
+## Cerrado — transición y guía de comparación /plans/ (19 de noviembre de 2026)
+
+- Codex: CompareTable TSX/CSS y contrato. Details con transición nativa
+  progresiva de 360ms y fallback reducido. Categoría activa con borde/acento.
+- Encabezados de planes seleccionables con aria-pressed y columna persistente
+  por categoría. Teclado/touch compatibles; precios y filas conservados.
+- Lint/typecheck correctos; navegador confirma Professional seleccionado,
+  soporte de interpolación y sección compare contenida en 390px con scroll
+  interno. Overflow residual de otra sección fuera de este alcance.
+
+
+## Cerrado — nota de prueba junto al encabezado de Pricing en /sami/ (19 de noviembre de 2026)
+
+- Responsable: Claude, `dev`, por solicitud de Erick. Archivo:
+  `src/components/sections/product/sami/SamiSections.tsx`.
+- Desde 1024 px, “Free trial and onboarding” queda a la derecha del
+  encabezado de Pricing (columna de hasta 24 rem, alineada abajo); en móvil y
+  tablet sigue debajo, a ancho completo. Copy, planes y CTA sin cambios.
+- Validación: lint, typecheck, docs:check, build y `git diff --check`.
+  Navegador 1024 px y 375 px sin overflow.
+
+## Cerrado — chatbot Sami, audiologo y logo animado oficial (18 de noviembre de 2026)
+
+- Responsable: Claude, `dev`, por solicitud de Erick (capturas de la interfaz
+  del producto Sami, audiologo y logo animado sin fondo en
+  `Sami_logo_Original/`).
+- Archivo: `assets/brand/sami/brand-guidelines-v1/audio/` (MP3/WAV) y
+  `logo-animado/` (WebM con alfa, GIF, WebP, vista previa). Los .mov ProRes y
+  las secuencias PNG quedan fuera del repositorio por peso.
+- Hero `/sami/`: `SamiLogoFormation` sigue la secuencia del logo animado
+  oficial (puntos con degradado 0,2–0,9 s, hoja y puntos blancos 0,95–1,15 s,
+  deslizamiento y barrido 1,4–2,15 s); tagline a 2,1 s.
+- Chatbot: nueva hoja `src/styles/sami-chat-widget.css` (importada en
+  `globals.css`) con la piel Sami; `SamiChatIntegration` usa el logo
+  horizontal claro en la cabecera, burbujas Marino/blanco y reproduce
+  `public/brand/sami/audio/sami-audiologo-corto.mp3` una vez por respuesta
+  terminada (no al restaurar historial). Carga: `sami-thinking-white.svg`
+  (nueve puntos blancos animados) sobre burbuja Marino con borde degradado.
+  Launcher con anillo degradado; diálogos de handoff con CTA Sami en todas
+  las páginas. Endpoints, apertura inicial y handoff sin cambios.
+- Skill `sami-motion`: audiologo, logo animado oficial y plantilla de
+  formación con la secuencia oficial; ZIP regenerado.
+- Validación: lint, typecheck, docs:check, build y `git diff --check`.
+  Navegador: ventana del chat abierta (cabecera, sugerencias, input) y
+  mensajes/carga simulados en el DOM del widget; sonido verificado al
+  insertar una respuesta simulada (una reproducción, sin repetir). No se
+  envió ningún mensaje real al bot de producción.
+- Pendiente: probar con una respuesta real del bot (y streaming), Safari
+  (máscara/`:has()` del widget) y móvil; añadir un control visible para
+  silenciar si Marketing lo pide.
+
+## Cerrado — ajuste de desplegables /plans/ (18 de noviembre de 2026)
+
+- Codex: CompareTable TSX/CSS y contrato Pricing. Flecha con dimensiones
+  explícitas, títulos más legibles, cabecera compacta y columnas consistentes.
+- Se conserva acordeón nativo por categoría y comparación completa.
+- Lint/typecheck correctos. Apertura/cierre observados en navegador; sin 500.
+  Medidores bajo precios, sin categoría duplicada y columnas 40/20/20/20.
+
+
+## Cerrado — marca, fondos y animación de Sami en /sami/ (18 de noviembre de 2026)
+
+- Responsable: Claude, `dev`, por solicitud directa de Erick. Decisiones de
+  Erick: copy sólo según el MD, formación corta del logo en código, hero
+  sobre G2 Aurora, skills para Codex/Claude y paquete instalable para
+  Marketing. Registro: DEC-029.
+- Archivo de marca: `assets/brand/sami/brand-guidelines-v1/` (lineamientos
+  MD/PDF, manual de 16 pp, 56 archivos de fondos verificados por SHA-256 y
+  video de lanzamiento). El manual nuevo hace oficial Noche #0A1F44.
+- Web: `HeroDisplay` sustituye la seda y la esfera de puntos por G2 Aurora en
+  CSS (mismos centros y radios del SVG; variante vertical para móvil).
+  `SamiLogoFormation` (nuevo) incrusta el SVG oficial en build y anima hoja,
+  nueve puntos (90 ms) y barrido del logotipo una vez (~2,6 s); tagline
+  después; estático con movimiento reducido. CTA Sami con degradado de marca
+  desde el borde (sin franjas sólidas), texto blanco sin cursiva y sombra
+  suave (ajuste de Erick; blanco < 3:1 en el extremo turquesa) vía
+  `--listaso-cta-background`, `--listaso-cta-font-style` y
+  `--listaso-cta-text-shadow`; `Button` y el
+  diálogo del chat usan la variable con fallback idéntico al anterior. Aplica
+  también a la sección Sami de Home y al add-on de `/plans/` (superficies Sami).
+  `SamiThinking` (nuevo) reemplaza los tres puntos por los nueve de la S en
+  blanco con las opacidades del isotipo (cada 45 ms; caben en los ~0,7 s que
+  se muestran), en una burbuja con borde de 1 px en el degradado de Sami.
+  Ajuste posterior de Erick: el contorno del chat (Home y `/sami/`) y la
+  pregunta seleccionada usan el mismo degradado a 45°; los ejemplos de
+  `/sami/` avanzan solos uno tras otro al terminar cada respuesta
+  (`onComplete` de `SamiConversation`) y sólo cambian con clic/Enter/Espacio;
+  el hover ya no selecciona (sólo aclara el borde) para no perder el
+  contexto. La conversación sigue pausándose con el puntero encima. Chips y reporte
+  Excel/PDF en cristal con punto turquesa. Copy en `sami.ts`: lead sin
+  repetir el tagline y sin “+30 languages”, CTA “Start your 14-day free
+  trial”, aviso “Free trial available to current Listaso customers.” y
+  “Works with Claude, ChatGPT and Copilot”.
+- Skills: `.agents/skills/sami-brand-pieces/` (reglas, mensajes, canales,
+  estándar móvil, logos, 14 fondos, Montserrat, plantilla post 4:5) y
+  `.agents/skills/sami-motion/` (secuencias y tiempos medidos del video,
+  audiologo, voz, exportación, plantillas HTML de lanzamiento 4:5, formación
+  corta y pensando). ZIPs para claude.ai entregados a Erick.
+- Validación: lint, typecheck, docs:check (59 / 290), build webpack (44
+  rutas) y `git diff --check` en copia temporal con dependencias Linux del
+  mismo lockfile. Navegador integrado: `/sami/` 1024 px y 375 px (Aurora,
+  formación cuadro a cuadro, CTA, aviso, sin overflow), Home sección Sami;
+  “pensando” muestreado (9 puntos visibles a ~0,57 s). Plantillas de las
+  skills renderizadas en Chrome headless con Montserrat cargada.
+- Pendientes: Home conserva “in seconds” y “Claude and ChatGPT” (fuera del
+  alcance pedido); confirmar si conectar Copilot también es sin costo antes
+  de cambiar las frases de tarifa y FAQ; “+30 languages” retirado por
+  contradecir FAQ/MD; un solo CTA en la página (hoy el hero conserva el botón
+  secundario Pricing); `public/images/sami/hero-bg.webp` queda sin uso
+  (carpeta reservada por la tarea Envato); medidas del carrusel del login,
+  voz final y revisión legal del nombre siguen abiertas en el MD.
+
+## Cerrado — hero Zoho horizontal (18 de noviembre de 2026)
+
+- Erick solicita logos Listaso/Zoho y animación propia sin pausa hover. Reserva:
+  ZohoLayout, HeroMosaic, QuickBooksConnection TSX/CSS, contrato y worklog.
+- Variante zoho: bloques de flujo centrales, registros con check y dos canales
+  opuestos; ciclo 4.4s. Reutiliza GSAP, reduced motion y pausa por visibilidad.
+- HeroMosaic admite media opcional sin cambiar sus consumidores existentes.
+  Conservados copy, CTA, filtros y features. Lint/typecheck/build correctos.
+- QA navegador: variante zoho confirmada, 390/1200px sin overflow y logos
+  legibles. Reiniciado servidor dev local tras detectar que servía código viejo.
+
+
+## Cerrado — hero NetSuite con documentos en tránsito (18 de noviembre de 2026)
+
+- Solicitud de Erick: logos Listaso/NetSuite, animación propia horizontal, sin
+  pausa hover y responsive. Reserva: NetSuiteHero TSX/CSS, NetSuiteLayout,
+  QuickBooksConnection TSX/CSS, contrato y worklog.
+- Variante netsuite reutiliza el motor GSAP: tres rutas curvas que convergen
+  en un relay central, documentos SVG y ciclo 4.8s. Sin pausa manual/hover,
+  reduced motion estático, cleanup y suspensión por visibilidad existentes.
+- Texto, CTA, filas/direcciones y secciones inferiores conservados. Logo SVG
+  local oracle-netsuite-icon. Sustituido split fotográfico/ledger del hero.
+- QA navegador 390/1200px sin overflow y logos cargados; lint/typecheck correctos.
+
+
+## Cerrado — filas y camiones sincronizados SAP (18 de noviembre de 2026)
+
+- Solicitud de Erick: resaltar tabla y canal simultáneamente, usar camiones y
+  mejorar ilustración. SapSyncGraphic ahora contiene el slot de tabla server
+  y anima una pareja fila/canal por vez, 2.8s, sin renders por frame.
+- Camiones SVG orientados según dirección; inventario en ambos sentidos.
+  Ilustración con profundidad de cubierta, puertas y bultos.
+- QA: resaltado idéntico observado en tabla/canal, 8 camiones, móvil 390px sin
+  overflow; lint/typecheck correctos. Reduced motion conserva tabla y flechas.
+
+
+## Cerrado — gráfico de datos propio SAP (18 de noviembre de 2026)
+
+- Corrección solicitada por Erick: foto devuelta a características. Sección de
+  sincronización conserva tabla y estrena ilustración SVG de almacén/reparto,
+  siete canales ligados a las filas y sus direcciones reales. No reutiliza el
+  gráfico del hero. SapSyncGraphic aísla GSAP, usa transforms/opacity y cleanup.
+- Reduced motion estático; suspensión fuera de viewport y pestaña oculta. Sin
+  pausa hover. QA visual tablet y reflow móvil 390px sin overflow; typecheck,
+  lint y build correctos. Sin nuevas dependencias ni claims.
+
+
+## Cerrado — sección visual de sincronización SAP (18 de noviembre de 2026)
+
+- Solicitud de Erick: consolidar el dossier más abajo con imagen y motion graphic.
+- SapLayout: sección después de características, dossier izquierdo y composición
+  imagen/flujo SAP a la derecha; móvil apilado. Foto existente trasladada desde
+  SapFeatureGrid para evitar duplicación. Reutiliza FillPhoto y animación SAP
+  con cleanup, reduced motion y suspensión por visibilidad existentes.
+- Sin dependencias, copy ni claims nuevos. Verificación lint/typecheck.
+
+
+## Cerrado — dossier entre secciones SAP (18 de noviembre de 2026)
+
+- Solicitud de Erick: bajar el bloque entre hero y características, conservando
+  su alineación izquierda. Container compartido, separación superior 32/48px
+  y ancho de media columna en desktop; ancho completo en móvil.
+- Cambios locales en SapLayout; validación lint, typecheck y diff.
+
+
+## Cerrado — dossier SAP a la izquierda (18 de noviembre de 2026)
+
+- Solicitud de Erick: conservar el bloque de sincronización y ubicarlo bajo el
+  texto en la columna izquierda. Reutiliza DossierBox y slot details de
+  HeroDossier; filas en una columna con wrap móvil. Animación a la derecha.
+- Archivos: SapLayout y HeroDossier. Validación: lint y typecheck.
+
+
+## Cerrado — alineación y ritmo de SAP (18 de noviembre de 2026)
+
+- Codex, dev, solicitud de Erick. Reserva: SapLayout, HeroDossier TSX/CSS,
+  SapFeatureGrid TSX/CSS, contrato Integrations y worklog.
+- Relacionar título y animación en una misma fila centrada, llevar el dossier
+  completo debajo y reducir paddings/gaps locales de SAP. Defaults de heroes
+  compartidos conservados mediante variantes optativas.
+- Implementado: fila centrada de título/animación, dossier completo debajo en dos
+  columnas desde tablet, título contenido y menor padding/gap local de SAP.
+- QA visual en 390 y 1200px sin overflow horizontal; lint, typecheck y docs:check
+  correctos. Sin cambios en los valores por defecto de otros heroes.
+
+## Cerrado — hero SAP con variante reutilizable (18 de noviembre de 2026)
+
+- Codex, dev, solicitud explícita de Erick. Reserva: SapLayout.tsx,
+  QuickBooksConnection.tsx/CSS, contrato Integrations y worklog.
+- Reutilizar HeroDossier y DossierBox; añadir variante SAP horizontal con
+  canales segmentados, cápsulas de datos y marcos rectangulares. Sin pausa por
+  hover, con fallback reduced motion y pausa por visibilidad.
+- Conservados copy, filas y direcciones de SAP. Variante propia: dos canales
+  segmentados, cuatro cápsulas escalonadas y marcos rectangulares, ciclo de 4.2s.
+  Navy local en la ilustración; DossierBox permite envolver filas en móvil.
+- Validación: lint, typecheck, docs:check (59 documentos / 290 referencias),
+  build webpack (44 rutas) y diff correctos. IAB: 320/390/768/1200px; sólo
+  decoraciones aria-hidden del hero exceden su marco (quedan recortadas), sin
+  contenido desbordado. A 390px documento sin overflow, logo cargado y cuatro
+  transforms avanzan con cursor encima; sin botón manual. Viewport restaurado.
+- Reduced motion conserva fallback compartido; no se emuló en esta pasada ni se
+  probó hardware físico. Sin dependencias nuevas, commit ni push. Reserva liberada.
+
+## Cerrado — Acumatica horizontal sin pausa manual (18 de noviembre de 2026)
+
+- Codex, dev, instrucción explícita de Erick: quitar pausa al hover y botón
+  en Acumatica; orientar los logos y doble hélice horizontalmente. Reservados
+  QuickBooksConnection.tsx/CSS, contrato y worklog.
+- Se mantienen reduced motion, cleanup y pausa fuera de viewport/pestaña oculta.
+  QuickBooks y Sage conservan sus controles.
+- Validación: lint, typecheck, docs:check (59 documentos / 290 referencias),
+  build webpack (44 rutas) y diff correctos. IAB: 320/390/1200px sin overflow
+  del hero ni botón de pausa; transforms avanzan tras colocar el cursor sobre
+  la ilustración. Viewport restaurado. Sin commit ni push. Reserva liberada.
+
+## Cerrado — hero propio de Acumatica (18 de noviembre de 2026)
+
+- Codex, dev, solicitud de Erick. Reserva: AcumaticaLayout.tsx,
+  QuickBooksConnection.tsx/CSS, contrato Integrations y worklog.
+- Variante vertical con doble hélice, paquetes romboidales y nodo central;
+  logos Acumatica/Listaso, responsive y pausas existentes. Conservar copy,
+  datos, CTA y foto de las funcionalidades inferiores.
+- Implementado: doble hélice vertical, paquetes romboidales y convergencia en
+  nodo central, ciclo de 6.2s. El hero usa sólo la ilustración; los datos
+  completos permanecen en SpecSheet y SyncTable, sin duplicar el preview.
+- Validación: lint, typecheck, docs:check (59 documentos / 290 referencias),
+  build webpack (44 rutas), diff correcto. IAB: 320/390/768/1200px sin elementos
+  del hero fuera del viewport; SVG cargado, transforms activos, pausa comprobada
+  y captura desktop/móvil. Viewport restaurado. Reduced motion inspeccionado en
+  código, sin emulación ni dispositivo físico en esta pasada.
+- Sin dependencias nuevas, commit ni push. Reserva liberada.
+
+## Cerrado — nombre Sami y titulares sin italic (18 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción directa de Erick.
+- Alcance: aplicar nombre visible “Sami” conforme al manual y quitar italic de
+  H1, H2 y títulos principales en todas las páginas; conservar pesos Bold y
+  Regular según jerarquía existente.
+- Reserva: `Signature`, variantes de hero con tipografía propia, heading de
+  Products, muestra Foundation, textos públicos Sami y sus referencias de
+  diseño. No modificar medios ni los consumidores reservados por la tarea Envato.
+- Actualizados la firma compartida de títulos y los hero/heading con formato
+  propio; removida la transformación a mayúsculas del H1 de Sami. Copy visible,
+  metadatos, navegación, nombres de producto, formulario, alts, Foundation y
+  documentos legales exportados escriben “Sami”. Se conservan `SAMI` en
+  identificadores internos y endpoints.
+- DEC-007, brand foundations y contratos registran el nombre y la tipografía
+  vigentes. La cursiva se conserva en el CTA compartido y copy no titular.
+- Validación: lint, typecheck, docs:check (59 documentos / 290 referencias),
+  build webpack (44 rutas) y `git diff --check` correctos. Auditoría del export:
+  42 páginas HTML, sin “SAMI” en texto visible/alt/title/aria-label y sin
+  italic en H1/H2. Sin dependencias, commit ni publicación.
+
+## Cerrado — logo estático de SAMI en la web (18 de noviembre de 2026)
+
+- Responsable: Claude, `dev`, por solicitud directa de Erick. Fuente: manual
+  SAMI v1.0 y `SVG_editable/` en `assets/brand/sami/original-delivery-v1/`
+  (originales intactos). Sin dependencias, commit, push ni deploy.
+- Archivos: `public/brand/sami/` (3 SVG nuevos, copias byte a byte verificadas
+  por SHA-256), `src/content/brand/sami.ts` (nuevo) y `assets.ts`,
+  `src/components/brand/SamiLogo.tsx` y su CSS Module (nuevos),
+  `SamiLogoMark.tsx`/CSS, `SamiSpotlight.tsx`, `SamiConversation.tsx`/CSS,
+  `SamiHero.tsx`/CSS, `HeroDisplay.tsx`, `PlanBoard.tsx`/CSS,
+  `SamiChatIntegration.tsx`, `src/app/globals.css`, `foundation/page.tsx`,
+  DEC-007, DEC-017 y `references/sami-logo-brand-manual.md`.
+- Variantes: horizontal a color fondo oscuro en Home (56 px) y en el hero de
+  `/sami/` (72–136 px), porque ambas superficies SAMI son oscuras en los dos
+  temas. Isotipo en avatares de la conversación (Home y ejemplos de `/sami/`,
+  30 px), perilla de `/plans/` (26 px), tarjeta del add-on SAMI (64 px),
+  launcher del chatbot (40 px / 34 px en móvil) y `data-brand-image-url` /
+  `data-assistant-icon` de AnythingLLM. Horizontal fondo claro sólo en la
+  muestra de `/foundation/`; vertical sin copiar (ningún espacio cuadrado o
+  vertical lo requiere). Monocromos sin usar.
+- `SamiLogo` completa el espacio libre de 0.25 H (el SVG trae 13/120; se
+  añade 0.0875 de la altura) y rechaza alturas que dejen el arte bajo 24 px
+  (horizontal) o 16 px (isotipo). En los círculos del launcher y la perilla,
+  el tamaño se calculó para que las esquinas de la hoja conserven 0.25 H.
+- Movimiento retirado: `SamiLogoMark` ya no es Client Component ni monta
+  video, póster, rotación por rAF, halos ni intro; se quitaron el giro de la
+  perilla y del add-on en `/plans/`, el reveal propio del logo en ambos
+  heroes y los atributos `data-sami-motion-scope` sin consumidor. La perilla
+  conserva su desplazamiento. El lockup del hero ya no repite “SAMI” en texto
+  junto al wordmark “Sami” (alt “SAMI”); se conserva el tagline. Copy, enlaces,
+  analytics, precios (Professional $159) y comportamiento del chat intactos.
+- Colores: sin cambios. Las superficies SAMI existentes (#02090d y tokens
+  SAMI) ya dan contraste a ambas variantes; no se crearon tokens con la
+  paleta del manual.
+- Archivos antiguos sin uso, conservados como referencia: `sami.svg`,
+  `sami-logo.webp`, `sami-poster.png`, `sami-animation.webm` y
+  `public/images/sami/hero-swirl.webp` (cinta decorativa, ya sin consumidor).
+  Los dos primeros quedan `legacy` en el manifiesto y no se muestran en
+  `/foundation/`. Sus rutas sólo persisten como texto en chunks que ya
+  empaquetaban el manifiesto completo (integrations, printers). No se
+  hallaron logos incrustados en imágenes compuestas (`hero-bg.webp` es
+  sólo fondo).
+- Validación: lint, typecheck, docs:check (59 documentos / 290 referencias),
+  build webpack (44 rutas) y `git diff --check` en una copia temporal con
+  dependencias Linux del mismo lockfile (Node 22 de la VM; el repo no se tocó).
+  Navegador integrado sobre el dev server local: Home, `/sami/`, `/plans/` y
+  `/foundation/` a 1024 px y 375 px, claro y oscuro; variantes correctas,
+  proporción 3.167 / 1.0, sin overflow horizontal ni video; perilla mensual/
+  anual con `translate` 42 px y `rotate: none`; launcher e icono de cabecera
+  del chat con el isotipo (48 px).
+- Observaciones: la diferencia `#0B2540` (manual) vs `#0A1F44` (dos SVG
+  monocromos blancos) sigue abierta con Diseño. El glow de `GridPattern` en
+  `/plans/` y una sección de Home tienen overflow oculto desplazable si se usa
+  `scrollIntoView`; no afecta el scroll normal ni se tocó. Pendiente: ver el
+  avatar del asistente dentro de una respuesta real (no se envió mensaje al
+  bot de producción), dispositivo físico y Montserrat autohospedada.
+
+## En curso — renovación de medios con Envato, página por página (18 de noviembre de 2026)
+
+- Responsable: Claude, `dev`, por instrucción de Erick. Claude asume las dos
+  tareas abiertas de Codex: “En espera de acceso — aplicar fotografías
+  Envato” y “En curso — imágenes Envato de Explore Listaso”. Codex no
+  continúa esas tareas; sus reservas pasan a Claude.
+- Alcance: revisar cada página y sección, sustituir fotos y videos por
+  recursos de Envato (licencia premium) y ajustar secciones cuando convenga;
+  heroes revisados uno por uno, la mayoría con motion graphics propios.
+  Aprobación de Erick por página antes de descargar e integrar.
+- Preparativos hechos: DEC-028, skill `listaso-media-curation`, nota en
+  `imagery-and-icons.md`, catálogo de Skills y auditoría
+  `docs/quality/MEDIA_AUDIT_2026-11-18.md` (video Pexels repetido Home /
+  Pre-sales, 21 portadas Magnific que no reproducen, seis archivos repetidos
+  entre rutas).
+- Reserva activa: `src/content/media/`, `public/images/`, `public/videos/` y
+  consumidores de medios de la página en curso (se anunciará por página).
+- Acceso: sesión de Envato iniciada por Erick en el navegador integrado;
+  las fichas muestran “Download” (sin “Subscribe”). Aún no se descarga ni se
+  licencia ningún recurso. Sin cambios en el sitio, dependencias, commit ni push.
+- Home, workflow: integradas las cuatro composiciones de Marketing con alt
+  descriptivo (`public/images/home/workflow/`, 27–90 KB por archivo); retirado
+  el video Pexels de Home, scrim y caption superpuesto; arte por paso en móvil.
+  Capacidades: retirado el indicador “01 / 04”. Validación: `tsc --noEmit` y
+  ESLint de los archivos tocados correctos; build pendiente en la Mac (la VM no
+  tiene pnpm ni Node 24). QA en el servidor de desarrollo de Erick a 1440×900
+  (oscuro) y 390×844 (claro): imágenes cargan, sin overflow horizontal.
+  `WorkflowVideo.tsx` queda sin uso; borrar requiere permiso.
+- Home, capacidades: integradas las cuatro fotos Envato que eligió Erick
+  (IDs y autores en `src/content/media/home.ts` y en el contrato Home), con
+  alt descriptivo, `object-position` por foto y medios ya no `aria-hidden`.
+  Licenciadas además, sin uso: 2 fotos de la primera propuesta
+  (`assets/media/masters/envato/_unused/`). Nueva estructura de originales
+  `assets/media/` (masters ignorados por Git). Validación: `tsc` y ESLint
+  correctos; QA en dev a 1440×900 claro y 390×844: cuatro imágenes cargan,
+  sin “01 / 04”, sin overflow. Build pendiente en la Mac.
+- Pendiente de limpieza (requiere permiso de borrado): fotos Pexels antiguas
+  de Home en `public/images/home/{sales,inventory,delivery,office,ecommerce,
+  forms,integrations,industries}-*.webp` y `WorkflowVideo.tsx`, ya sin uso.
+- Limpieza Home hecha con permiso de Erick: 24 archivos Pexels y
+  `WorkflowVideo.tsx` borrados.
+- Products, Explore Listaso: seis fotos Envato integradas (detalle en el
+  contrato Products). `tsc` y ESLint correctos; QA dev 1440×900 y 390×844 sin
+  overflow, imágenes 200 OK. DSD (547e505d) integrada después; build en la
+  Mac pendiente.
+- Products, lista del explorador: iconos 44/40 px, sin numeración (lista y
+  chip), línea de acento a altura completa en hover y seleccionado. `tsc` y
+  ESLint correctos; QA dev 1440 y 390 sin overflow.
+- Regla global (Erick): las líneas de acento en degradado se recortan a las
+  esquinas de su contenedor (`overflow: clip`, sin redondear la línea).
+  Auditadas las líneas laterales/superiores del sitio: corregidas
+  `ProductsHub` (lista del explorador) y `ProductsConnection` (tarjeta de app);
+  `QuestionTypesCarousel`, `IdeasShowcase` y `NetSuiteHero` ya recortaban;
+  `SupportTriage` y `FeatureIndex` están separadas de las esquinas; `FaqList`
+  no tiene esquinas. Regla añadida a `layout-and-surfaces.md`.
+- Pre-sales, hero: motion graphic con artes de Marketing
+  (`PreSalesHeroArtwork`, CSS). `tsc` y ESLint correctos; QA dev 1440×900 y
+  390×844: composición como la referencia, animaciones activas, sin overflow.
+  Quedan sin uso `PreSalesHeroMedia.tsx` (`OrderPanel`) y `orderExample`;
+  `hero-tablet-store.webp` sigue en el primer paso de StoreVisit.
+- Pre-sales, secciones: bento con dos clips Envato (`EditorialVideo`,
+  `src/content/media/video.ts`) y visita a tienda con cuatro fotos Envato.
+  `tsc` y ESLint correctos; QA dev 1440 y 390: clip visible reproduce
+  (`currentTime` avanza), el de fuera de pantalla no se descarga, pausa
+  manual funciona, cuatro fotos cargan, sin overflow. Videos de reserva en
+  `assets/media/masters/envato/_video-library/`. Sin uso ahora:
+  `StoreVisitVideo.tsx`, `preSalesVideo` y `public/videos/home/warehouse-picking-4292299.mp4`.
+- `EditorialVideo` sin botón de pausa por decisión de Erick.
+- Direct Store Delivery, hero: motion graphic `DsdHeroArtwork` con artes de
+  Marketing. `tsc` y ESLint correctos; QA dev 1440×900 y 390×844: overlays
+  alineados (toque, “Tax 15%”, tarjeta) con animaciones congeladas en sus
+  fotogramas clave, sin overflow. Sin uso ahora: `DsdHeroMedia.tsx`
+  (`TruckStockPanel`).
+- Direct Store Delivery, Features: tarjetas por resultado siempre visibles
+  (sin acordeón) y reagrupación por afinidad. `tsc` y ESLint correctos; QA dev
+  1440 y 390 sin overflow.
+- Direct Store Delivery, “Built for your drivers”: clip Envato de la
+  biblioteca + factura en una composición; `ColorBand` con `visual`.
+  “Mercado La Esperanza” reemplazado por “Customer Name 001” en
+  `src/content/home/en.ts` (fuente de todos los mocks). QA dev 1440 y 390:
+  clip reproduce, sin “Mercado” en la página, sin overflow.
+- B2B e-Commerce, Features: clip Envato de la biblioteca en `StoreShowcase`
+  (`src/content/media/b2b-ecommerce.ts`). `tsc` y ESLint correctos; QA dev
+  1440 y 390: clip reproduce, sin overflow. Queda en la biblioteca:
+  “Man using tablet device in department store” y “Worker delivers box”.
+- Delivery, hero: motion graphic `DeliveryHeroArtwork` con artes de
+  Marketing. `tsc` y ESLint correctos; QA dev 1440×900 (fotograma clave
+  congelado: puntos, línea y firma alineados) y 390×844 sin overflow.
+  Sin uso ahora: `DeliveryHeroMedia.tsx` (`StopPanel`).
+- Delivery, Features: clip Envato 2deeb3ae en `FeatureIndex`
+  (`src/content/media/delivery.ts`). `tsc` y ESLint correctos; QA dev 1440 y
+  390: reproduce durante el recorrido, se pausa al salir, sin overflow.
+- Delivery, “Why it matters”: clip Envato cebcebdd y ruta en bucle con el
+  camión al frente y centrado en cada parada (verificado por medición: 0 px
+  de diferencia al detenerse, desktop y 390 px). Sin overflow. Corrección:
+  marcado al llegar y beneficios en orden de ruta; secuencia verificada
+  con MutationObserver (0→1→2→3, reinicio, 0→1→2…).
+- Inventory, hero: motion graphic `InventoryHeroArtwork` con artes de
+  Marketing (foto con insignias Receive/Pick & Pack/camión y tarjeta
+  Warehouse/Ref Number). Se limpió un resto blanco en la esquina inferior
+  izquierda de la foto al exportar (el original queda intacto). `tsc` y
+  ESLint correctos; QA dev 1440×900 (fotograma congelado: anillos, pulso de
+  escaneo, campos y cursor alineados) y 390×844 sin overflow.
+  Ampliado a petición de Erick: hasta 36rem en desktop (576 px a 1440) y
+  27rem en tablet; ancho completo en móvil. Sin overflow.
+  Sin uso ahora: `InventoryHeroMedia.tsx`.
+- Inventory, Features y “Built for food distribution”: tres clips Envato
+  (40573c00 y 3a1ef37d en las celdas con foto del bento; 658af247 junto al
+  panel de planes en `FreshProduct`), registro en
+  `src/content/media/inventory.ts`, 1280×720 sin audio (348–442 KB). Sustituyen
+  las fotos Magnific `warehouseInspector`, `tabletFactory` y `barcodeScan` en
+  esta página. `tsc` y ESLint correctos; QA dev 1440 y 390: los tres
+  reproducen, sin overflow.
+- Siguiente paso: según indique Erick.
+
+## Cerrado — manual y originales de logo SAMI preservados (18 de noviembre de 2026)
+
+- Solicitud directa de Erick: preparar la renovación, actualizar la skill con
+  las propiedades del manual y conservar los archivos antes de quitar la carpeta
+  fuente `Sami_logo_Original/`.
+- Copiadas 44 piezas (SVG editable, PDF vectorial, PNG, manual PDF, tres fuentes
+  Montserrat y licencia OFL) a `assets/brand/sami/original-delivery-v1/`;
+  excluido sólo `.DS_Store`. Los originales no se modificaron.
+- Actualizada `listaso-design-system` con colores del arte, variantes,
+  proporciones, área de protección, mínimos y usos incorrectos. Se corrigieron
+  las referencias obsoletas sobre disponibilidad de vectores. La paleta del
+  manual queda limitada al logo; no cambian tokens ni el logo activo en la web.
+- Copia comparada con el origen por checksum (sin diferencias); los 13 SVG
+  pasan `xmllint`. Diferencia observada: dos SVG monocromos blancos usan
+  `#0A1F44` en los puntos, frente a `#0B2540` en la paleta del manual; queda
+  registrada para resolver con Diseño sin alterar los originales.
+- Validación: `docs:check` y `git diff --check`; la validación oficial de la
+  skill no pudo ejecutarse porque falta PyYAML en el runtime. Se revisó el
+  frontmatter y los enlaces de referencia manualmente. Sin cambios al sitio.
+
+## Cerrado — precio Professional de SAMI (18 de noviembre de 2026)
+
+- Solicitud directa de Erick: actualizar SAMI Professional de $129 a $159 por
+  equipo/mes. Actualizadas la página `/sami/` y su mención duplicada en Home.
+- Starter ($59), Business ($299), onboarding, límites y prueba de 14 días sin
+  cambios. DEC-025 y contratos editoriales registran el precio vigente.
+- Validación: lint, typecheck, docs:check (58 documentos / 286 referencias),
+  build webpack (44 rutas) y `git diff --check` correctos. Sin dependencias,
+  commit ni publicación.
+
+## Cerrado — identidades de movimiento QuickBooks y Sage (18 de noviembre de 2026)
+
+- Codex, dev. Solicitud de Erick: diferenciar visualmente ambos heroes.
+- Reserva: QuickBooksConnection.tsx/CSS, SageLayout.tsx, contrato y worklog.
+- QuickBooks: intercambio continuo por arcos, puntos circulares y ritmo ágil.
+  Sage: circuitos ortogonales, paquetes cuadrados y cadencia más medida.
+  Mantener controles, fallback, responsive, copy, logos y datos existentes.
+- Implementado: QuickBooks usa arcos, círculos y ciclo de 3.8s; Sage usa
+  circuitos ortogonales redondeados, paquetes cuadrados, puertos, tiles
+  rectangulares y ciclo de 5.8s. Sentido fijo en cada canal, velocidad periódica,
+  mismos controles y cleanup; sin cambios de claims, datos ni certificación.
+- Validación: lint, typecheck, docs:check (58 documentos / 286 referencias),
+  build webpack (44 rutas) y diff correctos. Navegador IAB: ambas rutas a
+  320/390/1200px sin overflow en elementos del hero; formas diferenciadas,
+  transforms activos y pausa/reanuda de Sage comprobados. Viewport restaurado.
+  No se emuló reduced motion ni se probó dispositivo físico en esta pasada.
+- Sin dependencias nuevas, commit ni push. Reserva liberada.
+
+## En espera de acceso — aplicar fotografías Envato (18 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud de Erick. Alcance: diez fotografías
+  candidatas del inventario para secciones no hero de Inventory, Delivery,
+  Forms e Industries; no sustituir videos de demo con stock.
+- Se revisaron los consumidores reales: `FreshProduct`, `WhyItMatters`,
+  `FormsIdeas` e `IndustryCards`. Los marcos actuales son 4:3, 4:3, 4:5 y 16:9
+  respectivamente; cada imagen necesita recorte y optimización local.
+- Envato muestra `Sign in` y al pulsar `Download` abre `Subscribe to download`.
+  No se obtuvieron los diez originales ni se cambiaron archivos visibles.
+  Erick indicó que iniciará sesión y avisará. Siguiente paso: descargar con
+  licencia desde su sesión, optimizar, registrar fuente/autor y aplicar medios;
+  después verificar desktop, móvil y checks.
+
+
+## Cerrado — hero Sage 100 conectado (18 de noviembre de 2026)
+
+- Codex, dev, solicitud directa de Erick. Sage usa ProductHero con el logo
+  oficial y Listaso, comunicación de ida/vuelta, pausa y reduced motion.
+  Se parametriza el puente existente de QuickBooks sin alterar sus defaults.
+  Copy, CTA, filas de sincronización y secciones inferiores conservados.
+- Archivos: SageLayout.tsx y QuickBooksConnection.tsx. Sin dependencias nuevas.
+- Lint, typecheck y build ejecutados; revisión visual responsive pendiente.
+  Sin commit ni push.
+
+## Cerrado — hero QuickBooks y certificación (18 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud de Erick y badge proporcionado.
+  Reserva: `QuickBooksHeroMedia.tsx`, su CSS Module, nuevo `QuickBooksConnection`,
+  `src/content/integrations/systems.ts` (metadata del badge), recurso final,
+  contrato Integrations y worklog.
+- Reemplazar el puente de texto por ambos logos con comunicación GSAP y pausas;
+  destacar Certified ProAdvisor Online con la imagen original. Conservar copy,
+  listados Desktop/Online, rating y datos del preview. No cambiar la página de
+  otros sistemas ni el hero compartido.
+- Implementado: dos logos oficiales, canales curvos y puntos de ida/vuelta en
+  ciclo de 4.8s; GSAP aislado con cleanup, pausa manual/hover/foco/visibilidad y
+  estado estático para movimiento reducido. Insignia original (68KB) destacada
+  con texto exacto Certified ProAdvisor / QuickBooks Online; metadatos separados
+  de los listados de integración. Se conservan las cinco filas del preview,
+  rating y destinos/analytics de las ediciones.
+- Validación: lint, typecheck, docs:check (58 documentos / 286 referencias),
+  build webpack (44 rutas) y diff correctos. Navegador IAB: 320, 390, 768,
+  1024, 1200 y 1440px; textos sin recorte, badge cargado, hero sin elementos
+  fuera de su ancho, puntos avanzan y control pausa/reanuda. Vista oscura
+  inspeccionada; emulación de movimiento reducido y dispositivo físico pendientes.
+- Observación ajena al hero: a 1024px el documento muestra overflow de paneles
+  ocultos del header; los elementos de este hero permanecen dentro del viewport.
+  No se modificó el header compartido. Viewport restaurado.
+- Sin dependencias nuevas, commit, push ni publicación. Reserva liberada.
+
+## Cerrado — curaduría de medios fuera de Home (18 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud de Erick. Alcance: inventariar enlaces
+  candidatos de Envato para las páginas enumeradas en la hoja de Marketing,
+  excluyendo Home y todas las imágenes hero. Sin cambios de medios en la web.
+- Se creó la pestaña `MK-Curaduría Envato 18-11` en el inventario de Marketing:
+  129 entradas revisables vinculadas con la fila original, incluidas siete
+  propuestas separadas para Industries. Diecisiete URL de Envato son candidatas;
+  el resto se clasifica como producción interna, marca oficial, fotografía
+  auténtica, contenido editorial existente o medio innecesario.
+- Auditoría de código: fuera de Home sólo se montan `<video>` en Pre-sales y en
+  el logo de SAMI. Los renglones de VIDEO de las demás rutas son briefs de
+  producción, no recursos ya implementados. Los clips de Envato de la hoja son
+  metraje contextual, no demostraciones del producto Listaso.
+- La curaduría no confirma licencia, encuadre final ni aprobación editorial.
+  Siguiente paso: revisar candidatos por página con Marketing, obtener licencias
+  y producir capturas/animaciones reales de interfaz antes de integrarlos.
+
+## Cerrado — legibilidad móvil del hero Integrations (18 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud de Erick. Reserva: CSS Modules de
+  `IntegrationsHero` y `IntegrationsOrbit`, coordenadas de `IntegrationsOrbit.tsx`,
+  contrato Integrations y worklog.
+- Dar más altura a la red móvil, etiquetas de 12px con ancho uniforme, iconos
+  de al menos 52px y mayor separación vertical. Mantener coordenadas compartidas
+  con SVG, loop y enlaces. Simplificar el brillo de partículas en móvil.
+- Comprobación por medidas DOM a 320, 390, 430, 640, 768 y 1024px: sin
+  intersección entre logos/etiquetas de marcas distintas, sin nombres recortados
+  ni overflow horizontal. Inspección visual a 320 y 390px y transforms de los
+  ocho puntos activos; pausa, enlaces y ciclo conservados. Viewport restaurado.
+- Lint, typecheck, docs:check (58 documentos / 286 referencias), build webpack
+  (44 rutas) y diff correctos. Sin emulación adicional de movimiento reducido,
+  medición de campo ni dispositivo físico. Sin commit ni push. Reserva liberada.
+
+## Cerrado — ritmo y alineación tecnológica de Integrations (18 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud de Erick. Reserva:
+  `IntegrationsOrbit.tsx`, su CSS Module, contrato Integrations y worklog.
+- Ordenar ocho nodos de igual tamaño sobre ejes simétricos. Viajes ERP/Listaso
+  de 3.6s (antes 4.4s), con fases escalonadas y ocho rutas animadas para que
+  varios puntos sigan visibles cuando otros pasan bajo los logos. Ciclo de 3.6s, sin enlaces entre ERPs. Añadir bordes aqua, líneas de
+  respaldo suaves y marcas técnicas estáticas en el centro.
+- Validación: lint, typecheck, docs:check (58 documentos / 286 referencias),
+  build webpack (44 rutas) y diff correctos. Revisión desktop 1440×960 y móvil
+  390×844: nodos alineados, labels legibles, sin overflow; ocho partículas
+  con transforms actualizados y varias visibles simultáneamente. Viewport
+  restaurado. No se repitieron emulación de reduced motion ni prueba física.
+- Sin dependencias nuevas, commit ni push. Reserva liberada.
+
+## Cerrado — reproducción de videos fuera de Home (18 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por reporte de Erick. Reserva:
+  `src/components/sections/product/pre-sales/StoreVisit.tsx`,
+  `src/components/sections/product/pre-sales/StoreVisitVideo.tsx` si requiere
+  ajuste, y este worklog. Riesgo: preservar movimiento reducido y carga diferida.
+- Auditoría de rutas con `<video>`: Home contiene el clip de flujo y el logo
+  SAMI; `/sami/` monta el mismo logo, que termina su intro de 2 s y queda en
+  poster; `/pre-sales/` tenía un componente de video y recurso registrados,
+  pero no insertaba el componente en la página. Las otras rutas no montan videos.
+- Corrección: montar el clip de almacén sobre la foto de respaldo del cuarto
+  paso de “A store visit”. La lógica existente reproduce sólo al activar el
+  paso, estar visible y permitir movimiento; pausa fuera de vista.
+- Verificación local: en `/pre-sales/`, el cuarto paso quedó activo, el MP4
+  cargó sin error y avanzó de 0.26 s a 4.78 s sin estar pausado. En `/sami/`,
+  WebM cargó sin error, reprodujo su intro de 2 s y dejó el póster. Home
+  conserva sus dos elementos `<video>` y su carga diferida. `pnpm lint`,
+  `pnpm typecheck`, `pnpm docs:check`, `pnpm build --webpack` (44 rutas) y
+  `git diff --check` pasaron. No se añadió dependencia ni se publicó el sitio.
+- Reserva liberada. La intro SAMI de una sola reproducción y la ausencia de
+  videos en las otras rutas son el comportamiento actual, no fallos de carga.
+
+## Cerrado — comunicación directa ERP y Listaso (18 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción de Erick. Reserva:
+  `IntegrationsOrbit.tsx`, `IntegrationsOrbit.module.css`, contrato Integrations
+  y este worklog; la tarea de medios Products conserva sus reservas.
+- Retirar todo enlace visual entre ERPs. Cada sistema tiene una conexión
+  exclusiva con Listaso y un punto que viaja al ERP y regresa por la misma línea.
+  Secuencia de 32s con solapado breve (máximo dos puntos), sin saltos al repetir.
+- Validación: lint, typecheck, docs:check (58 documentos / 286 referencias),
+  build webpack (44 rutas) y diff sin errores. Revisión local desktop y 390×844:
+  ocho trazos comienzan en Listaso, ocho enlaces, sin overflow móvil; trazos
+  horizontales/verticales usan gradientUnits=userSpaceOnUse para mostrarse.
+  Viewport restaurado. Aviso de hidratación observado: atributos de Grammarly
+  añadidos al body por la extensión; no corresponde al componente.
+- Sin commit ni push. Reserva liberada; prueba en dispositivos físicos y
+  emulación manual de movimiento reducido siguen pendientes.
+
+## En curso — imágenes Envato de Explore Listaso (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción directa de Erick. Alcance inicial:
+  sustituir el preview de Inventory por un recurso Envato licenciado y ligero;
+  documentar el criterio de encuadre para las nueve cards. Reserva:
+  `src/content/media/products.ts`, `src/components/sections/products/productPreviews.ts`,
+  `public/images/products/hub/` y este worklog.
+- Observación: el marco es 8:5 desktop y 4:3 móvil. El clip Envato de Inventory
+  hallado dura 14 s, es 16:9 y no está en loop; foto 3:2 ofrece recorte cercano
+  en ambos tamaños y no añade peso de reproducción ni movimiento automático.
+- Riesgo: utilizar recursos Envato únicamente con licencia comercial confirmada
+  y atribución/ID registrados; nunca simular un cliente o empleado real.
+- Estado: descarga, optimización e integración de la primera imagen en curso;
+  el resto de las cards mantiene sus medios actuales hasta completar su selección.
+
+## Cerrado — continuidad de red e iconos actualizados (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción de Erick. Reserva:
+  `IntegrationsHero.tsx`, `IntegrationsHero.module.css`, `IntegrationsOrbit.tsx`,
+  `IntegrationsOrbit.module.css`, `public/brand/integrations/`, contrato y worklog.
+- Sustituir los SVG por los iconos recibidos; red navy abierta como la nueva
+  referencia, nombres debajo y enlaces directos. Rehacer el loop con rutas
+  cerradas y partículas continuas, sin mover los anclajes de las conexiones.
+- Implementado: iconos `-icon.svg`, fondo navy, grilla y red abierta como la
+  referencia; nombre/enlace debajo. Tres partículas en rutas cerradas de 24s,
+  con geometría cacheada y transforms, sin re-renders ni lecturas por frame.
+  Anclajes inmóviles, pausa independiente por mouse/foco/usuario/visibilidad,
+  y `matchMedia` para breakpoint y movimiento reducido. Sin dependencias nuevas.
+- Validación: lint, typecheck, docs:check (58 documentos / 286 referencias),
+  build webpack (44 rutas), `git diff --check`. Navegador: desktop, 768×1024 y
+  390×844; sin overflow horizontal, ocho enlaces, pausa mantiene transforms
+  idénticos, QuickBooks abre su ruta y vuelve al hub. Viewport restaurado.
+- Límites: no se emularon tema oscuro ni movimiento reducido en navegador;
+  fallback inspeccionado en código. Sin mediciones de campo LCP/CLS/INP ni
+  prueba en dispositivos físicos. Sin commit ni push. Reserva liberada.
+
+## Cerrado — refinamiento visual del hero Integrations (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción directa de Erick y nueva aclaración
+  con la misma referencia. Reserva: `IntegrationsHero.module.css`,
+  `IntegrationsOrbit.tsx`, `IntegrationsOrbit.module.css` y este worklog.
+- Ajustar la constelación desktop a posiciones elípticas orgánicas, con círculos
+  de marca, anillos, conectores aqua/azules y nodos de flujo tomados del arte.
+  Mantener grilla radial en móvil para evitar choques; no recolorear los SVG de
+  los fabricantes.
+- Riesgos bajo control: el contenido sigue enlazado y disponible en HTML; GSAP
+  conserva limpieza, pausas, reduced motion y límites de movimiento.
+- Desktop: posiciones elípticas inspiradas por el arte, con nodos de marca,
+  anillos y flujo azul/aqua. Móvil conserva la retícula radial para proteger la
+  legibilidad de los ocho logos y etiquetas. “Connected” adopta el acento del
+  tema; no se recolorean los SVG.
+- Validación: lint, typecheck, docs:check (58 archivos / 286 referencias),
+  build webpack (44 rutas) y `git diff --check` correctos. Revisión visual
+  desktop/tema claro completa. Comprobaciones manuales de móvil, tema oscuro y
+  movimiento reducido siguen pendientes.
+
+## Cerrado — hero animado de Integrations (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción de Erick y referencia visual
+  entregada en `Recursos Web __ MKT/Integrations/Hero integrations/`.
+  SVGs de marca recibidos desde `Recursos Web __ MKT/LOGOS Integrations/` y
+  copiados sin modificar a `public/brand/integrations/`.
+- El hero conserva su H1, descripción, breadcrumb y CTA. Una constelación
+  responsiva pone Listaso al centro y los ocho sistemas enlazados alrededor;
+  los conectores y logos tienen movimiento suave continuo, con pausa manual,
+  pausa al hover/foco, fuera de viewport y pestaña oculta, y estado estático
+  para `prefers-reduced-motion`. Cada marca enlaza a su página y lleva
+  `integration_card_click`.
+- Archivos de presentación: `IntegrationsHero`, `IntegrationsOrbit`, sus CSS
+  Modules, ruta `/integrations/` y este worklog. No se añadieron dependencias.
+- Verificación: `pnpm lint`, `pnpm typecheck`, `pnpm docs:check` (58 documentos /
+  286 referencias), build webpack (44 rutas) y `git diff --check` correctos.
+  Inspección visual en desktop/tema claro confirma ocho logos cargados, centro,
+  etiquetas, conectores y controles. Click pausa/reanuda el movimiento; el árbol
+  accesible confirma ocho enlaces con rutas. QA manual en móvil, tema oscuro y
+  prefers-reduced-motion queda pendiente.
+- Sin commit ni push.
+
+## Cerrado — Skill motion-design y plan del video promocional (17 de noviembre de 2026)
+
+- Responsable: Claude, `dev`, por solicitud directa de Erick. Archivos:
+  `.agents/skills/motion-design/`, `docs/skills/SKILLS_CATALOG.md`,
+  `docs/handoffs/2026-11-17-promo-video-plan.md`,
+  `docs/handoffs/2026-11-17-adobe-mcp-install-guide.md`, `docs/README.md` y este worklog.
+- Skill `motion-design` instalada desde LottieFiles (commit `2e1f3c0`, MIT),
+  verificada por hash Git; ampliada a video y publicidad con límites Listaso.
+  La adaptación previa de Codex se conserva en `listaso/web-interaction.md`.
+- Plan y alcance del video promocional: entregables, narrativa borrador con
+  copy aprobado, especificación de movimiento, enfoques de producción e insumos.
+- No se produjo, renderizó ni publicó nada; sin dependencias ni conectores.
+- Decisiones de Erick: publicación con el cutover a `.com`; TikTok, LinkedIn,
+  Instagram/Facebook, YouTube y web; CTA visitar el sitio; música + texto en
+  inglés; producción en Premiere/After Effects vía MCP de Adobe + Claude;
+  destacar SAMI, productos de campo, integraciones ERP y cifras; aprueba
+  Marketing. Estimación de recursos (hipótesis) en la sección 9 del plan.
+- MCP comunitarios analizados (Premiere `hetpatel-11` commit `b866e64`, AE
+  `Dakkshin` commit `88d5fbf`): viables con condiciones. Guía paso a paso en
+  `docs/handoffs/2026-11-17-adobe-mcp-install-guide.md`; nada instalado.
+- Siguiente acción: Erick ejecuta la guía (incluye ajustes de seguridad de
+  Adobe y `sudo`); Claude verifica la conexión y redacta guion y storyboard.
+- Sin commit ni push.
+
+## Cerrado — alineación de badges de apps (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción directa de Erick. En la lista de
+  apps, Apple y Google Play tienen columnas estables: Apple a la izquierda y
+  Google Play a la derecha aunque una app sólo esté disponible en una tienda.
+  En pantallas menores de 30rem, el nombre se apila arriba y las columnas de
+  badges se conservan.
+- Implementación en `ProductExplorer.tsx` y `ProductsHub.module.css`; contrato
+  de Products actualizado. No se alteran destinos, métricas ni orden de apps.
+- Validación: lint, typecheck, docs:check (56 documentos / 276 referencias),
+  build webpack (44 rutas) y `git diff --check` correctos. Revisión visual de
+  Pre-sales en desktop: las filas con dos tiendas y la fila sólo Apple mantienen
+  sus columnas respectivas; el breakpoint menor de 30rem apila el nombre sin
+  comprimir la cuadrícula de badges.
+- Sin commit ni push.
+
+## Cerrado — composición del pie de las tarjetas (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción directa de Erick. Archivos:
+  `ProductExplorer.tsx`, `ProductsHub.module.css`, `hub.ts`, arquitectura,
+  contrato Products y este worklog.
+- En cada ficha, nombres y badges de apps quedan a la izquierda; “Explore
+  product” se mueve a la derecha. Los badges crecen a 6.5rem, aumenta la escala
+  de enlaces y la composición mantiene el apilado móvil.
+- El grupo inicial ahora se llama “AI Assistant”; el producto conserva el
+  nombre SAMI.
+- Verificación: lint, typecheck, docs:check (56 documentos / 276 referencias),
+  build webpack (44 rutas) y `git diff --check`. Revisión visual en desktop y
+  390×844: grupo AI Assistant, badges agrupados junto al nombre a la izquierda,
+  CTA a la derecha y apilado móvil sin overflow.
+- Sin commit ni push.
+
+## Cerrado — densidad de lista y destinos de productos (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción directa de Erick. Reserva:
+  `ProductExplorer.tsx`, `ProductsHub.module.css`, `src/content/products/hub.ts`,
+  contrato Products, arquitectura actual y este worklog.
+- Los nombres de productos del lado izquierdo aumentan de tamaño, cada uno
+  muestra su resumen aprobado de una línea y se reduce la altura de las filas
+  para acortar el recorrido total. El panel permanece sticky en desktop y la
+  tarjeta se mantiene inline en móvil. Los badges Apple/Google quedan separados
+  por 12px.
+- Enlaces ajustados según Erick: Warehouse Inventory y Advanced Inventory
+  (Google Play), Delivery (Google Play), Listaso Advanced (App Store) en
+  Pre-sales, B2B Sales (Apple y Google Play) y aplicación de escritorio para
+  SAMI, BackOffice, Forms and Surveys y Custom Development.
+- Verificación: `pnpm lint`, `pnpm typecheck`, `pnpm docs:check` (56 documentos /
+  276 referencias), `pnpm build --webpack` (44 rutas) y `git diff --check`.
+  QA local 1440×960 y 390×844: títulos, resúmenes, card inline, opciones de
+  inventario y enlace desktop de SAMI visibles; sin overflow móvil.
+- Sin commit ni push.
+
+## Cerrado — lectura por tarjeta y badges de descarga (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud de Erick. Se mantiene el preview
+  sticky de escritorio y la tarjeta inline móvil; cada producto reserva un
+  tramo moderado de scroll y la transición entra lateralmente según la dirección.
+- Las tarjetas reducen el espacio interno y agrupan apps por nombre. Los SVG
+  entregados se sirven localmente como badges enlazados a las URLs oficiales
+  existentes en el catálogo. Se preserva la apertura en pestaña nueva y el evento
+  `external_appstore_click`.
+- URL por asociar: el sitio conserva un enlace App Store llamado “Listaso
+  Advanced”, pero no declara que sea la app de Advanced Inventory. Falta
+  confirmar esa relación o compartir la URL correcta; también falta Delivery
+  para App Store, Listaso B2B Sales para Google Play y las plataformas de SAMI,
+  BackOffice, Forms and Surveys y Custom Development (si aplica).
+- Validación: lint, typecheck, docs:check (56 documentos / 276 referencias),
+  build webpack (44 rutas) y `git diff --check`. Revisión visual local en
+  390×844 y desktop: lectura completa, badges legibles y sin overflow móvil;
+  interacción scroll avanzó de Pre-sales a Direct Store Delivery en desktop.
+- Se retiró el reveal del contenedor largo y del preview para evitar que el
+  umbral de visibilidad ocultara el contenido. Sin commit ni push.
+- Sin commit ni push.
+
+## Cerrado — panel estable para leer cada producto (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, a petición directa de Erick. En desktop, el preview
+  queda sticky junto a la lista. En móvil, aparece debajo de la fila seleccionada
+  y permanece en el flujo para que la tarjeta se lea completa y no tape opciones.
+  Se mantienen las filas actuales sin altura adicional; ScrollTrigger cambia el
+  producto al recorrerlas. Clic, enlaces y contenido se conservan; el marco no
+  se desplaza durante el fundido de imagen.
+- Verificación: lint, typecheck, docs:check, build webpack y `git diff --check`
+  correctos. QA visual desktop correcto; móvil revalidado después del ajuste.
+- Sin commit ni push.
+
+## Cerrado — transición fluida de Explore Listaso (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud directa de Erick. Referencia visual:
+  [Toast POS, “Designed for what happens mid-shift”](https://pos.toasttab.com/).
+- Se conserva la lista, copy y tarjetas existentes, incluida la selección por
+  clic y scroll. La imagen anterior cruza a la siguiente dentro del panel sticky
+  mediante opacity y una escala sutil. Los elementos inactivos de la lista se
+  atenúan y el activo recupera contraste con una transición breve. No se agregan
+  espacios ni se captura el scroll; el móvil mantiene su tarjeta inline.
+  `prefers-reduced-motion` evita la animación y mantiene el contenido nuevo
+  disponible.
+- Validación: lint, typecheck, docs:check y `git diff --check` correctos. Build
+  previo a este ajuste ya pasó; revisión visual local posterior pendiente.
+- Sin commit ni push.
+
+## Cerrado — orden de productos compartido (17 de noviembre de 2026)
+
+- Responsable: Codex, dev. Nueva fuente `src/content/products/index.ts` con orden, nombres y descripciones exactos del usuario: SAMI, Pre-sales, Direct Store Delivery, B2B e-Commerce, Inventory, Delivery, BackOffice, Forms and Surveys, Custom Development. Header desktop/móvil, footer y NextPage lo consumen; All Products y Pricing conservados.
+- `hub.ts` agrupa la secuencia compartida con SAMI primero y después Field sales, Customer ordering, Inventory & delivery y Office & more. Catálogo ajusta cuatro nombres para que coincidan. No se tocaron ProductExplorer.tsx ni CSS reservados por animación; selección inicial Pre-sales preservada. Medios, rutas, apps, descripciones de fichas, SEO y datos comerciales intactos. Contrato Products actualizado.
+- Navegador local: menú desktop 1440 px abierto por teclado y móvil 375 px con nombres/descripciones exactos, sin cortes detectados; pie e índice Products en orden. Página Pre-sales confirma nueve pasos numerados 01–09 y siguiente DSD. Chat SAMI cerrado sólo durante QA para observar menú. Export: parser verifica el orden de los nueve índices de páginas y los nueve productos únicos del explorador.
+- Lint, typecheck, build --webpack (44 rutas), docs:check (56 documentos/275 referencias) y git diff --check correctos. Inspección visual en oscuro; pendiente tema claro, tablet y dispositivo físico. No se modificó implementación del header ni el comportamiento de disclosures. Reservas de esta tarea liberadas; la reserva de animación sigue vigente. Sin dependencias nuevas, commit, push ni publicación.
+
+## Cerrado — Explore Listaso con transiciones por click y scroll (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud directa de Erick. Archivos reservados:
+  `src/components/sections/products/ProductExplorer.tsx`,
+  `src/components/sections/products/ProductsHub.module.css`, dependencias GSAP,
+  documentación de Skills/arquitectura y este worklog.
+- Implementación: botones y ScrollTrigger comparten el estado del producto
+  seleccionado. El panel sticky en desktop y la ficha dentro de la lista móvil
+  transicionan con opacity/transform, sin captura de eventos ni scroll forzado.
+  Los enlaces directos y `aria-pressed` se conservan; `gsap.matchMedia`
+  ajusta el trigger por breakpoint y respeta movimiento reducido. `useGSAP`
+  revierte timelines/triggers al desmontar o cambiar breakpoint.
+- Dependencias explícitas por solicitud: `gsap` 3.15.1 y `@gsap/react` 2.1.2.
+- Skill solicitada: adaptación local `motion-design` en `.agents/skills/`,
+  origen MIT y commit `f9a8a041b85185ee4881b3471d3415e939aac772` anotados en
+  `SOURCE.md` y `docs/skills/SKILLS_CATALOG.md`. El instalador upstream no pudo
+  resolver `github.com`; se adaptó el marco de trabajo a las restricciones
+  Listaso, sin copiar instrucciones upstream ni traer Lottie runtime.
+- Validación: `pnpm lint`, `pnpm typecheck`, `pnpm docs:check` (56 documentos /
+  275 referencias), `pnpm build --webpack` (44 rutas) y `git diff --check`.
+  Revisión local: click y scroll ida/vuelta en desktop; click y scroll en
+  viewport móvil 390×844. No se probó manualmente movimiento reducido ni el
+  tema claro. El viewport se restauró; no se alteró la preferencia del sistema.
+- Reserva liberada. Se preservan cambios previos; sin commit, push, publicación,
+  `main`, Cloudflare ni DNS.
+
+## Cerrado — ajuste tipográfico del overview Products (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud directa de Erick. Se reservó
+  `src/components/sections/products/ProductsHub.module.css` y este worklog.
+- Se redujo la escala fluida del H2 del overview de Products a
+  `clamp(2.5rem, 4.5vw, 4.25rem)`. No se modificaron otras fuentes, layout,
+  copy ni el hero mosaico superior.
+- Validación: `git diff --check` correcto. Cambio CSS localizado; sin pruebas
+  de navegador.
+- Reserva liberada. Sin commit ni push.
+
+## Cerrado — sección de infografía Products (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud de Erick. Archivos reservados:
+  `src/components/sections/products/ProductsHero.tsx`,
+  `src/components/sections/products/ProductsHub.module.css`,
+  `src/content/products/hub.ts`, contrato Products y este worklog.
+- Alcance: en el hero secundario de la referencia, ubicar primero la
+  infografía y después el copy; retirar CTA y chips de grupos; añadir eyebrow
+  Products, H2 y descripción; agrandar los cuatro iconos y enlazarlos con sus
+  páginas oficiales.
+- Copy propuesto a partir del catálogo aprobado: título “One connected system
+  for distribution”; descripción que invita a explorar los productos de sales,
+  inventory, delivery, customer ordering y Back Office. Sin nuevas métricas,
+  disponibilidad ni resultados.
+- Implementación: la infografía precede al H2/descripcion; se retiraron CTA y
+  chips, y las cuatro marcas oficiales aumentaron de tamaño y enlazan a Pre-sales,
+  Inventory, Delivery y Back Office. Se preserva el evento de analítica y cada
+  enlace incluye nombre accesible y foco visible. El mosaico superior no cambió.
+- Copy añadido al contrato de contenido. La sección permanece Server Component;
+  no requiere estado React para la interacción de navegación.
+- Verificación: `pnpm lint`, `pnpm typecheck`, `pnpm docs:check` (56
+  documentos / 275 referencias), `pnpm build --webpack` (44 rutas) y
+  `git diff --check` correctos. No se hizo revisión manual en navegador ni
+  prueba de teclado.
+- Reservas liberadas. Se preservan los cambios locales anteriores; sin commit,
+  push, publicación, `main`, Cloudflare ni DNS.
+
+## Cerrado — ajuste del hero mosaico de Products (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por corrección visual de Erick. Reserva:
+  `ProductsMosaicHero.tsx` y CSS Module, `src/content/products/mosaic.json`,
+  el tipado en `mosaic.ts`, `ProductsHero.tsx`, ruta Products, recursos en
+  `public/images/products/hub/` y este worklog.
+- Dirección aprobada en la referencia: composición de hero existente con copy
+  y CTA a la izquierda; mosaico a la derecha con seis tarjetas de producto y
+  panel central tipográfico. Sustituir la imagen plana por módulos separados,
+  animados en secuencia y navegables. Conservar el hero anterior debajo, antes
+  del CTA final, según la solicitud previa.
+- La rasterización de Marketing se corta en seis imágenes optimizadas por tile;
+  etiquetas, título, posición, tamaños y rutas se expresan en datos tipados. No
+  agregar dependencias ni alterar la fuente de Marketing.
+- Motion: entrada escalonada finita de opacidad/traslación; sin loop ambiental,
+  sin animar la acción de hover y con estado final estático en movimiento reducido.
+- Implementación: H1, texto y CTA actuales a la izquierda; seis imágenes WebP
+  separadas, centro tipográfico HTML y badges en posiciones porcentuales a la
+  derecha (`src/content/products/mosaic.json`, tipado desde `mosaic.ts`). Las
+  seis tarjetas son enlaces accesibles a sus destinos aprobados; los recursos
+  suman 72 KB. El hero
+  con diagrama previo sigue debajo de Connections, antes del CTA final.
+- Motion: aparición de 620 ms con delays escalonados; movimiento sólo en
+  `transform` y `opacity`; el hover sólo cambia sombra. Con `prefers-reduced-motion`
+  las tiles quedan visibles y estáticas.
+- Verificación: `pnpm lint`, `pnpm typecheck`, `pnpm docs:check` (56 documentos,
+  275 referencias), build webpack (44 rutas) y `git diff --check`. En el preview
+  local se observó la composición móvil a 390 px y la secuencia de entrada; el
+  árbol accesible expone los seis enlaces con nombre. No se verificó foco con
+  teclado ni el breakpoint desktop en navegador.
+- Reservas liberadas; cambios locales anteriores fuera de esta reserva
+  permanecen intactos. Sin commit, push, deploy, `main`, Cloudflare ni DNS.
+
+## Cerrado — nuevo hero visual para Products (17 de noviembre de 2026)
+
+Esta implementación de imagen plana quedó reemplazada por el ajuste de
+composición registrado arriba.
+
+- Responsable: Codex, `dev`, por solicitud de Erick. Archivos reservados:
+  `src/app/(site)/products/page.tsx`, `src/components/sections/products/ProductsHero.tsx`,
+  nuevo `ProductsMosaicHero.tsx` y CSS Module, recurso optimizado en
+  `public/images/products/hub/`, y este worklog.
+- Alcance: usar el collage entregado por Marketing en el primer hero; mover el
+  hero actual después del explorador, antes de la sección de conexión y del CTA
+  final; hacer navegables los seis módulos del collage con enlaces accesibles.
+- Referencia inspeccionada: `Recursos Web __ MKT/All products/Hero allproductos/B2B-ECOMMERCE.webp`.
+  Copia WebP optimizada a 1196×861 y 156 KB (origen: 657 KB). No modificar la
+  carpeta de referencias.
+- Rutas de los botones basadas en `productCatalog`: Pre-sales, Inventory,
+  Delivery, B2B e-Commerce, Back Office y Direct store delivery. El collage es
+  rasterizado; sus labels son parte de la imagen y los hotspots serán enlaces
+  superpuestos que conservan HTML legible, teclado y foco visible.
+- Guías Next 16.4.6 leídas para `use client` y static export; no se requiere
+  componente cliente. Motion limitado a entrada/reveal existente y estados de
+  interacción, sin loop ambiental.
+- Implementación: nuevo `ProductsMosaicHero` server-side al inicio; el collage
+  conserva proporción y escala fluida. Seis enlaces superpuestos cubren las
+  zonas de icono y conectan con las rutas oficiales ya existentes. Foco y hover
+  delimitan el área activa; el contenido se entiende sin animación y se respeta
+  la reducción de movimiento global. El `ProductsHero` anterior ahora es H2 y
+  aparece después de ProductsConnection, justo antes del CTA de cierre.
+- Verificación: lint, typecheck, docs:check (56 archivos / 275 referencias),
+  build webpack (44 rutas), `git diff --check` y export estático con las seis
+  rutas/orden de secciones correctos. No había servidor local disponible para
+  una revisión de navegador; mobile/tablet se verifican por CSS proporcional,
+  pero quedan pendientes QA visual y teclado en navegador.
+- Reservas liberadas. Cambios locales previos fuera de esta tarea permanecen
+  intactos; sin commit, push, publicación, `main`, Cloudflare ni DNS.
+
+## Actualización de cifras de clientes y usuarios (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción directa de Erick. En sitio: franja
+  de cifras en Homepage y About (misma fuente `proof`), además de metadata y
+  narrativa de About. Cifras anteriores sustituidas por 500+ clientes y 3,000+
+  usuarios. Los handoffs y el registro de aprobación anterior se conservaron
+  como historia; DEC-016 y contratos vigentes anotan el cambio.
+- Validación: búsqueda de cifras antiguas en fuentes activas, lint, typecheck,
+  docs:check (56 archivos / 275 referencias), build webpack (44 rutas) y diff
+  check correctos.
+
+## Cerrado — ritmo responsive del hero Home (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por solicitud de Erick. Reserva: `HomeHero.tsx`,
+  `HomeHeroArtwork.module.css`, estilos del hero vectorial y este worklog.
+- Alcance: ajustar espacios y escala en móvil/tablet sin cambiar contenido, orden,
+  arquitectura ni el layout de escritorio. Conservar tokens de 8 puntos y
+  revisar al menos anchos pequeños, móvil común y el quiebre `sm`.
+- Riesgo resuelto: con un grid explícito de una columna bajo `lg`, el copy y los
+  CTA respetan el ancho disponible en móvil sin recortar palabras ni provocar
+  overflow horizontal.
+- Ajustes: separación texto/arte de 32px en móvil; grupo de copy más compacto;
+  CTA de ancho completo bajo 640px; reseñas con ritmo compacto y gaps mayores
+  en `sm`. El hero pasa a dos columnas desde `lg` (1024px); entre 640–1023px
+  el arte se centra a 512px máximo para no alargar ni dominar la tablet.
+- Verificación visual/emulada en 320, 390, 640, 768, 1024 y 1440px. `document`,
+  `body`, Hero y H1 sin overflow horizontal en todos los anchos. El bloque móvil
+  se mantiene apilado; dos columnas desde 1024px.
+- Validación: lint, typecheck, build webpack (44 rutas) y `git diff --check`
+  correctos. No se cambió contenido ni analítica. Reservas liberadas.
+
+## Cerrado — reconstrucción vectorial del hero Home (17 de noviembre de 2026)
+
+- Responsable: Codex, `dev`, por instrucción de Erick. Reserva: `HomeHeroArtwork.tsx`,
+  `HomeHeroArtwork.module.css`, nuevo `HomeHeroConnections.tsx` y CSS Module,
+  SVG estático previo y este worklog. Mantener estructura, copy, tarjetas,
+  fotografía y breakpoints existentes.
+- Plan: sustituir los tres conectores rasterizados/rotados por trazos SVG
+  responsivos con gradiente de tokens, anclajes sobre la composición, flujo
+  discreto, respuesta del cursor sin estado React y `prefers-reduced-motion`.
+- Guías consultadas: DEC-007/008, skill `listaso-design-system`, workflow Create
+  de `design-motion-principles` y directiva `use client` de Next 16.4.6. No se
+  encontró una skill local llamada “web vector animations”; se aplican las
+  convenciones de movimiento aprobadas del proyecto.
+- Movimiento: dibujo inicial escalonado, destello en loop continuo, brillo que
+  sigue el puntero mediante variables CSS y pulso de nodos. `prefers-reduced-motion`
+  deja los trazos visibles en su estado final y elimina los efectos. No hay
+  estado React ni dependencia nueva.
+- Ajuste solicitado por Erick (17 de noviembre): se añadió un subtrazo navy para
+  sostener el contraste sobre la foto, línea aqua más legible y destello blanco
+  en recorrido infinito continuo. El hover acelera el flujo y el pulso de nodos;
+  la preferencia de movimiento reducido sigue dejando el dibujo estático completo.
+- Ajuste solicitado por Erick: el subtrazo ahora se difumina como sombra y los
+  tres conectores parten del límite visible de las tarjetas. Los puntos de
+  anclaje compensan el margen transparente interno de los SVG proporcionados.
+- Revalidación tras el ajuste: lint, typecheck, build webpack (44 rutas) y diff
+  check correctos.
+- Verificación: `pnpm lint`, `pnpm typecheck`, `pnpm build --webpack` (44 rutas)
+  y `git diff --check` correctos; Home abierta en Chrome local. No se hizo una
+  revisión pixel por pixel en móvil ni prueba física de touch. El layout y el
+  breakpoint existente `<640px` se conservaron; ahí los conectores se ocultan.
+- Reservas liberadas. Sin commit, push, publicación, `main`, Cloudflare ni DNS.
+
 ## Cerrado — Home: composición del hero de Marketing (16 de noviembre de 2026)
 
 - Responsable: Codex, `dev`, por instrucción de Erick. Alcance reservado:

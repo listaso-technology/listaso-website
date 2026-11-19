@@ -10,6 +10,28 @@ y, para lo que no toca, la sección "Contrato final".
 Etiquetas (PROJECT_MASTER): CONFIRMADO, OBSERVACIÓN, HIPÓTESIS,
 RECOMENDACIÓN, DESCONOCIDO, REQUIERE VALIDACIÓN DEV.
 
+## Workflow con artes de Marketing y capacidades sin numeración — 18 de noviembre de 2026
+
+Por instrucción de Erick (DEC-028), Home usa los artes de Marketing; Envato
+se reserva para las cuatro tarjetas de capacidades.
+
+- Workflow (“One connected distribution workflow”): cuatro composiciones de
+  Marketing (foto + tarjetas UI ilustrativas, fondo transparente) en
+  `public/images/home/workflow/`, 480/720/962 px, con alt descriptivo en
+  `src/content/media/home.ts`. Orden: pedido en tablet en tienda, escaneo de
+  pallet en almacén, firma de entrega en tablet, dashboard de ventas en
+  oficina. Se retira el video Pexels 4292299 de Home (sigue en Pre-sales hasta
+  revisar esa página); también se retiran el scrim y el caption superpuesto.
+  En desktop el arte queda sticky y cruza al cambiar de paso; bajo 1024 px
+  cada paso muestra su propio arte.
+- Capacidades: se elimina el indicador “01 / 04”. Fotografías Envato elegidas
+  por Erick y licenciadas el 18 de noviembre, con alt descriptivo y ya no
+  ocultas a lectores de pantalla (`public/images/home/capabilities/`, 3:2,
+  640/960/1440 px, 20–132 KB):
+  B2B e-Commerce — 45e1d67a (LightFieldStudios); Forms — 3e3766e2 (DC_Studio);
+  Integrations — 79b48c5a (drazenphoto); Industries — e0958497 (WBMUL).
+  Originales en `assets/media/masters/envato/home/capabilities/`.
+
 ## Actualización de recursos gráficos — 10 de noviembre de 2026
 
 Erick aprobó continuar desde la vista previa del hero con Pexels y sustituir
@@ -104,7 +126,7 @@ requiere una decisión (D1).
 
 | Sección | Contenido | Estado |
 | --- | --- | --- |
-| Franja de métricas | Since 2015; 400+ distributors; 2,000+ users; 2M+ orders/year; $1.8B+ processed in 2025 | DESCARTADO hasta que haya fuente aprobada (D1) |
+| Franja de métricas | Since 2015; 500+ distributors; 3,000+ users; 2M+ orders/year; $1.8B+ processed in 2025 | Cifras actualizadas por Erick el 17 de noviembre de 2026; sólo Homepage y About us (DEC-016) |
 | "From order to payment" | Flujo de 4 pasos (rep, almacén, chofer, oficina) y 4 extras | Copy sin claims numéricos. Reutilizable sólo si se aprueba `start-version` como fuente (D1) |
 | SAMI | "Meet Sami", precio desde $59 | Actualizado: precio SAMI aclarado por Erick en DEC-025; activación de SAMI funcional sigue fuera de alcance |
 | Soporte | Tiempos de respuesta publicados, `sos@listaso.com` | DESCARTADO hasta aprobación |
@@ -182,8 +204,8 @@ FinalCta, HomeMotion.
 | Workflow | CTA paso 1 / paso 3 | Sales → `/pre-sales/`; Delivery and Direct Store Delivery → `/delivery/` (pasos 2 y 4 sin cambios) |
 | Capacidades | Tarjetas | B2B online store, Forms, Integrations, Industries: títulos de la navegación aprobada; frase, texto y destinos sin cambios (antes `howItWorks.more`) |
 | Capacidades | H2 | "More Listaso capabilities", **provisional** y visualmente oculto; falta título editorial |
-| SAMI | Badge | NEW · Meet SAMI, Your Listaso AI Assistant |
-| SAMI | H2 | Your business has questions. SAMI has the answers. (`text-h2-compact`, ~36 px) |
+| Sami | Badge | NEW · Meet Sami, Your Listaso AI Assistant |
+| Sami | H2 | Your business has questions. Sami has the answers. (`text-h2-compact`, ~36 px; Bold + Regular, sin italic) |
 | SAMI | Descripción | Sin cambios ("Ask Sami about your sales…") |
 | SAMI | Chips | Ask questions in English or Spanish · Generate Excel and PDF reports · Works with Claude and ChatGPT · Get answers from your Listaso data |
 | SAMI | CTA | Start Your 14-Day Free Trial → `/sami/#sami-sales-contact` (`sami_cta_click`) |
@@ -204,6 +226,9 @@ tiempos de respuesta, precios de Pricing, banda final.
   por equipo/mes) y los términos de onboarding. El 23 de octubre confirmó
   que la prueba es de 14 días. Home y los CTA de prueba de `/sami/` apuntan al
   formulario de Zoho dentro de `/sami/#sami-sales-contact`, compartido por Erick.
+  Actualización del 18 de noviembre de 2026: Professional pasó de $129 a $159
+  por equipo/mes; Home y `/sami/` muestran el precio vigente. La marca visible
+  se escribe “Sami” y H1/H2/títulos principales no usan italic.
 - CTA de demo fuera del alcance: Pricing "Book a demo", banda final "Book a free
   demo", Products y Contact "Book a free demo".
 
@@ -298,7 +323,7 @@ Las fotografías por paso del workflow se mapean en `HowItWorks` a
 | --- | --- | --- | --- | --- | --- | --- |
 | — | Header | `SiteHeader` | Navegación de `start-version` + DEC-011 | Log in → `app.listaso.com/BOClassic/site/login.aspx`; Book a demo → Calendly | Logo horizontal oficial (navy y blanco según tema) | CONFIRMADO |
 | 1 | Hero | `HomeHero` | Eyebrow, H1 "Sell more. Deliver on time. Get paid faster.", lead, calificaciones (4.7 Google, 5.0 QuickBooks App Store) | Book a free demo → Calendly; Learn more about Listaso Technology → `/join-us/` | Fotografía Unsplash temporal; ejemplos de pedido y Sami en vidrio; SAMI WebP | CONFIRMADO |
-| 2 | Cifras | `ProofStrip` | 5 cifras (Since 2015, 400+, 2,000+, 2M+, $1.8B+) | — | — | CONFIRMADO (D1) |
+| 2 | Cifras | `ProofStrip` | 5 cifras (Since 2015, 500+, 3,000+, 2M+, $1.8B+) | — | — | CONFIRMADO (D1; conteos actualizados 17 nov 2026) |
 | 3 | Cómo funciona | `HowItWorks` | 4 pasos + 4 capacidades | `/pre-sales/`, `/inventory/`, `/delivery/`, `/back-office/`, `/b2b-ecommerce/`, `/forms/`, `/integrations/`, `/industries/` | 4 fotografías Unsplash temporales; iconos Listaso | CONFIRMADO |
 | 4 | SAMI | `SamiSpotlight` + `SamiConversation` | Badge, H2 orientado a respuestas desde los datos del negocio, lead, 4 chips, precio "From $59" | Start Your 14-Day Free Trial → `/sami/#sami-sales-contact` | SAMI WebP; conversación animada reutilizada de Guide Sami | Copy/precio actualizado por Erick (22–23 oct 2026) |
 | 5 | Soporte | `SupportSection` | Lenguaje no confrontativo, tabla de tiempos de respuesta, horario, cita AH/Quickchoice y puntuaciones | How support works → `/support/` | — | CONFIRMADO (D1) |

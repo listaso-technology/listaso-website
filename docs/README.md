@@ -78,6 +78,7 @@ se guardan fuera del repositorio; sólo se enlazan documentos durables existente
 ### Calidad y seguridad
 
 - [QA_SITE_AUDIT_2026-10-14.md](quality/QA_SITE_AUDIT_2026-10-14.md) — Auditoría integral y proceso QA por página.
+- [MEDIA_AUDIT_2026-11-18.md](quality/MEDIA_AUDIT_2026-11-18.md) — Auditoría de medios por ruta para la renovación con Envato.
 - [SECURITY_UPDATE_2026-11-12.md](quality/SECURITY_UPDATE_2026-11-12.md) — Actualización de seguridad Next.js — 12 de noviembre de 2026.
 
 ### Skills
@@ -87,6 +88,9 @@ se guardan fuera del repositorio; sólo se enlazan documentos durables existente
 
 ### Handoffs
 
+- [2026-11-17-promo-video-plan.md](handoffs/2026-11-17-promo-video-plan.md) — Plan y alcance del video promocional del lanzamiento.
+- [2026-11-17-adobe-mcp-install-guide.md](handoffs/2026-11-17-adobe-mcp-install-guide.md) — Guía de instalación de los MCP comunitarios de Premiere Pro y After Effects.
+- [2026-11-19-promo-video-script-storyboard.md](handoffs/2026-11-19-promo-video-script-storyboard.md) — Guion final y storyboard del video del lanzamiento.
 - [2026-11-16-sami-chat-next-plan.md](handoffs/2026-11-16-sami-chat-next-plan.md) — Plan de integración del chat SAMI en Next.js.
 - [2026-10-08-brand-analysis-skills.md](handoffs/2026-10-08-brand-analysis-skills.md) — Handoff: análisis de marca y contexto de Skills.
 - [2026-10-08-chat1-checkpoint-audit.md](handoffs/2026-10-08-chat1-checkpoint-audit.md) — Handoff: auditoría del checkpoint (Chat 1).

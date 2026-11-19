@@ -24,6 +24,7 @@ las decisiones y permisos siguen en [PROJECT_MASTER](PROJECT_MASTER.md).
 | `src/features/`, `src/types/` | Espacios reservados documentados | No añadir capas sin un caso real |
 | `public/` | Recursos servidos directamente | No mover sin actualizar consumidores y manifiestos |
 | `assets/icons/` | Fuentes y mapeo de iconos | Entrada del generador; no recursos públicos |
+| `assets/media/` | Originales de fotos y videos (Envato, etc.) por proveedor/ruta/sección; `masters/` ignorado por Git | Fuente de las copias optimizadas en `public/images/`; ver `assets/media/README.md` |
 | `docs/` | Reglas, contratos, evidencia y operaciones | [Inventario completo](README.md) |
 | `.agents/skills/` | Fuente canónica de skills | Versiones/licencias en el catálogo |
 | `.claude/skills` | Enlace a `.agents/skills/` | No duplicar las skills |

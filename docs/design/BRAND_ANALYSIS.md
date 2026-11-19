@@ -56,7 +56,9 @@ Ninguna de las tres carpetas se modificó.
 - La escala de la p. 23 (títulos de 64-80px, cuerpo de 28-30px) es para piezas
   sociales y de impresión, no para web.
 - OBSERVACIÓN, en todas las páginas: la primera palabra va en Bold Italic y el
-  resto en Regular.
+  resto en Regular. Esa observación describe la convención anterior; Erick
+  indicó el 18 de noviembre de 2026 que H1, H2 y títulos principales no usan
+  italic. La regla vigente conserva Bold y Regular según cada composición.
 
 **Logo (CONFIRMADO, p. 5-13).**
 - Versiones: horizontal "**Listaso** Technology" (principal), vertical e
@@ -76,6 +78,17 @@ Ninguna de las tres carpetas se modificó.
 - El efecto vidrio se reserva para el ícono de la app y para "AI containers and
   widgets".
 - SAMI no aparece en la guía.
+
+**Manual propio de SAMI (CONFIRMADO, versión 1.0, noviembre de 2026).**
+SAMI cuenta ahora con un manual independiente y exportaciones editables; no
+forma parte de la guía general de Listaso. El manual está preservado en
+`assets/brand/sami/original-delivery-v1/`. Sus lockups, valores de color,
+proporciones, área de protección, mínimos y usos incorrectos se registran en
+`.agents/skills/listaso-design-system/references/sami-logo-brand-manual.md`.
+Los valores de este manual gobiernan el arte de SAMI; no sustituyen los tokens
+del sitio ni la paleta de interfaz de Listaso. La implementación web actual
+continúa usando el activo temporal hasta que se seleccione y aplique una
+variante nueva.
 
 **Errores de la guía (CONFLICTO).**
 - La muestra de color del archivo tiene `#FF0080` donde la página imprime
@@ -97,7 +110,9 @@ de la guía.
   `#007F72`.
 - Ya tiene modo oscuro.
 - Montserrat se carga desde Google Fonts, con 8 archivos.
-- El encabezado usa `<em>` italic 800 seguido de regular.
+- El encabezado anterior usaba `<em>` italic 800 seguido de regular. Esta
+  convención quedó reemplazada para titulares por instrucción de Erick del
+  18 de noviembre de 2026.
 
 **Colores del logo (CONFLICTO).** El SVG (`listaso-mark.svg`) usa `#00BCA8`,
 `#003F69` y `#FF1975`, que no coinciden con la paleta. El wordmark es texto
@@ -119,7 +134,8 @@ HTML "Listaso", no el wordmark oficial.
 
 **Que conservar:**
 - Bandas navy/ink con mesh de degradado.
-- Patrón *Bold Italic* en titulares.
+- Jerarquía Bold y Regular sin italic en H1, H2 y títulos principales
+  (actualización de Erick, 18 nov 2026).
 - Tokens semánticos.
 - Eyebrow, `sec-head` y `lead`.
 - Mockups HTML del producto.
@@ -169,7 +185,9 @@ minificado en `app/globals.css`.
 - Montserrat se declara pero nunca se carga.
 - El hover `#347cff` tiene 3.84:1 y no pasa AA.
 - `#0960FF` como texto sobre el canvas tiene 3.94:1 y no pasa AA.
-- El logo de SAMI sólo existe en PNG brillante, sin vector.
+- El logo de SAMI que usa actualmente el sitio es un SVG temporal que contiene
+  una imagen rasterizada; el manual propio de noviembre de 2026 ya aporta
+  variantes editables en SVG y PDF vectorial, aún no conectadas a la web.
 - Los logos de Claude y ChatGPT son marcas de terceros.
 - La copy incluye precios ("SAMI Credit $9.99").
 - El idioma sólo cambia del lado del cliente, sin rutas.
@@ -207,7 +225,8 @@ conectores ni el enrutado por hash.
 
 - Logo oficial en vector: horizontal, vertical e isotipo. Debe definir los HEX
   reales del isotipo.
-- Logo de SAMI en vector y versión para fondo claro.
+- Selección e integración del logo SAMI a partir de los nuevos SVG; el manual
+  ya incluye variantes vectoriales para fondos claros y oscuros.
 - Íconos de producto en vector.
 - Auditoría de marca: nombres de colores, mapeo 60-30-10, magenta definitivo y
   taglines.
