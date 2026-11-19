@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 120 120">
+<defs><linearGradient id="samiGrad" gradientUnits="userSpaceOnUse" x1="13" y1="107" x2="107" y2="13"><stop offset="0" stop-color="#FF1A73"/><stop offset="0.5" stop-color="#2B7FFF"/><stop offset="1" stop-color="#00BFA9"/></linearGradient></defs>
+<g id="isotipo"><g id="puntos_S"><circle cx="78.71" cy="27.60" r="4.05" fill="url(#samiGrad)"/><circle cx="60.00" cy="16.80" r="4.73" fill="url(#samiGrad)"/><circle cx="41.29" cy="27.60" r="5.40" fill="url(#samiGrad)"/><circle cx="41.29" cy="49.20" r="6.08" fill="url(#samiGrad)"/><circle cx="60.00" cy="60.00" r="6.75" fill="url(#samiGrad)"/><circle cx="78.71" cy="70.80" r="7.43" fill="url(#samiGrad)"/><circle cx="78.71" cy="92.40" r="8.10" fill="url(#samiGrad)"/><circle cx="60.00" cy="103.20" r="8.78" fill="url(#samiGrad)"/><circle cx="41.29" cy="92.40" r="9.45" fill="url(#samiGrad)"/></g></g>
+</svg>

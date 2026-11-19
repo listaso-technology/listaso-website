@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sami · "Thinking" dots</title>
+<!--
+  "Pensando" (Sami brand guidelines v1.0, §8): the nine dots of the hidden S
+  appear in sequence and pulse while Sami processes. Dot centres, radii and
+  opacities are the isotype's own; white dots on the dark chat bubble for
+  contrast, bubble border in the Sami gradient (as on listaso.com/sami).
+  Loop only while the product is "thinking"; minimal and silent in the
+  BackOffice.
+-->
+<style>
+  html, body { margin:0; height:100%; }
+  body { display:grid; place-items:center; background:#0A1F44; }
+  /* Chat bubble: white dots for contrast, 2px Sami-gradient border (45°). */
+  .bubble { display:flex; padding:28px 48px; border-radius:36px; border:2px solid transparent;
+            background:linear-gradient(#214662, #214662) padding-box,
+                       linear-gradient(45deg, #FF1A73, #2B7FFF, #00BFA9) border-box; }
+  svg { height:120px; width:auto; overflow:visible; }
+  circle { transform-box:fill-box; transform-origin:center;
+           animation:in 240ms cubic-bezier(.34,1.4,.64,1) both, pulse 600ms cubic-bezier(.2,.8,.2,1) infinite alternate;
+           animation-delay:calc(var(--i) * 45ms), calc(600ms + var(--i) * 45ms); }
+  @keyframes in { from { opacity:0; scale:.3; } }
+  @keyframes pulse { to { opacity:.55; scale:.82; } }
+  @media (prefers-reduced-motion: reduce) { circle { animation:none; } }
+</style>
+</head>
+<body>
+<div class="bubble">
+<svg viewBox="36 18 48 92" aria-hidden="true">
+  <circle style="--i:0" cx="73.86" cy="36" r="3" fill="#FFFFFF" fill-opacity=".45"/>
+  <circle style="--i:1" cx="60" cy="28" r="3.5" fill="#FFFFFF" fill-opacity=".52"/>
+  <circle style="--i:2" cx="46.14" cy="36" r="4" fill="#FFFFFF" fill-opacity=".59"/>
+  <circle style="--i:3" cx="46.14" cy="52" r="4.5" fill="#FFFFFF" fill-opacity=".66"/>
+  <circle style="--i:4" cx="60" cy="60" r="5" fill="#FFFFFF" fill-opacity=".73"/>
+  <circle style="--i:5" cx="73.86" cy="68" r="5.5" fill="#FFFFFF" fill-opacity=".8"/>
+  <circle style="--i:6" cx="73.86" cy="84" r="6" fill="#FFFFFF" fill-opacity=".87"/>
+  <circle style="--i:7" cx="60" cy="92" r="6.5" fill="#FFFFFF" fill-opacity=".94"/>
+  <circle style="--i:8" cx="46.14" cy="84" r="7" fill="#FFFFFF" fill-opacity="1"/>
+</svg>
+</div>
+</body>
+</html>

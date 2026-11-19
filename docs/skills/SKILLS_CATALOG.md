@@ -18,6 +18,7 @@
 | web-design-guidelines | `vercel-labs/agent-skills` | `063bee9` | MIT | Auditoría, no dirección visual |
 | web-artifacts-builder | `anthropics/skills` | `683bc88` | Apache-2.0 | Sólo artefactos aislados, no arquitectura Next.js |
 | frontend-ui-engineering | `addyosmani/agent-skills` | `1401c8b` | MIT | Decisiones Listaso prevalecen |
+| motion-design | `LottieFiles/motion-design-skill` | `2e1f3c052dd70c60b598413e2fc5d7704d9e9896` | MIT | Original con límites Listaso; UI sigue `listaso-gsap-motion`; video/publicidad sin publicar ni Creator MCP sin aprobación |
 
 Se retiraron dos campos de frontmatter específicos de Claude
 (`disable-model-invocation` y `argument-hint`) porque el validador Agent Skills de
@@ -52,6 +53,15 @@ Connect, motion y escritura/lectura programática de Figma.
 - `listaso-migration-parity`: matriz de paridad para las 89 URLs e integraciones.
 - `listaso-web-performance`: CWV, mobile, bundles y terceros.
 - `listaso-analytics-continuity`: GA4/GTM/Clarity, eventos y UTM.
+- `listaso-media-curation`: curaduría Envato por página y espacio, criterios de
+  marca, licencia, registro y exportación de fotos/videos (DEC-028).
+- `motion-design`: principios de movimiento de LottieFiles para UI y para video
+  promocional y publicidad; ve `.agents/skills/motion-design/`.
+- `sami-brand-pieces`: piezas de campaña de Sami (posts 4:5, correos,
+  banners, BackOffice): fondos aprobados, logo, mensajes, CTA y checklist.
+  Autosuficiente para Marketing (DEC-029).
+- `sami-motion`: formación del logo, "pensando", chat, datos, audiologo,
+  voz y plantillas HTML de animación de Sami (DEC-029).
 
 ## Referencias de marca (8 de octubre de 2026)
 
@@ -76,3 +86,23 @@ conserva la licencia MIT. El cuerpo original está intacto, con límites Listaso
 separados. Se retiraron los dos campos incompatibles de frontmatter ya descritos
 en este catálogo; `agents/openai.yaml` mantiene la invocación implícita desactivada.
 Disponible para sesiones posteriores; no ejecuta scripts ni añade dependencias.
+
+## Adaptación de motion-design — 17 de noviembre de 2026
+
+Se añadió `.agents/skills/motion-design/` como adaptación local del recurso
+MIT de LottieFiles fijado a `f9a8a041b85185ee4881b3471d3415e939aac772`.
+Define criterios compactos para intención, secuencia, scroll nativo, reduced
+motion y limpieza de GSAP. El instalador oficial no pudo resolver `github.com`;
+la procedencia y limitación están documentadas en `SOURCE.md`. La Skill no
+agrega runtime Lottie ni reemplaza las reglas locales.
+
+## Instalación completa de motion-design — 17 de noviembre de 2026
+
+Por solicitud de Erick, la Skill se instaló desde el repositorio original,
+commit `2e1f3c052dd70c60b598413e2fc5d7704d9e9896`, como Skill relacionada con
+edición de video y piezas publicitarias. Los 19 archivos coinciden con los
+hashes Git del árbol remoto. `SKILL.md` conserva el cuerpo original bajo
+"Instrucciones del autor", con "Uso en Listaso" antes. La adaptación previa
+quedó en `listaso/web-interaction.md` y se añadió
+`listaso/video-advertising.md`. Sin scripts, paquetes ni Creator MCP. Primer
+uso: [plan del video promocional](../handoffs/2026-11-17-promo-video-plan.md).
