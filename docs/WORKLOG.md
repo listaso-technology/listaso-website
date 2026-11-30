@@ -1,5 +1,37 @@
 # Estado de trabajo
 
+## Limpieza local de duplicados de Sami (29 de noviembre de 2026)
+
+- Para ordenar los cambios pendientes, se retiraron del repositorio 88 archivos de `Sami_logo_Original/`. Se comprobó que 82 tienen copia idéntica en otras rutas versionadas; los seis recursos únicos de animación y secuencias tienen copia externa exacta en `/Users/Erick/Downloads/Sami_Logo_Animado_Sin_Fondo/`. La vista previa MP4 también se conserva en `assets/brand/sami/brand-guidelines-v1/logo-animado/`.
+- Los archivos fuente de logo/identidad permanecen en `assets/brand/sami/original-delivery-v1/` y los recursos usados por las Skills siguen en `.agents/skills/`. No se alteraron contenidos de esos recursos. La carpeta local conserva los archivos no afectados por esta limpieza.
+- Cambio de archivo únicamente; no requiere reconstrucción. SHA-256 verificado para las copias externas mencionadas. Sin push ni publicación.
+
+## Verificación de acceso a Cloudflare de Edgar (20 de noviembre de 2026)
+
+- Solicitud de Erick: comprobar si puede publicarse en la cuenta compartida y
+  qué falta para conectar DNS. Inspección de solo lectura en la sesión de
+  Cloudflare ya abierta como “Edgar@listaso.com”. La cuenta muestra las zonas
+  `listaso.com`, `listasoiq.com` y `listaso.net`.
+- Workers & Pages muestra “No projects found” y “Create application” aparece
+  deshabilitado. Esto confirma visibilidad de la cuenta/zonas, pero no permiso
+  efectivo para crear un proyecto o desplegar. No hay CLI Wrangler disponible
+  en PATH; no se realizó `whoami`, deploy, ni cambio de DNS.
+- Resultado: aún no se puede declarar habilitado el deploy. Pedir a Edgar
+  acceso individual con 2FA y permiso de Cloudflare Pages para crear/administrar
+  el proyecto separado de preview; confirmar la cuenta destino. Un preview
+  `pages.dev` no requiere DNS. Para conectar dominio: subdominio requiere
+  asociación en Pages y CNAME en el DNS autoritativo (puede hacerlo el
+  administrador DNS); dominio raíz requiere zona en la misma cuenta del
+  proyecto Pages y nameservers apuntando a Cloudflare. No cambiar dominios ni
+  nameservers en esta investigación.
+- Evidencia y procedimiento: `docs/deployment/DEPLOY_CLOUDFLARE_PREVIEW.md`;
+  documentación oficial de Cloudflare Pages sobre [custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+  y [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/).
+- Sin cambios externos, publicación, DNS, CLI, commits ni tests. La sesión
+  mostró además archivos locales modificados/no rastreados, ajenos a esta
+  verificación; la candidata publicable debe seguir siendo el artefacto CI
+  aprobado de `qa`, según la guía.
+
 ## Cerrado — frase plural del mosaico Products (19 de noviembre de 2026)
 
 - Codex, solicitud de Erick: “ONE CONNECTED SYSTEMS” pasa a “CONNECTED
