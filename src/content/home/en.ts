@@ -154,7 +154,7 @@ export const capabilities = {
 
 export const sami = {
   logoAlt: "Sami AI Assistant, Listaso’s assistant",
-  badge: { primary: "Meet Sami,", accent: "Your Listaso Assistant" },
+  badge: { primary: "Meet Sami,", accent: "Listaso's AI Assistant" },
   title: { emphasis: "Your business has questions.", rest: "Sami has the answers." },
   lead: "Ask Sami AI Assistant about your sales, customers, inventory or orders in everyday language. Get an answer in seconds, in English or Spanish, without learning a technical tool.",
   chips: [
