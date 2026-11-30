@@ -1,10 +1,20 @@
 # Estado de trabajo
 
+## Commits locales preparados (29 de noviembre de 2026)
+
+- A solicitud de Erick, se separaron en `dev` la limpieza de duplicados de Sami (`efa138a`), la carga inmediata de logos del hero Integrations (`d492833`) y los ajustes editoriales de Home/Products (`4c088fc`).
+- Se incluyen sólo los archivos registrados en este worklog. Sin push ni publicación; no se repitieron validaciones de aplicación durante la organización.
+
 ## Limpieza local de duplicados de Sami (29 de noviembre de 2026)
 
 - Para ordenar los cambios pendientes, se retiraron del repositorio 88 archivos de `Sami_logo_Original/`. Se comprobó que 82 tienen copia idéntica en otras rutas versionadas; los seis recursos únicos de animación y secuencias tienen copia externa exacta en `/Users/Erick/Downloads/Sami_Logo_Animado_Sin_Fondo/`. La vista previa MP4 también se conserva en `assets/brand/sami/brand-guidelines-v1/logo-animado/`.
 - Los archivos fuente de logo/identidad permanecen en `assets/brand/sami/original-delivery-v1/` y los recursos usados por las Skills siguen en `.agents/skills/`. No se alteraron contenidos de esos recursos. La carpeta local conserva los archivos no afectados por esta limpieza.
 - Cambio de archivo únicamente; no requiere reconstrucción. SHA-256 verificado para las copias externas mencionadas. Sin push ni publicación.
+
+## Ajuste de textos de Home y Products (29 de noviembre de 2026)
+
+- Se registran los cambios editoriales ya presentes en el worktree: el badge de Sami en Home usa “Listaso's AI Assistant” y el énfasis del mosaico Products queda como “SYSTEM”, completando “ONE CONNECTED SYSTEM”.
+- No se modificó el contenido al preparar los commits. No se repitió build en esta organización; validar copy visual en la siguiente revisión de preview. Sin push ni publicación.
 
 ## Verificación de acceso a Cloudflare de Edgar (20 de noviembre de 2026)
 
