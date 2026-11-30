@@ -131,7 +131,7 @@ export function IntegrationsOrbit() {
               style={{ "--node-x": `${mark.position[0]}%`, "--node-y": `${mark.position[1]}%`, "--compact-x": `${mark.compact[0]}%`, "--compact-y": `${mark.compact[1]}%`, "--node-size": mark.size } as CSSProperties}
               data-analytics-event="integration_card_click" data-analytics-label={system.label} data-analytics-location="integrations-hero-orbit">
               <span className={styles.logoWell}>
-                <Image src={`/brand/integrations/${mark.file}-icon.svg`} alt="" aria-hidden="true" width={120} height={120} className={styles.logo} />
+                <Image src={`/brand/integrations/${mark.file}-icon.svg`} alt="" aria-hidden="true" width={120} height={120} loading="eager" className={styles.logo} />
               </span>
               <span className={styles.label}>{system.label}<span aria-hidden="true" className={styles.linkArrow}> ↗</span></span>
             </Link>
