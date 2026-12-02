@@ -43,7 +43,7 @@ El anexo propuesto obliga a revisar **antes de activar** una función nueva o pe
 
 ## Evidencia y criterio jurídico externo
 
-**Interna:** [brief ejecutivo](../LEGAL_PRIVACY_STAKEHOLDER_BRIEF_2026-10-27.md), [reglas maestras](../PROJECT_MASTER.md), [decisiones](../DECISIONS.md), [mapa de rutas](../SITE_ROUTE_MAP.md), [contrato de productos](../PRODUCT_CONTENT_CONTRACT.md), [contrato de integraciones](../INTEGRATIONS_CONTENT_CONTRACT.md) y [worklog](../WORKLOG.md). Los textos de 2022 y las copias antiguas fueron compartidos por Erick en este chat. La arquitectura y las cuentas productivas del SaaS no se auditaron.
+**Interna:** [brief ejecutivo](LEGAL_PRIVACY_STAKEHOLDER_BRIEF_2026-10-27.md), [reglas maestras](../PROJECT_MASTER.md), [decisiones](../DECISIONS.md), [mapa de rutas](../SITE_ROUTE_MAP.md), [contrato de productos](../content/PRODUCT_CONTENT_CONTRACT.md), [contrato de integraciones](../content/INTEGRATIONS_CONTENT_CONTRACT.md) y [worklog](../WORKLOG.md). Los textos de 2022 y las copias antiguas fueron compartidos por Erick en este chat. La arquitectura y las cuentas productivas del SaaS no se auditaron.
 
 **Externa:** [FTC, privacidad y seguridad empresarial](https://www.ftc.gov/business-guidance/privacy-security); [Reglamento General de Protección de Datos de la UE, artículos 13, 14 y 28](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679); [California Privacy Protection Agency, avisos generales](https://cppa.ca.gov/pdf/general_notices.pdf); [NIST, perfil de riesgos de IA generativa](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf). Son referencias de revisión condicionadas a aplicabilidad y hechos confirmados. El abogado determinará las obligaciones concretas.
 

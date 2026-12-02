@@ -1,0 +1,13 @@
+/* Scoped mesh and hero frame; shared client component owns document motion. */
+@layer components {
+  .hero { position: relative; isolation: isolate; overflow: hidden; }
+  .grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgb(255 255 255 / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .05) 1px, transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse at center, black, transparent); }
+  .layout { display: grid; gap: 2rem; padding-block: 2rem 3rem; }
+  .copy { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+  .stage { min-width: 0; border: 1px solid var(--listaso-border-subtle); border-radius: var(--listaso-radius-xl); padding: 1.25rem; background: var(--listaso-surface-band); }
+  @media (min-width: 64rem) {
+    .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2.5rem; padding-block: 3rem; }
+    .stage { padding: 1.5rem; }
+  }
+  @media (forced-colors: active) { .grid { display: none; } .stage { border-color: CanvasText; } }
+}

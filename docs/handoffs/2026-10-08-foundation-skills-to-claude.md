@@ -83,7 +83,7 @@ de secretos detectables y cero modificaciones dentro de `start-version/`.
 ## Siguiente acción recomendada
 
 Claude debe comenzar con una revisión read-only del diff y de los documentos,
-usando el Chat 1 de `docs/CLAUDE_CHAT_GUIDE.md`. No debe implementar páginas en
+usando el Chat 1 de `docs/guides/CLAUDE_CHAT_GUIDE.md`. No debe implementar páginas en
 ese primer chat. Si la revisión no detecta un bloqueo, Erick puede autorizar un
 commit de checkpoint en `dev`; commit y push no están implícitamente autorizados.
 

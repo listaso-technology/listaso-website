@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SamiChatIntegration } from "@/components/layout/SamiChatIntegration";
 import { headerLabels } from "@/content/site/navigation";
 
 /** Skip link, header, main landmark and footer shared by every public page. */
@@ -18,6 +19,7 @@ export function SiteShell({ children }: Readonly<{ children: ReactNode }>) {
         {children}
       </main>
       <SiteFooter />
+      <SamiChatIntegration />
     </>
   );
 }

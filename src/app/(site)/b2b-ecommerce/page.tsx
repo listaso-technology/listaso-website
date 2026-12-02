@@ -10,7 +10,7 @@ import { NextPage } from "@/components/sections/variants/NextPage";
 import { features, hero, metadata as content, related } from "@/content/products/b2b-ecommerce";
 import { pageMetadata } from "@/lib/page-metadata";
 
-// Content: docs/PRODUCT_CONTENT_CONTRACT.md. Layout variants: docs/SECTION_VARIANTS.md.
+// Content: docs/content/PRODUCT_CONTENT_CONTRACT.md. Layout variants: docs/design/SECTION_VARIANTS.md.
 export const metadata = pageMetadata(content);
 
 export default function B2bEcommercePage() {

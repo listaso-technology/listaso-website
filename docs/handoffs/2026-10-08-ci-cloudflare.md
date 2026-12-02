@@ -7,7 +7,7 @@ Estado: partial
 Agente implementador: Codex
 Branch: dev
 Commit o estado del working tree: sin commit/push; Erick hará el checkpoint
-Archivos creados: .github/workflows/ci.yml, docs/CI_CLOUDFLARE.md, este handoff
+Archivos creados: .github/workflows/ci.yml, docs/deployment/CI_CLOUDFLARE.md, este handoff
 Archivos modificados: docs/WORKLOG.md
 Validaciones ejecutadas: pnpm install --frozen-lockfile, pnpm peers check,
   pnpm lint, pnpm typecheck, Next build --webpack con Node 24.21.0,

@@ -70,13 +70,12 @@ export function RatingPublishedReviews() {
         <div className="flex flex-col justify-between gap-6 border-b-2 border-fg-heading pb-6 lg:flex-row lg:items-end">
           <div>
             <p className={cx(dossier.bracket, "text-eyebrow font-bold text-fg-accent uppercase")}>Rate Listaso</p>
-            <h2 id="published-reviews-title" className="mt-4 text-h2 font-bold text-balance text-fg-heading">
-              {ratingSummary.accessibleLabel}
+            <h2 id="published-reviews-title" className="mt-4 flex items-center gap-3 text-h2 font-bold text-fg-heading">
+              <span>{ratingSummary.score}</span>
+              <span aria-hidden="true" className="text-status-warning">★</span>
+              <span className="sr-only">stars</span>
             </h2>
           </div>
-          <span className="text-display leading-none font-bold text-fg-heading" aria-hidden="true">
-            {ratingSummary.score}
-          </span>
         </div>
 
         <ul data-reveal="group" className="grid gap-8 lg:grid-cols-2">

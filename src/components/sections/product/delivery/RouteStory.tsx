@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { cx } from "@/lib/utils/cx";
 import styles from "./WhyItMatters.module.css";
@@ -15,53 +15,127 @@ type RouteStoryProps = {
   photo: ReactNode;
 };
 
-const STEP = 900;
+/** Truck travel time (matches the CSS transition), dwell per stop, longer dwell on the last stop, fade before restarting. */
+const TRAVEL = 850;
+const DWELL = 1300;
+const HOLD = 2200;
+const RESET = 450;
 
 /**
- * Benefits + the day's route as one story. When the route scrolls into view
- * a truck travels down the timeline once; each stop it reaches is marked and
- * the benefit it illustrates lights up. Hovering a benefit highlights its
- * stop. Reduced motion: final state at once. The route card keeps its
- * role="img" label; the benefits list is plain text.
+ * Benefits + the day's route as one story. While the route is on screen a
+ * truck travels the timeline in a loop, stopping centred on each stop's
+ * marker (positions are measured, so they hold at any text wrap); each stop
+ * it reaches is marked and the benefit it illustrates lights up. Hovering a
+ * benefit highlights its stop. Off screen or in a hidden tab the loop pauses.
+ * Reduced motion: final state, no loop. The route card keeps its role="img"
+ * label; the benefits list is plain text.
  */
 export function RouteStory({ checks, route, links, photo }: RouteStoryProps) {
   // Observe the visual: on desktop the story wrapper is `display: contents` (no box).
   const visualRef = useRef<HTMLDivElement>(null);
+  const stopsRef = useRef<HTMLSpanElement>(null);
+  const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const last = route.stops.length - 1;
   // Before hydration and with reduced motion, the route shows its final state.
+  // `target`: where the truck is heading; `reached`: stops marked (on arrival).
+  const [target, setTarget] = useState(last);
   const [reached, setReached] = useState(last);
+  const [resetting, setResetting] = useState(false);
+  const [centers, setCenters] = useState<number[]>([]);
   const [focusStop, setFocusStop] = useState<number | null>(null);
+
+  const measure = useCallback(() => {
+    // Layout offsets (not bounding boxes) so the focus scale never shifts them:
+    // dot → its .stop (position: relative) → .stops (position: relative).
+    setCenters(
+      dotRefs.current.map((dot) => {
+        const stop = dot?.offsetParent as HTMLElement | null;
+        return dot && stop ? stop.offsetTop + dot.offsetTop + dot.offsetHeight / 2 : 0;
+      }),
+    );
+  }, []);
+
+  useLayoutEffect(() => {
+    measure();
+    const stops = stopsRef.current;
+    if (!stops || !("ResizeObserver" in window)) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(stops);
+    return () => observer.disconnect();
+  }, [measure]);
 
   useEffect(() => {
     const root = visualRef.current;
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
     let timer = 0;
-    const frame = window.requestAnimationFrame(() => setReached(-1));
+    let visible = false;
+    let step = -1;
+
+    const schedule = (fn: () => void, delay: number) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(fn, delay);
+    };
+
+    const tick = () => {
+      if (!visible || document.hidden) return;
+      if (step < last) {
+        // Move the truck; mark the stop and light its benefit only on arrival.
+        step += 1;
+        const current = step;
+        setResetting(false);
+        setTarget(current);
+        schedule(() => {
+          setReached(current);
+          schedule(tick, current === last ? HOLD : DWELL);
+        }, current === 0 ? 120 : TRAVEL);
+        return;
+      }
+      // End of the route: fade the truck out, jump back to the start, go again.
+      setResetting(true);
+      schedule(() => {
+        step = -1;
+        setTarget(-1);
+        setReached(-1);
+        schedule(tick, RESET);
+      }, RESET);
+    };
+
+    const frame = window.requestAnimationFrame(() => {
+      setTarget(-1);
+      setReached(-1);
+      setResetting(true);
+    });
+
+    const resume = () => {
+      if (visible && !document.hidden) schedule(tick, 400);
+      else window.clearTimeout(timer);
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        let step = 0;
-        const tick = () => {
-          setReached(step);
-          step += 1;
-          if (step <= last) timer = window.setTimeout(tick, STEP);
-        };
-        timer = window.setTimeout(tick, 400);
+        visible = entry.isIntersecting;
+        resume();
       },
-      { threshold: 0.45 },
+      { threshold: 0.35 },
     );
     observer.observe(root);
+    document.addEventListener("visibilitychange", resume);
+
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       observer.disconnect();
+      document.removeEventListener("visibilitychange", resume);
     };
   }, [last]);
 
   // The stop in focus: hovered benefit first, otherwise the truck's position.
   const highlighted = focusStop ?? reached;
-  const progress = Math.max(0, reached) / last;
+  const first = centers[0] ?? 0;
+  const end = centers[last] ?? 0;
+  const at = centers[Math.max(0, target)] ?? first;
+  const fill = end > first && target >= 0 ? (at - first) / (end - first) : 0;
 
   return (
     <div className={styles.story}>
@@ -88,23 +162,29 @@ export function RouteStory({ checks, route, links, photo }: RouteStoryProps) {
       <div ref={visualRef} className={styles.visual}>
         <figure className={styles.photo}>{photo}</figure>
 
-        <div
-          role="img"
-          aria-label={route.label}
-          data-theme="light"
-          className={styles.route}
-          style={{ "--progress": progress } as CSSProperties}
-        >
+        <div role="img" aria-label={route.label} data-theme="light" className={styles.route}>
           <span aria-hidden="true" className={styles.routeTitle}>
             <Icon name="route" size={16} />
             {route.title}
           </span>
-          <span aria-hidden="true" className={styles.stops}>
+          <span
+            ref={stopsRef}
+            aria-hidden="true"
+            className={styles.stops}
+            style={
+              {
+                "--track-start": `${first}px`,
+                "--track-length": `${Math.max(0, end - first)}px`,
+                "--fill": fill,
+                "--truck-y": `${at}px`,
+              } as CSSProperties
+            }
+          >
             <span className={styles.track}>
               <span className={styles.trackFill} />
-              <span className={styles.truck}>
-                <Icon name="truck" size={16} />
-              </span>
+            </span>
+            <span className={cx(styles.truck, (target < 0 || resetting) && styles.truckHidden)}>
+              <Icon name="truck" size={16} />
             </span>
             {route.stops.map((stop, index) => (
               <span
@@ -116,7 +196,12 @@ export function RouteStory({ checks, route, links, photo }: RouteStoryProps) {
                   index === highlighted && styles.stopFocus,
                 )}
               >
-                <span className={styles.stopDot}>
+                <span
+                  ref={(node) => {
+                    dotRefs.current[index] = node;
+                  }}
+                  className={styles.stopDot}
+                >
                   {stop.state === "done" ? <Icon name="check" size={16} /> : null}
                 </span>
                 <span className={styles.stopText}>

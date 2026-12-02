@@ -1,0 +1,142 @@
+.connections {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
+.connection {
+  color: var(--listaso-text-on-band-muted);
+}
+
+.base,
+.contrastUnderlay,
+.flow {
+  fill: none;
+  stroke: url(#home-hero-connector);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.contrastUnderlay {
+  stroke: var(--listaso-navy);
+  stroke-width: 6;
+  opacity: 0.72;
+}
+
+.base {
+  animation: draw-connection 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 180ms;
+  stroke: var(--listaso-link-on-band);
+  stroke-width: 2.75;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.flow {
+  opacity: 0.78;
+  stroke: var(--listaso-white);
+  stroke-dasharray: 0.085 0.915;
+  stroke-width: 3;
+  animation: energy-flow 4600ms linear infinite;
+}
+
+.nodeHalo {
+  fill: var(--listaso-navy);
+  opacity: 0.82;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 4600ms ease-in-out infinite;
+}
+
+.node {
+  fill: var(--listaso-focus-ring);
+  stroke: var(--listaso-text-on-band-muted);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  animation: reveal-node 320ms ease-out both;
+  animation-delay: 650ms;
+}
+
+.pointerGlow {
+  opacity: 0;
+  transition: opacity 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.connections:hover .pointerGlow {
+  opacity: 1;
+}
+
+.connections:hover .flow {
+  animation-duration: 2400ms;
+}
+
+.connections:hover .nodeHalo {
+  animation-duration: 2400ms;
+}
+
+.connection:nth-of-type(2) .base { animation-delay: 300ms; }
+.connection:nth-of-type(3) .base { animation-delay: 420ms; }
+.connection:nth-of-type(2) .node { animation-delay: 770ms; }
+.connection:nth-of-type(3) .node { animation-delay: 890ms; }
+.connection:nth-of-type(2) .flow,
+.connection:nth-of-type(2) .nodeHalo { animation-delay: 900ms; }
+.connection:nth-of-type(3) .flow,
+.connection:nth-of-type(3) .nodeHalo { animation-delay: 1800ms; }
+
+@keyframes draw-connection {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes reveal-node {
+  to { opacity: 1; }
+}
+
+@keyframes energy-flow {
+  0% { opacity: 0.54; stroke-dashoffset: 1; }
+  48% { opacity: 1; }
+  100% { opacity: 0.68; stroke-dashoffset: -1; }
+}
+
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(0.9); }
+  50% { opacity: 0.94; transform: scale(1.2); }
+}
+
+@media (max-width: 639px) {
+  .connections { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base,
+  .node {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .contrastUnderlay { opacity: 0.72; }
+
+  .flow,
+  .nodeHalo,
+  .pointerGlow {
+    animation: none;
+    opacity: 0;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .contrastUnderlay { stroke: Canvas; }
+  .base,
+  .flow { stroke: CanvasText; }
+  .node { fill: Highlight; stroke: CanvasText; }
+}

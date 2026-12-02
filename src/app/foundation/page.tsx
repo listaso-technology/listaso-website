@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BrandAsset, ThemedLogo } from "@/components/brand/BrandAsset";
+import { ThemedLogo } from "@/components/brand/BrandAsset";
+import { SamiLogo } from "@/components/brand/SamiLogo";
 import { Icon, iconSizes } from "@/components/icons/Icon";
 import { iconData, type IconName } from "@/components/icons/icon-data";
 import { AuroraBackdrop } from "@/components/ui/AuroraBackdrop";
@@ -41,6 +42,7 @@ const contents = [
   ["vidrio", "Vidrio"],
   ["aurora", "Fondo Aurora"],
   ["logos", "Logos oficiales"],
+  ["logo-sami", "Logo Sami"],
   ["productos", "Logos de producto"],
   ["iconos", "Iconos"],
   ["movimiento", "Movimiento"],
@@ -54,7 +56,11 @@ const masterLogos = brandAssets.filter(
 const productLogos = brandAssets.filter(
   (asset) => asset.product !== "Listaso" && asset.product !== "SAMI" && asset.status !== "discontinued",
 );
-const reviewAssets = brandAssets.filter((asset) => asset.status !== "active");
+const samiLogos = brandAssets.filter((asset) => asset.product === "SAMI" && asset.status === "active");
+// Previous SAMI artwork stays in public/ as reference only and is not shown.
+const reviewAssets = brandAssets.filter(
+  (asset) => asset.status !== "active" && !(asset.product === "SAMI" && asset.status === "legacy"),
+);
 
 function logoHeight(width: number, height: number) {
   const ratio = width / height;
@@ -76,7 +82,7 @@ export default function FoundationPage() {
         />
         <p className="text-eyebrow font-bold uppercase text-fg-accent">Revisión interna · Chat 5</p>
         <h1 className="text-h1 text-fg-heading">
-          <span className="font-bold italic">Listaso</span> Visual Foundation
+          <span className="font-bold">Listaso</span> Visual Foundation
         </h1>
         <p className="max-w-prose text-lead text-fg-muted">
           Muestra interna de los tokens, primitivas y activos aprobados para la foundation visual. No
@@ -147,8 +153,9 @@ export default function FoundationPage() {
         title="Tipografía"
         intro={
           <>
-            Montserrat 400, 600, 700 y 700 italic. Los archivos de fuente todavía no están
-            autohospedados: mientras tanto se usa la pila de respaldo{" "}
+            Montserrat 400, 600 y 700. Los titulares principales no usan italic.
+            Los archivos de fuente todavía no están autohospedados: mientras
+            tanto se usa la pila de respaldo{" "}
             <code>&quot;Montserrat&quot;, &quot;Avenir Next&quot;, &quot;Segoe UI&quot;, Arial</code>.
           </>
         }
@@ -164,9 +171,9 @@ export default function FoundationPage() {
           ))}
         </ul>
         <Card>
-          <p className="text-small text-fg-muted">Firma tipográfica (sólo H1 o H2, una vez por heading)</p>
+          <p className="text-small text-fg-muted">Jerarquía de titulares: Bold + Regular, sin italic</p>
           <p className="mt-2 text-h2 text-fg-heading">
-            <span className="font-bold italic">Firma</span> tipográfica de Listaso
+            <span className="font-bold">Firma</span> tipográfica de Listaso
           </p>
         </Card>
       </Section>
@@ -295,8 +302,8 @@ export default function FoundationPage() {
         </div>
         <div data-surface="sami" className={cx(styles.samiCanvas, "rounded-lg p-6 sm:p-12")}>
           <GlassPanel tone="sami" className="flex max-w-md items-center gap-4">
-            <BrandAsset id="sami" height={56} alt="SAMI" />
-            <p className="text-body">Vidrio SAMI: sólo en espacios de SAMI e IA.</p>
+            <SamiLogo id="sami-horizontal-dark" height={40} alt="Sami" />
+            <p className="text-body">Vidrio Sami: sólo en espacios de Sami e IA.</p>
           </GlassPanel>
         </div>
       </Section>
@@ -333,6 +340,22 @@ export default function FoundationPage() {
             <AssetTile key={asset.id} {...asset} logoHeight={logoHeight(asset.width, asset.height)} />
           ))}
         </ul>
+      </Section>
+
+      <Section
+        id="logo-sami"
+        title="Logo Sami"
+        intro="Manual Sami v1.0, estático y sin modificar. Horizontal como opción preferida, variante según el fondo; isotipo sólo para avatar, app, favicon o controles compactos. Espacio libre 0.25 H; mínimos digitales: horizontal 24 px, vertical 48 px, isotipo 16 px. El nombre de marca en el arte y el copy es “Sami”."
+      >
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {samiLogos.map((asset) => (
+            <AssetTile key={asset.id} {...asset} logoHeight={logoHeight(asset.width, asset.height)} />
+          ))}
+        </ul>
+        <div data-surface="sami" className="flex flex-wrap items-center gap-8 rounded-lg p-6">
+          <SamiLogo id="sami-horizontal-dark" height={56} alt="Sami sobre su superficie de marca" />
+          <SamiLogo id="sami-isotype" height={30} alt="Isotipo Sami como avatar" />
+        </div>
       </Section>
 
       <Section id="productos" title="Logos de producto">

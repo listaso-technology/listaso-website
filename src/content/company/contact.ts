@@ -17,8 +17,8 @@ export const metadata = {
 export const hero: ProductHeroContent = {
   breadcrumb: "Contact us",
   eyebrow: "Contact",
-  title: { emphasis: "Talk to us,", rest: "in English or Spanish" },
-  lead: "Book a demo, ask a question or get help with your account. We're in Miami and El Salvador.",
+  title: { emphasis: "Let's talk,", rest: "in English or Spanish" },
+  lead: "Whether you're looking for a demo, have a question, or need support, our team is here to help.",
 };
 
 export const ctas = {
@@ -52,7 +52,7 @@ export const channels: readonly ChannelGroup[] = [
   },
   {
     role: "General information",
-    title: "Listaso",
+    title: "GENERAL INQUIRIES",
     lines: [
       { label: "info@listaso.com", href: "mailto:info@listaso.com" },
       { label: contact.phone.label, href: contact.phone.href },

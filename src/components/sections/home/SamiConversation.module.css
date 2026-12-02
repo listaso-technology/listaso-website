@@ -8,21 +8,15 @@
     justify-self: end;
   }
 
+  /* Chat outline: 1px Sami gradient (45°, pink → blue → turquoise). */
   .frame::before {
     position: absolute;
     z-index: 2;
-    inset: -1px;
+    inset: 0;
     padding: 1px;
     pointer-events: none;
-    background: conic-gradient(
-      from 215deg,
-      transparent 0 22%,
-      rgb(0 189 169 / 0.78) 38%,
-      rgb(9 96 255 / 0.68) 54%,
-      rgb(255 58 106 / 0.48) 66%,
-      transparent 78% 100%
-    );
-    border-radius: 23px;
+    background: linear-gradient(45deg, #ff1a73, #2b7fff, #00bfa9);
+    border-radius: 22px;
     content: "";
     mask:
       linear-gradient(#000 0 0) content-box,
@@ -45,7 +39,7 @@
     z-index: 1;
     width: 100%;
     padding: 24px;
-    border-color: rgb(102 220 212 / 0.38);
+    border-color: transparent;
     border-radius: 22px;
     box-shadow:
       0 24px 80px rgb(0 0 0 / 0.32),
@@ -62,10 +56,11 @@
     border-bottom: 1px solid var(--listaso-border-subtle);
   }
 
+  /* The 30 px isotype avatar carries its own clear space (SamiLogo). */
   .heading > span {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 6px;
     font-size: 1.125rem;
     font-weight: 700;
   }
@@ -162,17 +157,33 @@
     animation: message-enter 300ms var(--listaso-ease-enter) both;
   }
 
+  /*
+   * Excel/PDF chips and report card: glass with a turquoise dot, never green
+   * or red (Sami brand guidelines v1.0, §7). Glass is for interface only.
+   */
   .export {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     margin-top: 14px;
     padding: 9px 12px;
-    color: #057440;
-    background: #f5fffa;
+    color: #ffffff;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.2);
     border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 6px 16px rgb(7 21 48 / 0.25);
     font-size: 0.8125rem;
     font-weight: 650;
+  }
+
+  .export::before,
+  .reportType::before {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: #00bfa9;
+    content: "";
   }
 
   .reportMessage {
@@ -189,9 +200,11 @@
     align-items: center;
     gap: 10px;
     padding: 10px;
-    color: #092838;
-    background: #f5fffa;
+    color: #ffffff;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.2);
     border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 6px 16px rgb(7 21 48 / 0.25);
   }
 
   .reportIcon {
@@ -200,8 +213,9 @@
     height: 38px;
     flex: none;
     place-items: center;
-    color: #006d64;
-    background: #d9f5ed;
+    color: #00bfa9;
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.16);
     border-radius: 9px;
   }
 
@@ -220,16 +234,20 @@
   }
 
   .reportDetails small {
-    color: #36575a;
+    color: #b4c4d2;
     font-size: 0.6875rem;
     line-height: 1.3;
   }
 
   .reportType {
+    display: inline-flex;
     flex: none;
-    padding: 4px 6px;
-    color: #005e55;
-    border: 1px solid #99d6c6;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 7px;
+    color: #ffffff;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.22);
     border-radius: 5px;
     font-size: 0.625rem;
     font-weight: 800;
@@ -292,33 +310,25 @@
     animation: caret-blink 1s steps(1, end) infinite;
   }
 
+  /*
+   * "Thinking": the nine white Sami dots (SamiThinking) on the incoming
+   * bubble, framed by a 1px Sami gradient border (45°, pink → blue →
+   * turquoise, as in the logo).
+   */
   .typing {
     display: flex;
-    width: 82px;
-    gap: 6px;
-    padding: 18px;
-    background: #214662;
+    width: max-content;
+    padding: 12px 22px;
+    border: 1px solid transparent;
     border-radius: 15px;
+    background:
+      linear-gradient(#214662, #214662) padding-box,
+      linear-gradient(45deg, #ff1a73, #2b7fff, #00bfa9) border-box;
   }
-
-  .typing i {
-    width: 8px;
-    height: 8px;
-    background: #b4d9e8;
-    border-radius: 50%;
-    animation: typing-bounce 750ms var(--listaso-ease-enter) infinite alternate;
-  }
-
-  .typing i:nth-child(2) { animation-delay: 150ms; }
-  .typing i:nth-child(3) { animation-delay: 300ms; }
 
   @keyframes message-enter {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes typing-bounce {
-    to { opacity: 0.4; transform: translateY(-4px); }
   }
 
   @keyframes caret-blink {
@@ -367,8 +377,7 @@
 
     .message,
     .frame[data-mode="interactive"] .row,
-    .sending,
-    .typing i {
+    .sending {
       animation: none;
     }
 

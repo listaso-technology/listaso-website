@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
-import { magnificMedia } from "@/content/media/magnific";
+import { EditorialVideo } from "@/components/media/EditorialVideo";
+import { inventoryFreshClip } from "@/content/media/inventory";
 import { freshProduct, lotExample, plans } from "@/content/products/inventory";
 import { cx } from "@/lib/utils/cx";
 import { SectionHeader } from "../../SectionHeader";
@@ -59,8 +59,6 @@ function LotRotation() {
 
 /** "Fresh product, under control": lots and FIFO, plus plan availability. */
 export function FreshProduct() {
-  const photo = magnificMedia.barcodeScan;
-
   return (
     <ProductSection labelledBy="fresh-title" tone="alt">
       <Container className="flex flex-col gap-16">
@@ -78,12 +76,12 @@ export function FreshProduct() {
         </div>
 
         <div className="grid items-stretch gap-8 md:grid-cols-[0.8fr_1.2fr]">
-          {/* The photo fills the row; its height follows the plans panel. */}
+          {/* The clip fills the row; its height follows the plans panel. */}
           <figure
             data-reveal="media"
             className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface-soft md:aspect-auto md:min-h-80"
           >
-            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 767px) 92vw, 36vw" className="object-cover" />
+            <EditorialVideo clip={inventoryFreshClip} />
           </figure>
           <div data-reveal="fade" className="flex flex-col gap-6 rounded-lg border border-line-subtle bg-surface-raised p-6 lg:p-8">
             <p className="text-eyebrow font-bold uppercase text-fg-accent">{plans.tagline}</p>

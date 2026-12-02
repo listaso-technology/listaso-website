@@ -157,3 +157,12 @@ floors above, or add a scrim.
 
 **Performance.** Test scrolling on a mid-range mobile device. Avoid glass on long
 scrolling lists. Check INP after adding blur.
+
+## Accent rails inside rounded containers (18 Nov 2026)
+
+A full-height accent line (`::before`, aqua→magenta or `text.accent`) placed
+on the edge of a rounded card, row or panel must follow the container's
+corners: give the container `overflow: clip` (or `hidden` when it has no
+focusable overflow) and do not round the rail itself. Rails that do not touch
+the corners stay inset (`top`/`bottom` ≥ the corner radius). The focus
+outline is drawn outside and is not clipped.

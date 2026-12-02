@@ -29,7 +29,7 @@ deployments, credenciales, producción, DNS y `main` conservan sus aprobaciones.
 
 ## Límites de supply chain
 
-- Las fuentes externas están fijadas a commit en `docs/SKILLS_CATALOG.md`.
+- Las fuentes externas están fijadas a commit en `docs/skills/SKILLS_CATALOG.md`.
 - `impeccable` puede descargar un binario al ejecutar su launcher: no ejecutarlo
   sin revisar el binario/versión y obtener la autorización aplicable.
 - `ui-styling` contiene automatización opcional para shadcn: no ejecutarla ni
@@ -57,3 +57,10 @@ GitHub MCP y OpenAI Docs MCP permanecen opcionales y no configurados.
 Antes de editar, cada agente revisa `docs/WORKLOG.md` y registra tarea, responsable
 y archivos reservados. Dos agentes no editan los mismos archivos simultáneamente.
 Usar `docs/handoffs/TEMPLATE.md` al transferir trabajo.
+
+## Handoff de conversación
+
+La skill externa `handoff`, instalada por solicitud de Erick el 12 de noviembre
+de 2026, prepara un resumen temporal de conversación sólo cuando se solicita.
+No sustituye los handoffs durables de `docs/handoffs/` ni el worklog. Origen,
+versión y límites: [catálogo](skills/SKILLS_CATALOG.md).

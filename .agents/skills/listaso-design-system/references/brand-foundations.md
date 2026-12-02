@@ -1,6 +1,6 @@
 # Listaso brand foundations
 
-Source evidence: `docs/BRAND_ANALYSIS.md`. Decisions: DEC-007 to DEC-010 in `docs/DECISIONS.md`.
+Source evidence: `docs/design/BRAND_ANALYSIS.md`. Decisions: DEC-007 to DEC-010 in `docs/DECISIONS.md`.
 Labels: CONFIRMED (printed in the brand guide), ADJUSTED (changed for WCAG AA
 per DEC-007), OBSERVED (seen in a source, not specified), APPROVED (approved by
 Erick for the foundation in Chat 5, 9 October 2026), PROPOSED (convention still
@@ -179,21 +179,29 @@ reference, not a palette.
 
 **Family.** Montserrat (CONFIRMED). Self-host it, or load it at build time.
 Never load it from a runtime CDN. Ship only weights 400, 600, 700 and 700 italic
-unless a need is documented. The fallback stack is `"Montserrat", "Avenir Next",
+when required by non-title UI such as the shared CTA. The fallback stack is
+`"Montserrat", "Avenir Next",
 "Segoe UI", Arial, sans-serif` (APPROVED).
 
-**Signature device (CONFIRMED in the guide, OBSERVED in legacy).** A heading may
-open with one or two words in **700 italic** and continue in 400 regular. Use it
-for H1/H2 only, at most once per heading. It must remain real text, not an image.
+**Headline typography (updated by Erick, 18 November 2026).** H1, H2 and
+principal titles never use italic. Keep each title's existing hierarchy: use
+Bold and Regular where the composition calls for that contrast, and preserve
+other existing weights. The previous Bold Italic opening device is no longer
+used in headings. Italic remains available only for non-title copy where needed.
+
+**Public-facing Sami name (updated by Erick, 18 November 2026).** Spell the
+brand `Sami` in visible copy, headings, labels, alt text and page metadata.
+Keep uppercase `SAMI` only in internal identifiers, code/API names, filenames
+and historical source records where changing it would alter a stable key.
 
 **Web scale (APPROVED, Chat 5).** It sits on an 8pt rhythm, and line heights are multiples
 of 4px. The guide's p23 scale is for social and print, not web.
 
 | Role | Size | Line height | Weight |
 | --- | --- | --- | --- |
-| display (home H1) | clamp(40px, 5vw + 1rem, 72px) | 1.1 | 400 + 700i |
-| h1 inner | clamp(36px, 4vw + 1rem, 56px) | 1.15 | 400 + 700i |
-| h2 | clamp(32px, 3vw + 1rem, 48px) | 1.2 | 400 + 700i |
+| display (home H1) | clamp(40px, 5vw + 1rem, 72px) | 1.1 | 400 and/or 700, no italic |
+| h1 inner | clamp(36px, 4vw + 1rem, 56px) | 1.15 | 400 and/or 700, no italic |
+| h2 | clamp(32px, 3vw + 1rem, 48px) | 1.2 | 400 and/or 700, no italic |
 | h3 | 24px | 32px | 600–700 |
 | h4 | 20px | 28px | 600 |
 | lead | 20px | 32px | 400 |
@@ -248,14 +256,18 @@ only; UI colors still come from the palette.
 - They are brand assets, not Material Symbols. They are good candidates for
   inner-page heroes, which are text-only in legacy.
 - Delivered and classified in `src/content/brand/assets.ts`. Still pending:
-  a Sales Advanced file, confirmation of `listaso-van-sales-1.svg`, and vector
-  versions of eCommerce and SAMI (both temporary SVGs that embed PNG).
+  a Sales Advanced file, confirmation of `listaso-van-sales-1.svg`, and a true
+  vector version of eCommerce.
 - Customer Order Catalog is discontinued: historical record only, never shown
   as a current product.
 - SAMI complements the master brand and never replaces the Listaso logo or
   palette outside SAMI spaces.
-- `SAMI.svg` embeds a raster (735 KB). Request a true vector version and a
-  light-background version.
+- The current web `SAMI.svg` still embeds a raster and remains temporary. A
+  separate SAMI manual (v1.0, November 2026) now supplies editable SVG and
+  vector PDF variants for light and dark backgrounds. They are archived under
+  `assets/brand/sami/original-delivery-v1/`; follow
+  `references/sami-logo-brand-manual.md`. The new files are not wired into the
+  active web manifest until the selected variants are implemented.
 
 ## Conflicts resolved provisionally (DEC-007)
 

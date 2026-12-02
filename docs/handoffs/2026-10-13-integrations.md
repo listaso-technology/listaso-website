@@ -28,7 +28,7 @@ importan sin cambios.
   `PrintersSections`).
 - Compartidos nuevos: `product/LinkCard.tsx` y `product/PrintedReceipt.tsx`
   (extraídos de mis componentes de producto).
-- `docs/INTEGRATIONS_CONTENT_CONTRACT.md` (contrato y viabilidad) y este
+- `docs/content/INTEGRATIONS_CONTENT_CONTRACT.md` (contrato y viabilidad) y este
   handoff.
 
 **Modificados (propios).**
@@ -69,7 +69,7 @@ usan las recetas ya validadas en la Homepage.
 ## Pendientes
 
 Preguntas I1–I9 y la lista de viabilidad de
-`docs/INTEGRATIONS_CONTENT_CONTRACT.md`: tablas de sync, "4+ years", Zoho
+`docs/content/INTEGRATIONS_CONTENT_CONTRACT.md`: tablas de sync, "4+ years", Zoho
 CRM, productos exactos de Sage y SAP, QuickBooks Desktop, reseña de AH,
 logos de terceros, hardware vigente, nota de marcas registradas, redirects de
 Cloudflare.
@@ -89,7 +89,7 @@ Cloudflare.
 >   y calificación reutilizadas de la Homepage, claro y oscuro. Sin fotos,
 >   iconos ni Client Components nuevos. Lint, typecheck y build pasan; 0
 >   fallos AA en ambos temas, sin overflow a 375 px. Viabilidad y preguntas
->   I1–I9 en `docs/INTEGRATIONS_CONTENT_CONTRACT.md`.
+>   I1–I9 en `docs/content/INTEGRATIONS_CONTENT_CONTRACT.md`.
 
 ## Actualización del 13 de octubre de 2026
 

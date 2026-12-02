@@ -13,7 +13,7 @@
 import type { IconName } from "@/components/icons/Icon";
 import { contact, externalLinks } from "@/content/site/navigation";
 
-/** Heading with the Listaso signature: `emphasis` renders in 700 italic. */
+/** Heading with a bold opening phrase and regular continuation; no italic. */
 export type SignatureText = { emphasis: string; rest: string };
 
 export type Link = { href: string; label: string };
@@ -40,10 +40,10 @@ export const hero = {
   ],
   /** Illustrative example shown in the hero composition. */
   example: {
-    label: "Example of a Listaso order sent to QuickBooks, with an inventory answer from SAMI",
+    label: "Example of a Listaso order sent to QuickBooks, with an inventory answer from Sami",
     order: {
       title: "New order",
-      customer: "Mercado La Esperanza",
+      customer: "Customer Name 001",
       lines: [
         { product: "Tortillas de maíz 30 ct", total: "$86.40", detail: "12 × $7.20" },
         { product: "Queso fresco 5 lb", total: "$71.96", detail: "4 × $17.99" },
@@ -56,7 +56,7 @@ export const hero = {
       sync: "Sent to QuickBooks",
     },
     sami: {
-      name: "SAMI",
+      name: "Sami",
       question: "Which products are running low?",
       answer: "3 items below minimum: Queso fresco (8 cases), Horchata 1 gal (11) and Crema 32 oz (5).",
     },
@@ -67,8 +67,8 @@ export const proof = {
   label: "Listaso in numbers",
   items: [
     { value: "Since 2015", label: "Supporting distributors for over a decade" },
-    { value: "400+", label: "Distributors across the US, Puerto Rico and Canada" },
-    { value: "2,000+", label: "Sales reps, drivers and office users" },
+    { value: "500+", label: "Distributors across the US, Puerto Rico and Canada" },
+    { value: "3,000+", label: "Sales reps, drivers and office users" },
     { value: "2M+", label: "Orders processed each year" },
     { value: "$1.8B+", label: "Customer sales processed in 2025" },
   ],
@@ -153,10 +153,10 @@ export const capabilities = {
 } as const;
 
 export const sami = {
-  logoAlt: "SAMI AI Assistant, Listaso’s assistant",
-  badge: { primary: "Meet SAMI,", accent: "Your Listaso Assistant" },
-  title: { emphasis: "Your business has questions.", rest: "SAMI has the answers." },
-  lead: "Ask SAMI AI Assistant about your sales, customers, inventory or orders in everyday language. Get an answer in seconds, in English or Spanish, without learning a technical tool.",
+  logoAlt: "Sami AI Assistant, Listaso’s assistant",
+  badge: { primary: "Meet Sami,", accent: "Listaso's AI Assistant" },
+  title: { emphasis: "Your business has questions.", rest: "Sami has the answers." },
+  lead: "Ask Sami AI Assistant about your sales, customers, inventory or orders in everyday language. Get an answer in seconds, in English or Spanish, without learning a technical tool.",
   chips: [
     "Ask questions in English or Spanish",
     "Generate Excel and PDF reports",
@@ -167,18 +167,18 @@ export const sami = {
   cta: { href: "/sami/#sami-sales-contact", label: "Start Your 14-Day Free Trial" },
   price: { prefix: "From", amount: "$59", suffix: "a month per team" },
   example: {
-    label: "Example of SAMI identifying inactive customers and preparing an Excel report",
-    name: "SAMI",
+    label: "Illustrative Sami response about customer balances",
+    name: "Sami",
     tag: "Example",
-    question: "Which customers haven't ordered in 60 days?",
-    answer: "14 customers. The 3 who bought the most last quarter:",
+    question: "How much do my customers owe me?",
+    answer: "Your customers owe $7,845 across 3 open invoices:",
     rows: [
       { customer: "Customer 1", amount: "$4,210" },
-      { customer: "Customer 2", amount: "$3,880" },
-      { customer: "Customer 3", amount: "$2,940" },
+      { customer: "Customer 2", amount: "$2,360" },
+      { customer: "Customer 3", amount: "$1,275" },
     ],
-    file: "inactive-customers.xlsx ready",
-    followUp: "Who are my top 10 customers this quarter?",
+    file: "customer-balances.xlsx ready",
+    followUp: "Export the open invoice balances to Excel.",
     inputPlaceholder: "Type your question…",
   },
 } as const;
@@ -383,9 +383,9 @@ export const pricing = {
   ],
   compareCta: { href: "/plans/", label: "Compare Every Feature" },
   samiAddon: {
-    title: "Add SAMI, your AI assistant.",
-    text: "Starter: $59 a month for 1 user · Professional: $129 a month for up to 3 users · Business: $299 a month for up to 10 users. SAMI is priced per team, not per user, and includes AI usage. Try any plan free for 14 days.",
-    cta: { href: "/sami/", label: "Meet SAMI" },
+    title: "Add Sami, your AI assistant.",
+    text: "Starter: $59 a month for 1 user · Professional: $159 a month for up to 3 users · Business: $299 a month for up to 10 users. Sami is priced per team, not per user, and includes AI usage. Try any plan free for 14 days.",
+    cta: { href: "/sami/", label: "Meet Sami" },
   },
 } as const;
 

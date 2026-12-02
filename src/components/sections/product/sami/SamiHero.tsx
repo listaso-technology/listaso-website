@@ -17,9 +17,8 @@ export function SamiHero() {
       title={hero.title}
       lead={<SamiBrandText text={hero.lead} />}
       mark={
-        <div data-sami-intro-lockup className={styles.lockup}>
-          <SamiLogoMark alt="" size="lockup" />
-          <span className={styles.name}><SamiBrandText text="SAMI" /></span>
+        <div className={styles.lockup}>
+          <SamiLogoMark alt="Sami" size="hero" />
           <span className={styles.lockupTagline}>Your Listaso AI Assistant</span>
         </div>
       }

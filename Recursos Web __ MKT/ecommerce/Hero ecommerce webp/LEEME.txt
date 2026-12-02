@@ -1,0 +1,15 @@
+Ecommerce — assets para web
+
+webp/Hero Ecommerce/: dos archivos finales.
+svg/Hero Ecommerce/: composición Grupo-6 con letras convertidas a curvas y fotos incrustadas.
+fotos/Hero Ecommerce/: 3 fotos de producto reconstruidas en alta resolución y entregadas con fondo blanco. No contienen los cuadros grises originales.
+capas/Hero Ecommerce/: interfaz Grupo-6 sin fotos, en SVG y WebP, conservando coordenadas y lienzo.
+
+La interfaz mantiene códigos 02, 30, 07; nombres; categorías; unidades; cantidades 2; precios $20.00/$15.00/$13.50 y totales $40.00/$30.00/$27.00.
+Los productos son reconstrucciones fotográficas guiadas por los recortes originales. Pequeños detalles de etiqueta pueden variar; no usar los microtextos como información comercial verificada.
+La foto principal con la mujer y el teléfono se conservó sin pérdida y sin regeneración.
+
+Tamaños CSS de referencia:
+Grupo-6: 534 x 464 px (WebP 2136 x 1856).
+imagenes-hero-webMesa-de-trabajo-15: 1041 x 1275 px.
+Usar height:auto y respetar proporciones. SVG para escalar interfaz; las fotografías incrustadas continúan siendo raster.

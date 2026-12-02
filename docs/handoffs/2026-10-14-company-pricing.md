@@ -24,14 +24,14 @@ Archivos reservados: ninguno (liberados)
   `NoteGrid`, `LinkRows`, `dossier.module.css` en `src/components/sections/variants/`.
 - Fotos: 8 slots nuevos (6 industrias, 2 oficinas) × 3 anchos en
   `public/images/sections/`, registrados en `src/content/media/sections.ts`.
-- Docs: `docs/COMPANY_PRICING_CONTENT_CONTRACT.md`, este handoff.
+- Docs: `docs/content/COMPANY_PRICING_CONTENT_CONTRACT.md`, este handoff.
 
 **Modificados (archivos propios de Claude)**
 - `NextPage.tsx`: grupo "Company" con lista de rutas de la app (omite
   `/rating/` y `/blog/`).
 - `MetricOdometer.tsx`: en laptops (1024 px) la retícula pasa a 3 + 2 tarjetas;
   en 5 columnas "$1.8B+" desbordaba su tarjeta. Una fila de 5 desde `xl`.
-- `docs/DECISIONS.md` (DEC-017), `docs/SECTION_VARIANTS.md`, `docs/WORKLOG.md`.
+- `docs/DECISIONS.md` (DEC-017), `docs/design/SECTION_VARIANTS.md`, `docs/WORKLOG.md`.
 
 **Codex: sin cambios.** Se importan tal cual `FinalCta`, `HomeMotion`,
 `Stars`, `Button`, `Container`, `Signature`, `Breadcrumbs`. `SiteFooter` no se
@@ -71,7 +71,7 @@ tocó: el patrón se reconstruyó en `GridPattern` con tokens.
 
 ## Desconocidos y validación
 
-Preguntas C1–C9 en `docs/COMPANY_PRICING_CONTENT_CONTRACT.md`: tabla
+Preguntas C1–C9 en `docs/content/COMPANY_PRICING_CONTENT_CONTRACT.md`: tabla
 comparativa, FAQ de precios, formulario de Zoho (REQUIERE VALIDACIÓN DEV),
 aliados y publicaciones de Impact, `info@listaso.com`, direcciones, beneficios
 y el CodePen del selector.

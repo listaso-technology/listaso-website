@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sami · Launch 4:5 (1080 × 1350) — reference animation</title>
+<!--
+  Sami launch piece, 4:5, ~21.5 s (Sami brand guidelines v1.0, §8 and §10).
+  Rebuilt from the approved "Sami_Lanzamiento_LinkedIn_Aurora_2" video as an
+  editable reference. Logos are the official SVG geometry (inline, unchanged);
+  only opacity, translate, uniform scale and clip sweeps animate them.
+  Background: G2 Aurora (approved, reserved for the most prominent pieces).
+  Controls: Space play/pause · ←/→ step 1/30 s · R restart · ?t=12 jumps to a
+  second · ?static=1 shows the final frame (use it as a static 4:5 post).
+  Edit the copy in the "COPY" block; keep the order brand → message →
+  support → action and one CTA.
+-->
+<style>
+  @font-face { font-family: "Montserrat"; font-weight: 400; src: url("../fonts/Montserrat-Regular.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 600; src: url("../fonts/Montserrat-SemiBold.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url("../fonts/Montserrat-Bold.ttf"); }
+  :root { --rosa:#FF1A73; --azul:#2B7FFF; --turquesa:#00BFA9; --marino:#0B2540; --noche:#0A1F44; --claro:#F7F9FB;
+          --texto-2:#C9D6E2; --texto-3:#A9BCCB; }
+  html, body { margin:0; height:100%; background:#000; }
+  body { display:grid; place-items:center; overflow:hidden; font-family:"Montserrat", Arial, sans-serif; }
+  .stage { position:relative; width:1080px; height:1350px; overflow:hidden; color:#fff; flex:none;
+           background:#071530 url("../fondos/png-4x5/G2_Aurora.png") center/cover no-repeat; transform-origin:center; }
+  .abs { position:absolute; left:0; right:0; margin:0; text-align:center; }
+  /* Listaso intro: the white bold lockup, 680 px wide, centred at y 644 */
+  .lgroup { position:absolute; left:200px; top:557px; width:680px; height:174px; }
+  .listaso { display:block; width:680px; height:auto; overflow:visible; }
+  .listaso path { transform-box:fill-box; transform-origin:center; }
+  /* Sami lockup: horizontal, dark-background variant; 230 px tall in the intro */
+  .sgroup { position:absolute; left:176px; top:529px; width:728px; transform-origin:center top; }
+  .sami { display:block; width:728px; height:230px; overflow:visible; }
+  .sami .leaf, .sami .dot { transform-box:fill-box; transform-origin:center; }
+  .tagline { margin-top:22px; text-align:center; font-weight:400; font-size:44px; color:var(--texto-2); }
+  .eyebrow1, .eyebrow2 { font-weight:600; font-size:28px; letter-spacing:.32em; color:var(--turquesa); text-transform:uppercase; }
+  .eyebrow1 { top:420px; }
+  .eyebrow2 { top:188px; }
+  .phrase { top:640px; font-weight:700; font-size:64px; letter-spacing:-.01em; }
+  .support { top:742px; font-weight:400; font-size:36px; color:var(--texto-2); }
+  .works { top:860px; }
+  .works small { display:block; font-weight:600; font-size:28px; letter-spacing:.24em; color:var(--texto-3); text-transform:uppercase; }
+  .works span { display:block; margin-top:10px; font-weight:600; font-size:38px; }
+  .cta { left:50%; top:1010px; width:620px; margin-left:-310px; padding:24px 0 22px; border-radius:999px;
+         background:linear-gradient(90deg, var(--rosa), var(--azul), var(--turquesa)) border-box; text-shadow:0 1px 2px rgb(7 21 48 / .45); text-align:center; }
+  .cta strong { display:block; font-weight:700; font-size:40px; }
+  .cta span { display:block; margin-top:4px; font-weight:400; font-size:28px; opacity:.92; }
+  .notice { top:1190px; font-weight:400; font-size:28px; color:var(--texto-3); }
+  /* Shared timeline: every animated part runs on the same 21.5 s clock. */
+  .stage * { animation-duration:21.5s; animation-timing-function:linear; animation-fill-mode:both; animation-iteration-count:1; animation-play-state:var(--play, running); }
+  .stage .tile { animation-name: tile; }
+  .stage .lword { animation-name: lword; }
+  .stage .lgroup { animation-name: lgroup; }
+  .stage .bar-t { animation-name: bar-t; }
+  .stage .bar-n { animation-name: bar-n; }
+  .stage .bar-p { animation-name: bar-p; }
+  .stage .eyebrow1 { animation-name: eyebrow1; }
+  .stage .leaf { animation-name: leaf; }
+  .stage .word { animation-name: word; }
+  .stage .sgroup { animation-name: sgroup; }
+  .stage .tagline { animation-name: tagline; }
+  .stage .eyebrow2 { animation-name: eyebrow2; }
+  .stage .phrase { animation-name: phrase; }
+  .stage .support { animation-name: support; }
+  .stage .works { animation-name: works; }
+  .stage .cta { animation-name: cta; }
+  .stage .notice { animation-name: notice; }
+  .stage .d0 { animation-name: d0; }
+  .stage .d1 { animation-name: d1; }
+  .stage .d2 { animation-name: d2; }
+  .stage .d3 { animation-name: d3; }
+  .stage .d4 { animation-name: d4; }
+  .stage .d5 { animation-name: d5; }
+  .stage .d6 { animation-name: d6; }
+  .stage .d7 { animation-name: d7; }
+  .stage .d8 { animation-name: d8; }
+@keyframes tile {
+  0.000% { opacity:0; scale:.6; animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
+  2.326% { opacity:1; scale:1; }
+  16.744% { opacity:1; animation-timing-function: cubic-bezier(.4,0,1,1); }
+  18.140% { opacity:0; }
+  100.000% { opacity:0; }
+}
+@keyframes lword {
+  0.000% { opacity:0; clip-path:inset(-5% 100% -5% -2%); }
+  2.791% { opacity:1; clip-path:inset(-5% 100% -5% -2%); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  5.581% { opacity:1; clip-path:inset(-5% -2% -5% -2%); }
+  12.093% { opacity:1; translate:0 0; animation-timing-function: cubic-bezier(.4,0,1,1); }
+  13.953% { opacity:0; translate:40px 0; }
+  100.000% { opacity:0; translate:40px 0; }
+}
+@keyframes lgroup {
+  0.000% { translate:0 0; }
+  13.488% { translate:0 0; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  16.279% { translate:253px 0; }
+  100.000% { translate:253px 0; }
+}
+@keyframes bar-t {
+  0.000% { opacity:1; translate:0 0; rotate:0deg; }
+  16.744% { opacity:1; translate:0 0; animation-timing-function: cubic-bezier(.4,0,1,1); }
+  19.070% { opacity:0; translate:60px -140px; }
+  100.000% { opacity:0; translate:60px -140px; }
+}
+@keyframes bar-n {
+  0.000% { opacity:1; translate:0 0; }
+  16.744% { opacity:1; translate:0 0; animation-timing-function: cubic-bezier(.4,0,1,1); }
+  19.070% { opacity:0; translate:90px 120px; }
+  100.000% { opacity:0; translate:90px 120px; }
+}
+@keyframes bar-p {
+  0.000% { opacity:1; translate:0 0; scale:1 1; }
+  18.605% { opacity:1; translate:0 0; scale:1 1; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  21.395% { opacity:1; translate:24px -8px; scale:2.6 1.35; }
+  22.093% { opacity:0; translate:24px -8px; scale:2.6 1.35; }
+  100.000% { opacity:0; }
+}
+@keyframes eyebrow1 {
+  0.000% { opacity:0; }
+  8.372% { opacity:0; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  10.698% { opacity:1; }
+  36.744% { opacity:1; animation-timing-function: cubic-bezier(.4,0,1,1); }
+  38.140% { opacity:0; }
+  100.000% { opacity:0; }
+}
+@keyframes leaf {
+  0.000% { opacity:0; scale:.55; }
+  20.233% { opacity:0; scale:.55; animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
+  22.558% { opacity:1; scale:1; }
+  100.000% { opacity:1; scale:1; }
+}
+@keyframes d0 {
+  0.000% { opacity:0; translate:42px -30px; scale:.4; }
+  22.791% { opacity:0; translate:42px -30px; scale:.4; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  25.116% { opacity:1; translate:0 0; scale:1; }
+  100.000% { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes d1 {
+  0.000% { opacity:0; translate:0px -48px; scale:.4; }
+  23.209% { opacity:0; translate:0px -48px; scale:.4; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  25.535% { opacity:1; translate:0 0; scale:1; }
+  100.000% { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes d2 {
+  0.000% { opacity:0; translate:-44px -26px; scale:.4; }
+  23.628% { opacity:0; translate:-44px -26px; scale:.4; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  25.953% { opacity:1; translate:0 0; scale:1; }
+  100.000% { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes d3 {
+  0.000% { opacity:0; translate:-52px 4px; scale:.4; }
+  24.047% { opacity:0; translate:-52px 4px; scale:.4; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  26.372% { opacity:1; translate:0 0; scale:1; }
+  100.000% { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes d4 {
+  0.000% { opacity:0; translate:-36px 38px; scale:.4; }
+  24.465% { opacity:0; translate:-36px 38px; scale:.4; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  26.791% { opacity:1; translate:0 0; scale:1; }
+  100.000% { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes d5 {
+  0.000% { opacity:0; translate:48px 10px; scale:.4; }
+  24.884% { opacity:0; translate:48px 10px; scale:.4; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  27.209% { opacity:1; translate:0 0; scale:1; }
+  100.000% { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes d6 {
+  0.000% { opacity:0; translate:44px 40px; scale:.4; }
+  25.302% { opacity:0; translate:44px 40px; scale:.4; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  27.628% { opacity:1; translate:0 0; scale:1; }
+  100.000% { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes d7 {
+  0.000% { opacity:0; translate:6px 52px; scale:.4; }
+  25.721% { opacity:0; translate:6px 52px; scale:.4; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  28.047% { opacity:1; translate:0 0; scale:1; }
+  100.000% { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes d8 {
+  0.000% { opacity:0; translate:-30px 48px; scale:.4; }
+  26.140% { opacity:0; translate:-30px 48px; scale:.4; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  28.465% { opacity:1; translate:0 0; scale:1; }
+  100.000% { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes word {
+  0.000% { clip-path:inset(-5% 100% -5% -2%); }
+  28.837% { clip-path:inset(-5% 100% -5% -2%); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  32.558% { clip-path:inset(-5% -2% -5% -2%); }
+  100.000% { clip-path:inset(-5% -2% -5% -2%); }
+}
+@keyframes sgroup {
+  0.000% { translate:249px 0; scale:1; }
+  28.837% { translate:249px 0; scale:1; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  32.558% { translate:0 0; scale:1; }
+  37.209% { translate:0 0; scale:1; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  40.930% { translate:0 -256px; scale:.78; }
+  100.000% { translate:0 -256px; scale:.78; }
+}
+@keyframes tagline {
+  0.000% { opacity:0; translate:0 12px; }
+  33.023% { opacity:0; translate:0 12px; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  35.349% { opacity:1; translate:0 0; }
+  100.000% { opacity:1; translate:0 0; }
+}
+@keyframes eyebrow2 {
+  0.000% { opacity:0; translate:0 16px; }
+  40.000% { opacity:0; translate:0 16px; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  42.326% { opacity:1; translate:0 0; }
+  100.000% { opacity:1; translate:0 0; }
+}
+@keyframes phrase {
+  0.000% { opacity:0; translate:0 16px; }
+  42.791% { opacity:0; translate:0 16px; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  45.116% { opacity:1; translate:0 0; }
+  100.000% { opacity:1; translate:0 0; }
+}
+@keyframes support {
+  0.000% { opacity:0; translate:0 16px; }
+  46.512% { opacity:0; translate:0 16px; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  48.837% { opacity:1; translate:0 0; }
+  100.000% { opacity:1; translate:0 0; }
+}
+@keyframes works {
+  0.000% { opacity:0; translate:0 16px; }
+  48.837% { opacity:0; translate:0 16px; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  51.163% { opacity:1; translate:0 0; }
+  100.000% { opacity:1; translate:0 0; }
+}
+@keyframes cta {
+  0.000% { opacity:0; scale:.85; }
+  51.163% { opacity:0; scale:.85; animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
+  53.488% { opacity:1; scale:1; }
+  100.000% { opacity:1; scale:1; }
+}
+@keyframes notice {
+  0.000% { opacity:0; translate:0 16px; }
+  53.488% { opacity:0; translate:0 16px; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  55.814% { opacity:1; translate:0 0; }
+  100.000% { opacity:1; translate:0 0; }
+}
+  .hud { position:fixed; left:12px; bottom:12px; font:12px/1.4 Arial, sans-serif; color:#9aa; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="lgroup"><svg class="listaso" viewBox="0 0 569 146" aria-label="Listaso" role="img"><path class="tile" d="M119.991 0H26.0086C11.6444 0 0 11.6444 0 26.0085V119.991C0 134.356 11.6444 146 26.0086 146H119.991C134.356 146 146 134.356 146 119.991V26.0085C146 11.6444 134.356 0 119.991 0Z" fill="white"/><path class="bar-t" d="M80.3047 27.7734H91.9101C102.272 27.7734 110.665 36.1666 110.665 46.5286V99.8927H99.0599C88.6979 99.8927 80.3047 91.4995 80.3047 81.1375V27.7734Z" fill="#00BDA9"/><path class="bar-n" d="M57.8203 38.8594H69.4257C79.7877 38.8594 88.1809 47.2526 88.1809 57.6145V110.979H76.5755C66.2135 110.979 57.8203 102.585 57.8203 92.2235V38.8594Z" fill="#003F69"/><path class="bar-p" d="M35.3359 49.9453H46.9413C57.3032 49.9453 65.6965 58.3385 65.6965 68.7004V122.065H54.0911C43.7291 122.065 35.3359 113.671 35.3359 103.309V49.9453Z" fill="#FF1975"/><path class="lword" d="M183.942 107V38.6364H198.396V95.0831H227.704V107H183.942ZM237.009 107V55.7273H251.229V107H237.009ZM244.152 49.1179C242.038 49.1179 240.224 48.4169 238.711 47.0149C237.22 45.5907 236.475 43.8883 236.475 41.9077C236.475 39.9493 237.22 38.2692 238.711 36.8672C240.224 35.4429 242.038 34.7308 244.152 34.7308C246.266 34.7308 248.069 35.4429 249.56 36.8672C251.073 38.2692 251.83 39.9493 251.83 41.9077C251.83 43.8883 251.073 45.5907 249.56 47.0149C248.069 48.4169 246.266 49.1179 244.152 49.1179ZM305.281 70.348L292.262 71.1491C292.04 70.0365 291.561 69.035 290.827 68.1449C290.092 67.2325 289.124 66.5092 287.923 65.9751C286.743 65.4188 285.33 65.1406 283.683 65.1406C281.48 65.1406 279.622 65.608 278.109 66.5426C276.595 67.455 275.839 68.679 275.839 70.2145C275.839 71.4384 276.328 72.4732 277.308 73.3189C278.287 74.1645 279.967 74.8433 282.348 75.3551L291.628 77.2244C296.613 78.2481 300.329 79.8949 302.777 82.1648C305.225 84.4347 306.449 87.4167 306.449 91.1108C306.449 94.4711 305.459 97.4197 303.478 99.9567C301.52 102.494 298.827 104.474 295.4 105.898C291.995 107.3 288.067 108.001 283.616 108.001C276.829 108.001 271.421 106.588 267.393 103.762C263.388 100.914 261.04 97.0414 260.35 92.1456L274.337 91.4112C274.759 93.4808 275.783 95.0608 277.408 96.1513C279.032 97.2195 281.113 97.7536 283.65 97.7536C286.142 97.7536 288.145 97.2751 289.658 96.3182C291.194 95.339 291.973 94.0817 291.995 92.5462C291.973 91.2554 291.428 90.1984 290.359 89.375C289.291 88.5294 287.644 87.884 285.419 87.4389L276.54 85.6697C271.533 84.6683 267.805 82.9325 265.357 80.4624C262.932 77.9922 261.719 74.8433 261.719 71.0156C261.719 67.7221 262.609 64.8847 264.389 62.5035C266.192 60.1224 268.718 58.2865 271.967 56.9957C275.238 55.705 279.066 55.0597 283.45 55.0597C289.925 55.0597 295.022 56.4283 298.738 59.1655C302.477 61.9027 304.657 65.6302 305.281 70.348ZM342.675 55.7273V66.4091H311.798V55.7273H342.675ZM318.808 43.4432H333.028V91.2443C333.028 92.5573 333.229 93.581 333.629 94.3153C334.03 95.0275 334.586 95.5282 335.298 95.8175C336.032 96.1068 336.878 96.2514 337.835 96.2514C338.503 96.2514 339.17 96.1958 339.838 96.0845C340.506 95.951 341.017 95.8509 341.373 95.7841L343.61 106.366C342.898 106.588 341.896 106.844 340.606 107.134C339.315 107.445 337.746 107.634 335.899 107.701C332.472 107.835 329.468 107.378 326.886 106.332C324.327 105.286 322.335 103.662 320.911 101.459C319.487 99.2557 318.786 96.474 318.808 93.1136V43.4432ZM366.559 107.968C363.288 107.968 360.373 107.401 357.813 106.266C355.254 105.108 353.229 103.406 351.738 101.158C350.269 98.8885 349.535 96.0623 349.535 92.6797C349.535 89.8312 350.058 87.4389 351.104 85.5028C352.15 83.5668 353.574 82.009 355.377 80.8295C357.179 79.6501 359.227 78.7599 361.519 78.1591C363.833 77.5582 366.259 77.1354 368.796 76.8906C371.778 76.5791 374.181 76.2898 376.006 76.0227C377.831 75.7334 379.155 75.3106 379.978 74.7543C380.802 74.1979 381.213 73.3745 381.213 72.2841V72.0838C381.213 69.9697 380.546 68.334 379.21 67.1768C377.897 66.0196 376.028 65.441 373.602 65.441C371.043 65.441 369.007 66.0085 367.494 67.1435C365.981 68.2562 364.979 69.6581 364.49 71.3494L351.338 70.2812C352.005 67.1657 353.318 64.473 355.276 62.2031C357.235 59.911 359.761 58.1529 362.854 56.929C365.969 55.6828 369.575 55.0597 373.669 55.0597C376.518 55.0597 379.244 55.3935 381.847 56.0611C384.473 56.7287 386.799 57.7635 388.824 59.1655C390.871 60.5675 392.485 62.37 393.664 64.5732C394.844 66.754 395.433 69.3688 395.433 72.4176V107H381.948V99.8899H381.547C380.724 101.492 379.622 102.905 378.242 104.129C376.863 105.331 375.205 106.277 373.269 106.967C371.333 107.634 369.096 107.968 366.559 107.968ZM370.632 98.1541C372.723 98.1541 374.57 97.7424 376.173 96.919C377.775 96.0734 379.032 94.9384 379.945 93.5142C380.857 92.09 381.313 90.4766 381.313 88.674V83.233C380.868 83.5223 380.256 83.7893 379.477 84.0341C378.721 84.2566 377.864 84.468 376.907 84.6683C375.95 84.8464 374.993 85.0133 374.036 85.169C373.079 85.3026 372.212 85.425 371.433 85.5362C369.764 85.781 368.306 86.1705 367.06 86.7045C365.814 87.2386 364.846 87.9619 364.156 88.8743C363.466 89.7644 363.121 90.8771 363.121 92.2124C363.121 94.1484 363.822 95.6283 365.224 96.652C366.648 97.6534 368.451 98.1541 370.632 98.1541ZM449.126 70.348L436.108 71.1491C435.885 70.0365 435.407 69.035 434.672 68.1449C433.938 67.2325 432.97 66.5092 431.768 65.9751C430.589 65.4188 429.176 65.1406 427.529 65.1406C425.326 65.1406 423.468 65.608 421.954 66.5426C420.441 67.455 419.684 68.679 419.684 70.2145C419.684 71.4384 420.174 72.4732 421.153 73.3189C422.132 74.1645 423.813 74.8433 426.194 75.3551L435.474 77.2244C440.458 78.2481 444.175 79.8949 446.623 82.1648C449.071 84.4347 450.295 87.4167 450.295 91.1108C450.295 94.4711 449.304 97.4197 447.324 99.9567C445.365 102.494 442.673 104.474 439.246 105.898C435.841 107.3 431.913 108.001 427.462 108.001C420.675 108.001 415.267 106.588 411.239 103.762C407.233 100.914 404.886 97.0414 404.196 92.1456L418.182 91.4112C418.605 93.4808 419.629 95.0608 421.253 96.1513C422.878 97.2195 424.959 97.7536 427.496 97.7536C429.988 97.7536 431.991 97.2751 433.504 96.3182C435.04 95.339 435.818 94.0817 435.841 92.5462C435.818 91.2554 435.273 90.1984 434.205 89.375C433.137 88.5294 431.49 87.884 429.265 87.4389L420.385 85.6697C415.378 84.6683 411.651 82.9325 409.203 80.4624C406.777 77.9922 405.564 74.8433 405.564 71.0156C405.564 67.7221 406.455 64.8847 408.235 62.5035C410.037 60.1224 412.563 58.2865 415.812 56.9957C419.084 55.705 422.911 55.0597 427.295 55.0597C433.771 55.0597 438.867 56.4283 442.584 59.1655C446.322 61.9027 448.503 65.6302 449.126 70.348ZM482.415 108.001C477.23 108.001 472.746 106.9 468.963 104.697C465.202 102.471 462.298 99.3781 460.25 95.4169C458.203 91.4335 457.179 86.8158 457.179 81.5639C457.179 76.2675 458.203 71.6387 460.25 67.6776C462.298 63.6941 465.202 60.6009 468.963 58.3977C472.746 56.1723 477.23 55.0597 482.415 55.0597C487.6 55.0597 492.073 56.1723 495.834 58.3977C499.617 60.6009 502.533 63.6941 504.58 67.6776C506.627 71.6387 507.651 76.2675 507.651 81.5639C507.651 86.8158 506.627 91.4335 504.58 95.4169C502.533 99.3781 499.617 102.471 495.834 104.697C492.073 106.9 487.6 108.001 482.415 108.001ZM482.482 96.9858C484.841 96.9858 486.81 96.3182 488.39 94.983C489.97 93.6255 491.161 91.7784 491.962 89.4418C492.785 87.1051 493.197 84.4458 493.197 81.4638C493.197 78.4818 492.785 75.8224 491.962 73.4858C491.161 71.1491 489.97 69.3021 488.39 67.9446C486.81 66.5871 484.841 65.9084 482.482 65.9084C480.101 65.9084 478.098 66.5871 476.473 67.9446C474.871 69.3021 473.658 71.1491 472.835 73.4858C472.034 75.8224 471.633 78.4818 471.633 81.4638C471.633 84.4458 472.034 87.1051 472.835 89.4418C473.658 91.7784 474.871 93.6255 476.473 94.983C478.098 96.3182 480.101 96.9858 482.482 96.9858Z" fill="white"/></svg></div>
+  <p class="abs eyebrow1">Introducing</p>
+  <div class="sgroup"><svg class="sami" viewBox="0 0 380 120" role="img" aria-label="Sami">
+<defs><linearGradient id="lg-sami" gradientUnits="userSpaceOnUse" x1="13" y1="107" x2="107" y2="13"><stop offset="0" stop-color="#FF1A73"/><stop offset="0.5" stop-color="#2B7FFF"/><stop offset="1" stop-color="#00BFA9"/></linearGradient></defs>
+<g><path class="leaf" d="M13.0 13.0 L65.0 13.0 A42 42 0 0 1 107.0 55.0 L107.0 107.0 L55.0 107.0 A42 42 0 0 1 13.0 65.0 Z" fill="url(#lg-sami)"/><g><circle class="dot d0" cx="73.86" cy="36.00" r="3.00" fill="#FFFFFF" fill-opacity="0.45"/><circle class="dot d1" cx="60.00" cy="28.00" r="3.50" fill="#FFFFFF" fill-opacity="0.52"/><circle class="dot d2" cx="46.14" cy="36.00" r="4.00" fill="#FFFFFF" fill-opacity="0.59"/><circle class="dot d3" cx="46.14" cy="52.00" r="4.50" fill="#FFFFFF" fill-opacity="0.66"/><circle class="dot d4" cx="60.00" cy="60.00" r="5.00" fill="#FFFFFF" fill-opacity="0.73"/><circle class="dot d5" cx="73.86" cy="68.00" r="5.50" fill="#FFFFFF" fill-opacity="0.80"/><circle class="dot d6" cx="73.86" cy="84.00" r="6.00" fill="#FFFFFF" fill-opacity="0.87"/><circle class="dot d7" cx="60.00" cy="92.00" r="6.50" fill="#FFFFFF" fill-opacity="0.94"/><circle class="dot d8" cx="46.14" cy="84.00" r="7.00" fill="#FFFFFF" fill-opacity="1.01"/></g></g><path class="word" d="M157.248 94.752Q149.184 94.752 141.792 92.59199999999998Q134.4 90.43199999999999 129.888 86.976L135.168 75.264Q139.392 78.336 145.344 80.304Q151.296 82.27199999999999 157.344 82.27199999999999Q164.256 82.27199999999999 167.28 80.256Q170.304 78.24 170.304 75.072Q170.304 72.38399999999999 168.192 70.79999999999998Q166.08 69.216 162.57600000000002 68.208Q159.072 67.19999999999999 154.94400000000002 66.28799999999998Q150.816 65.37599999999999 146.64 64.07999999999998Q142.464 62.78399999999999 138.96 60.623999999999995Q135.45600000000002 58.46399999999999 133.344 54.959999999999994Q131.232 51.455999999999996 131.232 46.175999999999995Q131.232 40.41599999999999 134.352 35.66399999999999Q137.472 30.911999999999992 143.76 28.07999999999999Q150.048 25.24799999999999 159.55200000000002 25.24799999999999Q165.888 25.24799999999999 172.03199999999998 26.783999999999992Q178.176 28.319999999999993 182.88 31.199999999999996L178.08 43.007999999999996Q173.376 40.31999999999999 168.62400000000002 39.023999999999994Q163.872 37.727999999999994 159.45600000000002 37.727999999999994Q152.544 37.727999999999994 149.61599999999999 39.983999999999995Q146.688 42.239999999999995 146.688 45.407999999999994Q146.688 47.99999999999999 148.8 49.58399999999999Q150.912 51.16799999999999 154.368 52.17599999999999Q157.824 53.18399999999999 162.0 54.04799999999999Q166.176 54.91199999999999 170.352 56.20799999999999Q174.52800000000002 57.50399999999999 178.032 59.61599999999999Q181.536 61.727999999999994 183.648 65.184Q185.76 68.63999999999999 185.76 73.91999999999999Q185.76 79.58399999999999 182.64 84.28799999999998Q179.52 88.99199999999999 173.18400000000003 91.87199999999999Q166.848 94.752 157.248 94.752ZM225.12 93.6V87.264Q220.8 94.368 209.37600000000003 94.368Q200.25600000000003 94.368 195.168 89.904Q190.08 85.44 190.08 78.72Q190.08 71.904 195.264 67.584Q200.448 63.263999999999996 212.25600000000003 63.263999999999996H224.16000000000003Q224.16000000000003 58.46399999999999 221.23200000000003 55.775999999999996Q218.30400000000003 53.087999999999994 212.25600000000003 53.087999999999994Q208.12800000000001 53.087999999999994 204.144 54.38399999999999Q200.16000000000003 55.67999999999999 197.37600000000003 57.88799999999999L192.00000000000003 47.42399999999999Q196.22400000000002 44.44799999999999 202.17600000000002 42.81599999999999Q208.12800000000001 41.18399999999999 214.27200000000002 41.18399999999999Q226.08 41.18399999999999 232.608 46.8Q239.13600000000002 52.416 239.13600000000002 64.12799999999999V93.6ZM224.16000000000003 77.28V72.0H213.88800000000003Q208.60800000000003 72.0 206.64000000000004 73.728Q204.67200000000003 75.45599999999999 204.67200000000003 78.048Q204.67200000000003 80.928 206.92800000000003 82.608Q209.18400000000003 84.288 213.12000000000003 84.288Q216.86400000000003 84.288 219.84000000000003 82.512Q222.81600000000003 80.73599999999999 224.16000000000003 77.28ZM250.752 93.6V41.95199999999999H265.056V47.903999999999996Q267.936 44.63999999999999 272.11199999999997 42.91199999999999Q276.288 41.18399999999999 281.28 41.18399999999999Q286.656 41.18399999999999 291.12 43.29599999999999Q295.584 45.407999999999994 298.272 49.63199999999999Q301.344 45.69599999999999 306.192 43.43999999999999Q311.04 41.18399999999999 316.896 41.18399999999999Q323.04 41.18399999999999 327.79200000000003 43.63199999999999Q332.544 46.07999999999999 335.28 51.11999999999999Q338.016 56.16 338.016 64.032V93.6H323.04V66.336Q323.04 60.096 320.4 57.11999999999999Q317.76 54.14399999999999 313.248 54.14399999999999Q308.16 54.14399999999999 304.992 57.45599999999999Q301.824 60.767999999999994 301.824 67.67999999999999V93.6H286.848V66.336Q286.848 60.096 284.304 57.11999999999999Q281.76 54.14399999999999 277.056 54.14399999999999Q272.064 54.14399999999999 268.896 57.45599999999999Q265.728 60.767999999999994 265.728 67.67999999999999V93.6ZM349.536 93.6V41.95199999999999H364.512V93.6ZM357.02400000000006 34.751999999999995Q352.8960000000001 34.751999999999995 350.3040000000001 32.35199999999999Q347.71200000000005 29.95199999999999 347.71200000000005 26.39999999999999Q347.71200000000005 22.94399999999999 350.3040000000001 20.495999999999988Q352.8960000000001 18.047999999999988 357.02400000000006 18.047999999999988Q361.15200000000004 18.047999999999988 363.744 20.35199999999999Q366.33600000000007 22.65599999999999 366.33600000000007 26.111999999999995Q366.33600000000007 29.855999999999995 363.79200000000003 32.303999999999995Q361.24800000000005 34.751999999999995 357.02400000000006 34.751999999999995Z" fill="#FFFFFF"/>
+</svg><div class="tagline">Listaso AI Assistant</div></div>
+  <!-- COPY: approved messages only (Sami brand guidelines v1.0, §6). -->
+  <p class="abs eyebrow2">New from Listaso</p>
+  <p class="abs phrase">Ask your business anything.</p>
+  <p class="abs support">Sales · Customers · Inventory · Orders</p>
+  <div class="abs works"><small>Works with</small><span>Claude · ChatGPT · Copilot</span></div>
+  <div class="abs cta"><strong>Start your 14-day free trial</strong><span>listaso.com/sami</span></div>
+  <p class="abs notice">Free trial for current Listaso customers only.</p>
+</div>
+<div class="hud" id="hud"></div>
+<script>
+  // Fit the 1080 × 1350 stage to the window, keep exact pixels for capture.
+  const stage = document.getElementById("stage");
+  const fit = () => stage.style.transform = `scale(${Math.min(innerWidth / 1080, innerHeight / 1350, 1)})`;
+  addEventListener("resize", fit); fit();
+  const anims = () => stage.getAnimations({ subtree: true });
+  const total = 21.5 * 1000;
+  const seek = (ms) => anims().forEach((a) => { a.currentTime = Math.max(0, Math.min(total, ms)); });
+  const params = new URLSearchParams(location.search);
+  if (params.has("static")) { anims().forEach((a) => a.finish()); }
+  else if (params.has("t")) { anims().forEach((a) => a.pause()); seek(parseFloat(params.get("t")) * 1000); }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) anims().forEach((a) => a.finish());
+  addEventListener("keydown", (e) => {
+    const list = anims(); const now = list[0] ? list[0].currentTime : 0;
+    if (e.code === "Space") { e.preventDefault(); list.forEach((a) => (a.playState === "running" ? a.pause() : a.play())); }
+    if (e.key === "ArrowRight") { list.forEach((a) => a.pause()); seek(now + 1000 / 30); }
+    if (e.key === "ArrowLeft") { list.forEach((a) => a.pause()); seek(now - 1000 / 30); }
+    if (e.key === "r" || e.key === "R") { list.forEach((a) => { a.currentTime = 0; a.play(); }); }
+  });
+  const hud = document.getElementById("hud");
+  if (params.has("static") || params.has("t") || params.has("clean")) hud.hidden = true;
+  (function tick() { const a = anims()[0]; if (a) hud.textContent = (a.currentTime / 1000).toFixed(2) + " s · Space play/pause · ←/→ frame · R restart"; requestAnimationFrame(tick); })();
+</script>
+</body>
+</html>

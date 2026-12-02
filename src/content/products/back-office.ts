@@ -56,8 +56,8 @@ export const features: FeatureSection = {
 export const decisions: SectionCopy & { checks: readonly string[]; cta: { href: string; label: string } } = {
   eyebrow: "Better decisions",
   title: { emphasis: "Your numbers,", rest: "when you need them" },
-  lead: "Stay on top of sales, inventory, orders, and customer balances with reports that give you a clear view of your business. Need answers faster? Ask SAMI, the Listaso AI Assistant.",
-  cta: { href: "/sami/", label: "Meet SAMI" },
+  lead: "Stay on top of sales, inventory, orders, and customer balances with reports that give you a clear view of your business. Need answers faster? Ask Sami, the Listaso AI Assistant.",
+  cta: { href: "/sami/", label: "Meet Sami" },
   checks: [
     "Sales by day, week and month",
     "Orders waiting to be picked, loaded or delivered",

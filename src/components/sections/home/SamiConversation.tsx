@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { SamiLogo } from "@/components/brand/SamiLogo";
+import { SamiThinking } from "@/components/brand/SamiThinking";
 import { Icon } from "@/components/icons/Icon";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { sami } from "@/content/home/en";
@@ -23,11 +24,15 @@ const INTERACTIVE_OUTRO_PHASE = 10;
 export function SamiConversation({
   example = sami.example,
   mode = "loop",
+  onComplete,
 }: {
   example?: SamiConversationExample;
   mode?: "loop" | "interactive";
+  /** Interactive mode: called after the outro instead of replaying the same example. */
+  onComplete?: () => void;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const onCompleteRef = useRef(onComplete);
   const [inView, setInView] = useState(false);
   const [documentVisible, setDocumentVisible] = useState(true);
   const [phase, setPhase] = useState(0);
@@ -47,6 +52,10 @@ export function SamiConversation({
     const value = "amount" in row ? row.amount : row.value;
     return `${label}: ${value}`;
   }).join(". ");
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -89,6 +98,10 @@ export function SamiConversation({
     // sample report. Pausing keeps the current step instead of restarting it.
     const delays = [0, 1_200, 750, 850, 550, 550, 900, 950, 700, 4_200, 560];
     const timer = window.setTimeout(() => {
+      if (interactivePhase === INTERACTIVE_OUTRO_PHASE && onCompleteRef.current) {
+        onCompleteRef.current();
+        return;
+      }
       setInteractivePhase((current) => current === INTERACTIVE_OUTRO_PHASE ? 1 : current + 1);
     }, delays[interactivePhase]);
     return () => window.clearTimeout(timer);
@@ -154,7 +167,7 @@ export function SamiConversation({
       <GlassPanel tone="sami" className={styles.conversation}>
         <div className={styles.heading}>
           <span>
-            <Image src="/brand/sami/sami-logo.webp" alt="" width={30} height={30} />
+            <SamiLogo id="sami-isotype" height={30} alt="" />
             <SamiBrandText text={example.name} />
           </span>
           {!interactive ? (
@@ -181,9 +194,7 @@ export function SamiConversation({
 
             {visiblePhase === 2 ? (
               <div className={styles.typing}>
-                <i />
-                <i />
-                <i />
+                <SamiThinking />
               </div>
             ) : null}
 
@@ -215,9 +226,7 @@ export function SamiConversation({
 
             {interactive && visiblePhase === 8 ? (
               <div className={styles.typing}>
-                <i />
-                <i />
-                <i />
+                <SamiThinking />
               </div>
             ) : null}
 

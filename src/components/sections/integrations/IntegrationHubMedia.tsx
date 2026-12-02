@@ -17,7 +17,7 @@ const CELL_CENTERS = [
 /**
  * Hub diagram: the Listaso symbol in the center, connected to the eight
  * accounting systems. Names are text, never third-party logos (see
- * docs/INTEGRATIONS_CONTENT_CONTRACT.md). One image to assistive technology.
+ * docs/content/INTEGRATIONS_CONTENT_CONTRACT.md). One image to assistive technology.
  */
 export function IntegrationHubMedia() {
   const outer = accountingSystems.slice(0, 8);

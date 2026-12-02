@@ -1,0 +1,128 @@
+@layer components {
+  .stage {
+    position: relative;
+    width: min(100%, 48rem);
+    aspect-ratio: var(--mosaic-ratio);
+    justify-self: end;
+    color: #fff;
+  }
+
+  .productLinks {
+    position: absolute;
+    inset: 0;
+  }
+
+  .tile {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: var(--listaso-radius-md);
+    outline: none;
+    cursor: pointer;
+    animation-delay: var(--tile-delay);
+  }
+
+  .tileImage {
+    position: absolute;
+    display: block;
+    max-width: none;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: var(--listaso-radius-md);
+    object-fit: cover;
+    box-shadow: var(--listaso-shadow-e2);
+    transition: box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .badge {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: max-content;
+    min-height: 1.5rem;
+    padding-inline: 0.55em;
+    border: 1px solid rgb(0 55 91 / 0.06);
+    border-radius: var(--listaso-radius-full);
+    background: #fff;
+    color: var(--listaso-surface-band);
+    font-size: clamp(0.65rem, 1.4vw, 1.35rem);
+    font-weight: 500;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: var(--listaso-shadow-e1);
+  }
+
+  .centerPanel {
+    position: absolute;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.08em;
+    margin: 0;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: var(--listaso-radius-md);
+    background: linear-gradient(135deg, var(--listaso-surface-band), color-mix(in srgb, var(--listaso-surface-band) 88%, var(--listaso-surface-page)));
+    color: #fff;
+    font-size: clamp(0.65rem, 1.9vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.12;
+    text-align: center;
+    box-shadow: var(--listaso-shadow-e2);
+    animation-delay: 520ms;
+  }
+
+  .centerPanel strong {
+    font-size: 1.12em;
+    font-weight: 800;
+  }
+
+  .tile:focus-visible {
+    z-index: 3;
+    outline: 3px solid var(--listaso-link-on-band);
+    outline-offset: 3px;
+  }
+
+  .tile:hover .tileImage,
+  .tile:focus-visible .tileImage {
+    box-shadow: 0 0 0 2px var(--listaso-link-on-band), var(--listaso-shadow-e2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tile,
+    .centerPanel {
+      animation-name: mosaicReveal;
+      animation-duration: 620ms;
+      animation-timing-function: var(--listaso-ease-enter);
+      animation-fill-mode: both;
+    }
+  }
+
+  @keyframes mosaicReveal {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile,
+    .centerPanel { animation: none; }
+    .tileImage { transition: none; }
+  }
+
+  @media (max-width: 39.99rem) {
+    .stage { width: 100%; justify-self: center; }
+    .centerPanel { font-size: clamp(0.62rem, 3.5vw, 0.85rem); }
+    .badge { font-size: clamp(0.62rem, 3vw, 0.75rem); }
+  }
+
+  @media (forced-colors: active) {
+    .centerPanel,
+    .badge { border: 1px solid CanvasText; }
+    .tile:focus-visible { outline-color: Highlight; }
+  }
+}

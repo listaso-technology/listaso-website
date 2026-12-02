@@ -41,7 +41,7 @@ Principio: **primero paridad, después evolución**.
 - Preservación de rutas, SEO, analytics, SAMI y Zoho cuando corresponda.
 - Responsive, accesibilidad y performance desde el inicio.
 - CI con GitHub Actions; previews Pages existentes y publicación de prueba
-  por artefactos en Nginx (guía `docs/DEPLOY_LISTASO_NET.md`).
+  por artefactos en Nginx (guía `docs/deployment/DEPLOY_LISTASO_NET.md`).
 
 Fuera del alcance actual: migración del blog, CMS final, base de datos,
 autenticación, reconstrucción de SAMI, cutover productivo y rediseño masivo.

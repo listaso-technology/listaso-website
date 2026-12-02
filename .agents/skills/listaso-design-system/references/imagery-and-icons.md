@@ -5,6 +5,11 @@ Symbols).
 
 ## Temporary photography (Unsplash)
 
+> **Superseded in part by DEC-028 (18 Nov 2026).** Envato (premium licence)
+> is now the primary stock source. Selection, licensing, export and registry
+> follow `../../listaso-media-curation/SKILL.md`. The honesty, hosting and
+> slot rules below still apply.
+
 **Purpose.** Phase-one placeholders of good quality. Every photo occupies a
 defined slot and will later be replaced by custom photography that Design
 creates. Each slot doubles as the design request.

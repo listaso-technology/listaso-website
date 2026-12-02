@@ -12,9 +12,11 @@ type HeroStatementProps = {
   content: ProductHeroContent;
   icon: IconName;
   location: string;
-  photo: AnyPhoto;
+  photo?: AnyPhoto;
   /** Example panel anchored to the photo frame (over its lower corner). */
   overlay?: ReactNode;
+  /** Replaces the photo frame with a custom composition (e.g. a motion graphic). */
+  media?: ReactNode;
   trail?: readonly BreadcrumbLink[];
   ctas?: boolean;
 };
@@ -26,7 +28,7 @@ type HeroStatementProps = {
  * panel overlapping the frame's lower-left corner so it reads as part of the
  * composition. Mobile: copy, then the frame with the panel over its bottom.
  */
-export function HeroStatement({ content, icon, location, photo, overlay, trail, ctas = true }: HeroStatementProps) {
+export function HeroStatement({ content, icon, location, photo, overlay, media, trail, ctas = true }: HeroStatementProps) {
   return (
     <section aria-labelledby="hero-title" data-surface="band" data-story-section className={styles.hero}>
       <span aria-hidden="true" className={styles.grid} />
@@ -47,13 +49,17 @@ export function HeroStatement({ content, icon, location, photo, overlay, trail, 
           {ctas ? <HeroCtas location={location} secondary={content.secondaryCta} /> : null}
         </div>
 
-        <div data-reveal="media" className={cx(styles.visual, Boolean(overlay) && styles.withOverlay)}>
-          <div className={styles.frame}>
-            <FillPhoto photo={photo} sizes="(min-width: 1024px) 64vw, 100vw" eager className={styles.photo} />
-            <span aria-hidden="true" className={styles.frameShade} />
+        {media ? (
+          <div className={styles.visual}>{media}</div>
+        ) : photo ? (
+          <div data-reveal="media" className={cx(styles.visual, Boolean(overlay) && styles.withOverlay)}>
+            <div className={styles.frame}>
+              <FillPhoto photo={photo} sizes="(min-width: 1024px) 64vw, 100vw" eager className={styles.photo} />
+              <span aria-hidden="true" className={styles.frameShade} />
+            </div>
+            {overlay ? <div className={styles.overlay}>{overlay}</div> : null}
           </div>
-          {overlay ? <div className={styles.overlay}>{overlay}</div> : null}
-        </div>
+        ) : null}
       </Container>
     </section>
   );

@@ -6,6 +6,8 @@
  * An alias reuses another entry's file instead of duplicating the SVG.
  */
 
+import { samiLogoAssets } from "./sami";
+
 export type BrandAssetStatus = "active" | "temporary" | "legacy" | "discontinued";
 export type BrandBackground = "light" | "dark" | "any";
 
@@ -250,37 +252,41 @@ export const brandAssets = [
     sha256: "78203ee2d615",
   },
 
-  // SAMI
+  // SAMI — manual v1.0 (November 2026); entries live in ./sami so client
+  // components can use them without bundling this whole manifest.
+  ...samiLogoAssets,
+
+  // Previous SAMI artwork, replaced on 18 November 2026. Files stay in
+  // public/brand/sami/ as reference only; nothing in the interface uses them.
   {
     id: "sami",
-    label: "SAMI",
+    label: "Sami (previous)",
     product: "SAMI",
     file: "/brand/sami/sami.svg",
     variant: "tri-ribbon spiral with sparkles (embedded raster)",
     background: "any",
-    status: "temporary",
+    status: "legacy",
     width: 768,
     height: 768,
     source: "Provided by Erick in chat on 23 October 2026 (SAMI IA logo)",
     sha256: "a44d767d788f",
     notes:
-      "Replaces the previous glossy SAMI symbol on 23 October 2026. Transparent background, 695 KB of embedded PNG; request a vector version. Complements Listaso, never replaces it.",
+      "Replaced by the SAMI manual v1.0 artwork on 18 November 2026. Reference only; do not use. The entrance video (sami-animation.webm, 4a0c640bd0a2) and its poster (sami-poster.png, 05c9ce1e5837) are also kept unused until an approved animated version exists.",
   },
 
   {
     id: "sami-raster",
-    label: "SAMI (lightweight)",
+    label: "Sami (previous, lightweight)",
     product: "SAMI",
     file: "/brand/sami/sami-logo.webp",
     variant: "tri-ribbon spiral with sparkles, 384 px WebP",
     background: "any",
-    status: "temporary",
+    status: "legacy",
     width: 384,
     height: 384,
     source: "Provided by Erick in chat on 23 October 2026 (SAMI IA logo)",
     sha256: "e2ce9c0d6788",
-    notes:
-      "Same artwork as SAMI.svg at 36 KB (DEC-012: performance first). Transparent background; use it up to 128 px; request a vector version.",
+    notes: "Replaced by sami-isotype on 18 November 2026. Reference only; do not use.",
   },
 
   // Previous core lockups ("Listaso Technology"), kept unchanged as history.

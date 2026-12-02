@@ -57,10 +57,21 @@ export const features: FeatureSection = {
   ],
 };
 
+const feature = (title: string) => {
+  const item = features.items.find((entry) => entry.title === title);
+  if (!item) throw new Error(`Unknown DSD feature: ${title}`);
+  return item;
+};
+
+/**
+ * Features grouped by the result each category promises (18 Nov 2026,
+ * Erick): stock on the truck, the work done at each stop, and selling and
+ * getting paid. Same approved titles and copy; only the grouping changes.
+ */
 export const featureCategories = [
-  { title: "Truck Inventory Under Control", items: features.items.slice(0, 3) },
-  { title: "More Productive Stops", items: features.items.slice(3, 6) },
-  { title: "Move Sales and Payments", items: features.items.slice(6, 9) },
+  { title: "Truck Inventory Under Control", items: [feature("Live Truck Inventory"), feature("Inventory Transfers"), feature("Print and Scan")] },
+  { title: "More Productive Stops", items: [feature("Route Planner"), feature("Proof of Delivery"), feature("Work Offline")] },
+  { title: "Move Sales and Payments", items: [feature("Purchase History"), feature("Promotions"), feature("Payment Collection")] },
 ] as const;
 
 export const drivers = {

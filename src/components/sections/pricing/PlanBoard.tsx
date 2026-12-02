@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
+import { SamiLogo } from "@/components/brand/SamiLogo";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
@@ -54,12 +54,12 @@ const coverageFor = (plan: number) =>
   Number((allRows.filter((row) => row.plans[plan] === "y").length / allRows.length).toFixed(3));
 
 /*
- * The SAMI add-on sentence, split for display only (same words): the three
- * tiers ("Name: detail", separated by " · ") and the closing note.
+ * Preserve the shared SAMI tier prices while displaying the page-specific
+ * promotional description separately.
  */
-const samiText = board.samiAddon.text;
+const samiText = board.samiAddon.tierDescription;
 const samiSplit = samiText.indexOf(". ", samiText.lastIndexOf(" · "));
-const samiNote = samiText.slice(samiSplit + 2);
+const samiNote = board.samiAddon.text;
 const samiTiers = samiText
   .slice(0, samiSplit)
   .split(" · ")
@@ -69,8 +69,8 @@ const samiTiers = samiText
   });
 
 /**
- * Pricing stage (/plans/): hero, billing switch with the Sami logo as the
- * knob, the three plans in a ruled dossier frame (the featured one on the
+ * Pricing stage (/plans/): hero, billing switch with the static SAMI isotype
+ * as the knob, the three plans in a ruled dossier frame (the featured one on the
  * navy band), notes and the Sami add-on, all over the footer's animated grid
  * pattern (light and dark). Each plan shows the apps it includes (from the
  * comparison table) with a coverage meter; with yearly billing the monthly
@@ -82,7 +82,6 @@ export function PlanBoard() {
       as="section"
       aria-labelledby="hero-title"
       data-story-section
-      data-sami-motion-scope
       className={cx(styles.board, "group/plans border-b border-line-subtle pt-12 pb-16 lg:pt-16 lg:pb-24")}
     >
       <Container width="wide" className="flex flex-col gap-12">
@@ -113,7 +112,7 @@ export function PlanBoard() {
             <label htmlFor="plans-monthly" className={cx(styles.hit, styles.hitMonthly)} />
             <label htmlFor="plans-yearly" className={cx(styles.hit, styles.hitYearly)} />
             <span className={styles.knob}>
-              <Image src="/brand/sami/sami-logo.webp" alt="" width={72} height={72} />
+              <SamiLogo id="sami-isotype" height={26} alt="" />
             </span>
           </span>
           <label className={optionClass}>
@@ -243,16 +242,13 @@ export function PlanBoard() {
 
         <div data-reveal="fade" data-surface="sami" className={styles.sami}>
           <div className={styles.samiHead}>
-            <span className={styles.samiLogo}>
-              <Image src="/brand/sami/sami-logo.webp" alt="" width={64} height={64} className="size-16" />
-            </span>
+            <SamiLogo id="sami-isotype" height={64} alt="" className={styles.samiLogo} />
             <p className="text-body text-fg-muted">
               <strong className="block text-h4 font-bold text-fg-heading"><SamiBrandText text={board.samiAddon.title} /></strong>
-              <span className="sr-only">{samiTiers.map((tier) => `${tier.name}: ${tier.detail}`).join(" · ")}. </span>
               <SamiBrandText text={samiNote} />
             </p>
           </div>
-          <ul aria-hidden="true" className={styles.samiTiers}>
+          <ul className={styles.samiTiers}>
             {samiTiers.map((tier) => (
               <li key={tier.name} className={styles.samiTier}>
                 <span className={styles.samiTierName}>{tier.name}</span>

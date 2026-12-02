@@ -13,7 +13,7 @@ Archivos reservados: ninguno (liberados)
 
 Codex tiene reservados `SiteFooter.*`, `navigation.ts`, `ai-assistants.ts`,
 `public/llms.txt`, `public/brand/ai/*`, `docs/CURRENT_ARCHITECTURE.md`,
-`docs/HOME_CONTENT_CONTRACT.md` y `docs/WORKLOG.md`. **No se tocaron.** Tampoco
+`docs/content/HOME_CONTENT_CONTRACT.md` y `docs/WORKLOG.md`. **No se tocaron.** Tampoco
 se modificó ningún componente de la Homepage: se importan sin cambios
 `SectionHeader`, `Signature`, `backdrops.module.css`, `FinalCta`, `HomeMotion`,
 `SamiConversation`, `SamiLogoMark`, `GlassPanel`, `Button`, `Card` y
@@ -39,7 +39,7 @@ documento.
     `custom-development/`.
 - `src/lib/page-metadata.ts`: metadata con canonical y Open Graph, mismo
   patrón que la Homepage.
-- `docs/PRODUCT_CONTENT_CONTRACT.md` y este handoff.
+- `docs/content/PRODUCT_CONTENT_CONTRACT.md` y este handoff.
 
 **Modificados.**
 - `assets/icons/icon-map.json` y `src/components/icons/icon-data.ts`
@@ -105,7 +105,7 @@ pero no se emularon.
 
 ## Pendientes
 
-Decisiones P1–P8 en `docs/PRODUCT_CONTENT_CONTRACT.md` (precios de las
+Decisiones P1–P8 en `docs/content/PRODUCT_CONTENT_CONTRACT.md` (precios de las
 líneas de plan, SAMI Credit, hardware, "Certified", logos de producto,
 JSON-LD, `og:image`, español).
 

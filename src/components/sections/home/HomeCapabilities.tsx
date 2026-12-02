@@ -17,8 +17,6 @@ const photos = homeCapabilityMedia;
  * The open copy has a fixed width, so it never re-wraps while cards resize.
  */
 export function HomeCapabilities() {
-  const count = capabilities.items.length;
-
   return (
     <section aria-labelledby="capabilities-title" data-story-section className="py-16 lg:py-20">
       <Container>
@@ -30,53 +28,46 @@ export function HomeCapabilities() {
           titles={capabilities.items.map((item) => item.title)}
           className={styles.rail}
         >
-          {capabilities.items.map((item, index) => {
-            const position = `${String(index + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
+          {capabilities.items.map((item, index) => (
+            <li key={item.link.href} className={styles.item}>
+              {/* Reveal on a wrapper: the motion rules would replace the item's resize transition. */}
+              <div data-reveal-item className={styles.reveal}>
+                <article data-surface="band" className={styles.card}>
+                  <div className={styles.media}>
+                    <HomePhoto
+                      photo={photos[index % photos.length]}
+                      sizes="(min-width: 1024px) 60vw, 85vw"
+                      className={styles.photo}
+                    />
+                  </div>
+                  <div aria-hidden="true" className={styles.scrim} />
 
-            return (
-              <li key={item.link.href} className={styles.item}>
-                {/* Reveal on a wrapper: the motion rules would replace the item's resize transition. */}
-                <div data-reveal-item className={styles.reveal}>
-                  <article data-surface="band" className={styles.card}>
-                    <div aria-hidden="true" className={styles.media}>
-                      <HomePhoto
-                        photo={photos[index % photos.length]}
-                        sizes="(min-width: 1024px) 60vw, 85vw"
-                        className={styles.photo}
-                      />
-                    </div>
-                    <div aria-hidden="true" className={styles.scrim} />
+                  {/* Collapsed label (desktop only); the open copy below names the card. */}
+                  <div aria-hidden="true" className={styles.collapsed}>
+                    <span className={styles.chip}>
+                      <Icon name={item.icon} size={24} />
+                    </span>
+                    <span className={styles.verticalTitle}>{item.title}</span>
+                  </div>
 
-                    {/* Collapsed label (desktop only); the open copy below names the card. */}
-                    <div aria-hidden="true" className={styles.collapsed}>
+                  <div className={styles.content}>
+                    <div className={styles.heading}>
                       <span className={styles.chip}>
                         <Icon name={item.icon} size={24} />
                       </span>
-                      <span className={styles.verticalTitle}>{item.title}</span>
+                      <h3 className={styles.title}>{item.title}</h3>
                     </div>
-
-                    <div className={styles.content}>
-                      <span aria-hidden="true" className={styles.position}>
-                        {position}
-                      </span>
-                      <div className={styles.heading}>
-                        <span className={styles.chip}>
-                          <Icon name={item.icon} size={24} />
-                        </span>
-                        <h3 className={styles.title}>{item.title}</h3>
-                      </div>
-                      <p className={styles.lead}>{item.lead}</p>
-                      <p className={styles.text}>{item.text}</p>
-                      <TextLink href={item.link.href} className={styles.link}>
-                        {item.link.label}
-                        <Icon name="arrow-right" size={16} className={styles.arrow} />
-                      </TextLink>
-                    </div>
-                  </article>
-                </div>
-              </li>
-            );
-          })}
+                    <p className={styles.lead}>{item.lead}</p>
+                    <p className={styles.text}>{item.text}</p>
+                    <TextLink href={item.link.href} className={styles.link}>
+                      {item.link.label}
+                      <Icon name="arrow-right" size={16} className={styles.arrow} />
+                    </TextLink>
+                  </div>
+                </article>
+              </div>
+            </li>
+          ))}
         </CapabilityRail>
       </Container>
     </section>

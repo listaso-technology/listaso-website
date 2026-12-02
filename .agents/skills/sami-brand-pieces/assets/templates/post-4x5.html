@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sami · Post 4:5 (1080 × 1350) — static template</title>
+<!--
+  Static Sami post, 4:5 (1080 × 1350), on G2 Aurora. Final frame of the
+  approved launch video. Order: brand → message → support → action, one CTA,
+  mandatory trial notice, English only (Sami brand guidelines v1.0, §6–7).
+  To change the background, swap the PNG (dark backgrounds keep this logo;
+  light ones L1, L2, G4, D2 need the light-background logo and navy text).
+  Export: screenshot the .stage element at 1080 × 1350 (or 2x).
+-->
+<style>
+  @font-face { font-family: "Montserrat"; font-weight: 400; src: url("../fonts/Montserrat-Regular.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 600; src: url("../fonts/Montserrat-SemiBold.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url("../fonts/Montserrat-Bold.ttf"); }
+  :root { --rosa:#FF1A73; --azul:#2B7FFF; --turquesa:#00BFA9; --marino:#0B2540; --noche:#0A1F44; --claro:#F7F9FB;
+          --texto-2:#C9D6E2; --texto-3:#A9BCCB; }
+  html, body { margin:0; height:100%; background:#000; }
+  body { display:grid; place-items:center; overflow:hidden; font-family:"Montserrat", Arial, sans-serif; }
+  .stage { position:relative; width:1080px; height:1350px; overflow:hidden; color:#fff; flex:none;
+           background:#071530 url("../fondos/png-4x5/G2_Aurora.png") center/cover no-repeat; transform-origin:center; }
+  .abs { position:absolute; left:0; right:0; margin:0; text-align:center; }
+  /* Listaso intro: the white bold lockup, 680 px wide, centred at y 644 */
+  .lgroup { position:absolute; left:200px; top:557px; width:680px; height:174px; }
+  .listaso { display:block; width:680px; height:auto; overflow:visible; }
+  .listaso path { transform-box:fill-box; transform-origin:center; }
+  /* Sami lockup: horizontal, dark-background variant; 230 px tall in the intro */
+  .sgroup { position:absolute; left:176px; top:529px; width:728px; transform-origin:center top; }
+  .sami { display:block; width:728px; height:230px; overflow:visible; }
+  .sami .leaf, .sami .dot { transform-box:fill-box; transform-origin:center; }
+  .tagline { margin-top:22px; text-align:center; font-weight:400; font-size:44px; color:var(--texto-2); }
+  .eyebrow1, .eyebrow2 { font-weight:600; font-size:28px; letter-spacing:.32em; color:var(--turquesa); text-transform:uppercase; }
+  .eyebrow1 { top:420px; }
+  .eyebrow2 { top:188px; }
+  .phrase { top:640px; font-weight:700; font-size:64px; letter-spacing:-.01em; }
+  .support { top:742px; font-weight:400; font-size:36px; color:var(--texto-2); }
+  .works { top:860px; }
+  .works small { display:block; font-weight:600; font-size:28px; letter-spacing:.24em; color:var(--texto-3); text-transform:uppercase; }
+  .works span { display:block; margin-top:10px; font-weight:600; font-size:38px; }
+  .cta { left:50%; top:1010px; width:620px; margin-left:-310px; padding:24px 0 22px; border-radius:999px;
+         background:linear-gradient(90deg, var(--rosa), var(--azul), var(--turquesa)) border-box; text-shadow:0 1px 2px rgb(7 21 48 / .45); text-align:center; }
+  .cta strong { display:block; font-weight:700; font-size:40px; }
+  .cta span { display:block; margin-top:4px; font-weight:400; font-size:28px; opacity:.92; }
+  .notice { top:1190px; font-weight:400; font-size:28px; color:var(--texto-3); }
+  .sgroup { translate:0 -256px; scale:.78; }
+  .hud { position:fixed; left:12px; bottom:12px; font:12px/1.4 Arial, sans-serif; color:#9aa; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+    <div class="sgroup"><svg class="sami" viewBox="0 0 380 120" role="img" aria-label="Sami">
+<defs><linearGradient id="lg-sami" gradientUnits="userSpaceOnUse" x1="13" y1="107" x2="107" y2="13"><stop offset="0" stop-color="#FF1A73"/><stop offset="0.5" stop-color="#2B7FFF"/><stop offset="1" stop-color="#00BFA9"/></linearGradient></defs>
+<g><path class="leaf" d="M13.0 13.0 L65.0 13.0 A42 42 0 0 1 107.0 55.0 L107.0 107.0 L55.0 107.0 A42 42 0 0 1 13.0 65.0 Z" fill="url(#lg-sami)"/><g><circle class="dot d0" cx="73.86" cy="36.00" r="3.00" fill="#FFFFFF" fill-opacity="0.45"/><circle class="dot d1" cx="60.00" cy="28.00" r="3.50" fill="#FFFFFF" fill-opacity="0.52"/><circle class="dot d2" cx="46.14" cy="36.00" r="4.00" fill="#FFFFFF" fill-opacity="0.59"/><circle class="dot d3" cx="46.14" cy="52.00" r="4.50" fill="#FFFFFF" fill-opacity="0.66"/><circle class="dot d4" cx="60.00" cy="60.00" r="5.00" fill="#FFFFFF" fill-opacity="0.73"/><circle class="dot d5" cx="73.86" cy="68.00" r="5.50" fill="#FFFFFF" fill-opacity="0.80"/><circle class="dot d6" cx="73.86" cy="84.00" r="6.00" fill="#FFFFFF" fill-opacity="0.87"/><circle class="dot d7" cx="60.00" cy="92.00" r="6.50" fill="#FFFFFF" fill-opacity="0.94"/><circle class="dot d8" cx="46.14" cy="84.00" r="7.00" fill="#FFFFFF" fill-opacity="1.01"/></g></g><path class="word" d="M157.248 94.752Q149.184 94.752 141.792 92.59199999999998Q134.4 90.43199999999999 129.888 86.976L135.168 75.264Q139.392 78.336 145.344 80.304Q151.296 82.27199999999999 157.344 82.27199999999999Q164.256 82.27199999999999 167.28 80.256Q170.304 78.24 170.304 75.072Q170.304 72.38399999999999 168.192 70.79999999999998Q166.08 69.216 162.57600000000002 68.208Q159.072 67.19999999999999 154.94400000000002 66.28799999999998Q150.816 65.37599999999999 146.64 64.07999999999998Q142.464 62.78399999999999 138.96 60.623999999999995Q135.45600000000002 58.46399999999999 133.344 54.959999999999994Q131.232 51.455999999999996 131.232 46.175999999999995Q131.232 40.41599999999999 134.352 35.66399999999999Q137.472 30.911999999999992 143.76 28.07999999999999Q150.048 25.24799999999999 159.55200000000002 25.24799999999999Q165.888 25.24799999999999 172.03199999999998 26.783999999999992Q178.176 28.319999999999993 182.88 31.199999999999996L178.08 43.007999999999996Q173.376 40.31999999999999 168.62400000000002 39.023999999999994Q163.872 37.727999999999994 159.45600000000002 37.727999999999994Q152.544 37.727999999999994 149.61599999999999 39.983999999999995Q146.688 42.239999999999995 146.688 45.407999999999994Q146.688 47.99999999999999 148.8 49.58399999999999Q150.912 51.16799999999999 154.368 52.17599999999999Q157.824 53.18399999999999 162.0 54.04799999999999Q166.176 54.91199999999999 170.352 56.20799999999999Q174.52800000000002 57.50399999999999 178.032 59.61599999999999Q181.536 61.727999999999994 183.648 65.184Q185.76 68.63999999999999 185.76 73.91999999999999Q185.76 79.58399999999999 182.64 84.28799999999998Q179.52 88.99199999999999 173.18400000000003 91.87199999999999Q166.848 94.752 157.248 94.752ZM225.12 93.6V87.264Q220.8 94.368 209.37600000000003 94.368Q200.25600000000003 94.368 195.168 89.904Q190.08 85.44 190.08 78.72Q190.08 71.904 195.264 67.584Q200.448 63.263999999999996 212.25600000000003 63.263999999999996H224.16000000000003Q224.16000000000003 58.46399999999999 221.23200000000003 55.775999999999996Q218.30400000000003 53.087999999999994 212.25600000000003 53.087999999999994Q208.12800000000001 53.087999999999994 204.144 54.38399999999999Q200.16000000000003 55.67999999999999 197.37600000000003 57.88799999999999L192.00000000000003 47.42399999999999Q196.22400000000002 44.44799999999999 202.17600000000002 42.81599999999999Q208.12800000000001 41.18399999999999 214.27200000000002 41.18399999999999Q226.08 41.18399999999999 232.608 46.8Q239.13600000000002 52.416 239.13600000000002 64.12799999999999V93.6ZM224.16000000000003 77.28V72.0H213.88800000000003Q208.60800000000003 72.0 206.64000000000004 73.728Q204.67200000000003 75.45599999999999 204.67200000000003 78.048Q204.67200000000003 80.928 206.92800000000003 82.608Q209.18400000000003 84.288 213.12000000000003 84.288Q216.86400000000003 84.288 219.84000000000003 82.512Q222.81600000000003 80.73599999999999 224.16000000000003 77.28ZM250.752 93.6V41.95199999999999H265.056V47.903999999999996Q267.936 44.63999999999999 272.11199999999997 42.91199999999999Q276.288 41.18399999999999 281.28 41.18399999999999Q286.656 41.18399999999999 291.12 43.29599999999999Q295.584 45.407999999999994 298.272 49.63199999999999Q301.344 45.69599999999999 306.192 43.43999999999999Q311.04 41.18399999999999 316.896 41.18399999999999Q323.04 41.18399999999999 327.79200000000003 43.63199999999999Q332.544 46.07999999999999 335.28 51.11999999999999Q338.016 56.16 338.016 64.032V93.6H323.04V66.336Q323.04 60.096 320.4 57.11999999999999Q317.76 54.14399999999999 313.248 54.14399999999999Q308.16 54.14399999999999 304.992 57.45599999999999Q301.824 60.767999999999994 301.824 67.67999999999999V93.6H286.848V66.336Q286.848 60.096 284.304 57.11999999999999Q281.76 54.14399999999999 277.056 54.14399999999999Q272.064 54.14399999999999 268.896 57.45599999999999Q265.728 60.767999999999994 265.728 67.67999999999999V93.6ZM349.536 93.6V41.95199999999999H364.512V93.6ZM357.02400000000006 34.751999999999995Q352.8960000000001 34.751999999999995 350.3040000000001 32.35199999999999Q347.71200000000005 29.95199999999999 347.71200000000005 26.39999999999999Q347.71200000000005 22.94399999999999 350.3040000000001 20.495999999999988Q352.8960000000001 18.047999999999988 357.02400000000006 18.047999999999988Q361.15200000000004 18.047999999999988 363.744 20.35199999999999Q366.33600000000007 22.65599999999999 366.33600000000007 26.111999999999995Q366.33600000000007 29.855999999999995 363.79200000000003 32.303999999999995Q361.24800000000005 34.751999999999995 357.02400000000006 34.751999999999995Z" fill="#FFFFFF"/>
+</svg><div class="tagline">Listaso AI Assistant</div></div>
+  <!-- COPY: approved messages only (Sami brand guidelines v1.0, §6). -->
+  <p class="abs eyebrow2">New from Listaso</p>
+  <p class="abs phrase">Ask your business anything.</p>
+  <p class="abs support">Sales · Customers · Inventory · Orders</p>
+  <div class="abs works"><small>Works with</small><span>Claude · ChatGPT · Copilot</span></div>
+  <div class="abs cta"><strong>Start your 14-day free trial</strong><span>listaso.com/sami</span></div>
+  <p class="abs notice">Free trial for current Listaso customers only.</p>
+</div>
+<script>
+  const stage = document.getElementById("stage");
+  const fit = () => stage.style.transform = `scale(${Math.min(innerWidth / 1080, innerHeight / 1350, 1)})`;
+  addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

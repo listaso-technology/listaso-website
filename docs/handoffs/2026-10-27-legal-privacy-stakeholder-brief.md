@@ -8,7 +8,7 @@ Agente implementador: Codex
 Branch: dev
 Commit o estado del working tree: sin commit; el working tree ya tenía cambios ajenos en curso.
 Archivos reservados: ninguno al cierre.
-Archivos modificados: docs/LEGAL_PRIVACY_STAKEHOLDER_BRIEF_2026-10-27.md; este handoff.
+Archivos modificados: docs/legal-review/LEGAL_PRIVACY_STAKEHOLDER_BRIEF_2026-10-27.md; este handoff.
 Validaciones ejecutadas: revisión de fuentes internas y externas; git diff --check para archivos nuevos.
 Warnings o fallos: sin validación en cuentas administrativas ni en producción; no se hizo revisión jurídica.
 Decisiones tomadas: documento de decisión interno, sin alterar rutas ni copy legal publicado.

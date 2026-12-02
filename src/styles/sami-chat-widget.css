@@ -1,0 +1,177 @@
+/*
+ * Sami skin for the AnythingLLM embed (site chatbot), following the Sami
+ * brand guidelines v1.0 and the Sami product interface (light surface, calm
+ * typography, rounded input pill). The widget renders in the light DOM with
+ * `allm-` classes and inline colours, so these narrow overrides need
+ * !important. Behaviour, endpoints and the Zoho handoff are unchanged.
+ *
+ * Colours: Claro #F7F9FB surface, Marino #0B2540 text and user bubbles,
+ * white assistant cards, 1px Sami gradient (45°, #FF1A73 → #2B7FFF →
+ * #00BFA9) on the window, suggestions, input focus and loading bubble.
+ */
+
+#anything-llm-chat {
+  border: 1px solid transparent !important;
+  border-radius: 24px !important;
+  background:
+    linear-gradient(#f7f9fb, #f7f9fb) padding-box,
+    linear-gradient(45deg, #ff1a73, #2b7fff, #00bfa9) border-box !important;
+  box-shadow: 0 18px 48px rgb(11 37 64 / 0.22) !important;
+  color: #0b2540;
+  font-family: var(--listaso-font-sans);
+}
+
+#anything-llm-chat .allm-bg-white {
+  background-color: transparent !important;
+}
+
+/* Header: horizontal light-background lockup (≥ 31 px box; clear space kept by the 76 px bar). */
+#anything-llm-header {
+  border-bottom: 1px solid rgb(11 37 64 / 0.08) !important;
+}
+
+#anything-llm-header img {
+  width: auto !important;
+  max-width: none !important;
+  height: 32px !important;
+  max-height: none !important;
+}
+
+#anything-llm-header button {
+  color: #0b2540 !important;
+}
+
+#anything-llm-header button:hover {
+  background-color: rgb(11 37 64 / 0.06) !important;
+}
+
+/* Greeting and suggestions. */
+#anything-llm-chat p.allm-text-slate-400 {
+  color: #50627a !important;
+  font-size: 15px !important;
+}
+
+#anything-llm-chat .msg-suggestion {
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  padding: 10px 16px !important;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(45deg, #ff1a73, #2b7fff, #00bfa9) border-box !important;
+  box-shadow: 0 2px 10px rgb(11 37 64 / 0.08) !important;
+  color: #0b2540 !important;
+  font-family: var(--listaso-font-sans);
+  font-weight: 600;
+}
+
+#anything-llm-chat .msg-suggestion:hover {
+  box-shadow: 0 6px 18px rgb(11 37 64 / 0.16) !important;
+}
+
+/* Messages. */
+#anything-llm-chat .allm-anything-llm-user-message,
+#anything-llm-chat .allm-anything-llm-assistant-message {
+  font-family: var(--listaso-font-sans) !important;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+#anything-llm-chat .allm-anything-llm-user-message {
+  background-color: #0b2540 !important;
+  color: #ffffff !important;
+}
+
+#anything-llm-chat .allm-anything-llm-assistant-message {
+  border: 1px solid rgb(11 37 64 / 0.08);
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 10px rgb(11 37 64 / 0.06) !important;
+  color: #0b2540 !important;
+}
+
+#anything-llm-chat .allm-anything-llm-assistant-message a {
+  color: #0960ff;
+}
+
+/*
+ * Loading: the widget's falling dots become the nine white Sami dots on a
+ * Marino bubble with the Sami gradient border (same as the site chat).
+ */
+#anything-llm-chat div:has(> .allm-dot-falling) {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(#0b2540, #0b2540) padding-box,
+    linear-gradient(45deg, #ff1a73, #2b7fff, #00bfa9) border-box !important;
+  box-shadow: none !important;
+}
+
+#anything-llm-chat .allm-dot-falling {
+  left: 0 !important;
+  width: 26px !important;
+  height: 48px !important;
+  margin: 2px 10px !important;
+  border-radius: 0 !important;
+  background: url("/brand/sami/sami-thinking-white.svg") center / contain no-repeat !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+#anything-llm-chat .allm-dot-falling::before,
+#anything-llm-chat .allm-dot-falling::after {
+  display: none !important;
+}
+
+/* Input pill. */
+#anything-llm-chat form div[style*="border"] {
+  border: 1px solid rgb(11 37 64 / 0.14) !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  box-shadow: 0 4px 14px rgb(11 37 64 / 0.08);
+}
+
+#anything-llm-chat form div[style*="border"]:focus-within {
+  border-color: transparent !important;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(45deg, #ff1a73, #2b7fff, #00bfa9) border-box !important;
+}
+
+#anything-llm-chat #message-input {
+  margin-inline: 14px 6px !important;
+  color: #0b2540 !important;
+  font-family: var(--listaso-font-sans) !important;
+  font-size: 15px !important;
+}
+
+#anything-llm-chat #send-message-button {
+  margin-right: 6px;
+}
+
+#anything-llm-chat #send-message-button svg {
+  color: #0b2540 !important;
+}
+
+#anything-llm-chat #send-message-button:hover svg {
+  color: #2b7fff !important;
+}
+
+/* Footer links (Reset Chat, sponsor). */
+#anything-llm-chat .allm-mt-4 button,
+#anything-llm-chat .allm-mt-4 a {
+  color: #50627a !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #anything-llm-chat .msg-suggestion {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  #anything-llm-chat,
+  #anything-llm-chat .msg-suggestion,
+  #anything-llm-chat div:has(> .allm-dot-falling),
+  #anything-llm-chat form div[style*="border"] {
+    border: 1px solid CanvasText !important;
+    background: Canvas !important;
+  }
+}

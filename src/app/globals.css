@@ -2,5 +2,66 @@
 @import "../styles/tokens.css";
 @import "../styles/base.css";
 @import "../styles/motion.css";
+@import "../styles/sami-chat-widget.css";
 
 @custom-variant reduced-transparency (@media (prefers-reduced-transparency: reduce));
+
+/*
+ * Narrow vendor overrides for the SAMI launcher and Zoho handoff. The launcher
+ * shows the static SAMI isotype (logo manual v1.0): 40 px (34 px on small
+ * screens) keeps 0.25 H clear space inside the circle and stays above the
+ * 16 px artwork minimum. Never rotate or animate the artwork itself.
+ */
+#anything-llm-embed-chat-button svg {
+  display: none !important;
+}
+
+#anything-llm-embed-chat-button {
+  width: 64px !important;
+  height: 64px !important;
+  border: 2px solid transparent !important;
+  border-radius: 50% !important;
+  /* Isotype on Noche, ringed by the Sami gradient (45°). */
+  background:
+    url("/brand/sami/sami-isotipo.svg") center / 40px 40px no-repeat padding-box,
+    linear-gradient(#02090d, #02090d) padding-box,
+    linear-gradient(45deg, #ff1a73, #2b7fff, #00bfa9) border-box !important;
+  box-shadow: var(--listaso-shadow-e2) !important;
+  transition:
+    transform var(--listaso-duration-fast) var(--listaso-ease-standard),
+    box-shadow var(--listaso-duration-fast) var(--listaso-ease-standard) !important;
+}
+
+#anything-llm-embed-chat-button:hover {
+  transform: translateY(-2px);
+}
+
+#anything-llm-embed-chat-button:focus-visible {
+  outline: 2px solid #70d4ff !important;
+  outline-offset: 4px !important;
+}
+
+html[data-sami-zoho-active="true"] #anything-llm-embed-chat-container {
+  display: none !important;
+}
+
+@media (max-width: 479px) {
+  #anything-llm-embed-chat-button {
+    width: 56px !important;
+    height: 56px !important;
+    background:
+      url("/brand/sami/sami-isotipo.svg") center / 34px 34px no-repeat padding-box,
+      linear-gradient(#02090d, #02090d) padding-box,
+      linear-gradient(45deg, #ff1a73, #2b7fff, #00bfa9) border-box !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #anything-llm-embed-chat-button {
+    transition: none !important;
+  }
+
+  #anything-llm-embed-chat-button:hover {
+    transform: none;
+  }
+}
