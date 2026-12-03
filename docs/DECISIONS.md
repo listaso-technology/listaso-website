@@ -47,9 +47,13 @@ oficial, igual que `docs/PROJECT_MASTER.md`; `feature/*` no se utiliza.
 
 **Estado:** Aprobada para la foundation — 8 de octubre de 2026
 
-Node.js `24.21.0` LTS y pnpm `12.10.1` quedan fijados para desarrollo y CI. El
+Node.js `24.22.3` LTS y pnpm `12.10.1` quedan fijados para desarrollo y CI. El
 lockfile es obligatorio. La máquina tiene Node 26 Current, que puede comprobar
 la base pero no será la referencia de CI.
+
+Actualización aprobada por Erick — 12 de noviembre de 2026: reemplaza
+24.21.0 por 24.22.3, publicada el 11 de noviembre como release de seguridad.
+Fuente: https://nodejs.org/en/blog/release/v24.22.3.
 
 ## DEC-006 Export estático e indexación inicial
 
@@ -64,7 +68,7 @@ copy, metadata y despliegue tengan aprobación.
 **Estado:** Aprobada por Erick — 8 de octubre de 2026
 
 **Prioridad de marca.**
-- La guía de marca (`docs/BRAND_ANALYSIS.md`) es la referencia principal.
+- La guía de marca (`docs/design/BRAND_ANALYSIS.md`) es la referencia principal.
 - Cuando la guía se contradice o un valor no pasa WCAG 2.x AA, se resuelve con
   buenas prácticas: gana la accesibilidad y la consistencia, con el ajuste
   mínimo de color.
@@ -95,6 +99,21 @@ un sector muy competido.
   reemplaza.
 - Su paleta oscura sirve de referencia general y se aplica por completo sólo en
   los espacios de SAMI e IA.
+- Aclaración por el manual propio de SAMI, versión 1.0 (noviembre de 2026): sus
+  colores, lockups y proporciones aplican al arte del logo. No sustituyen la
+  paleta maestra de Listaso ni los tokens de interfaz de SAMI. El manual y sus
+  exportaciones se archivan en `assets/brand/sami/original-delivery-v1/`.
+- Implementación web (18 de noviembre de 2026, instrucción de Erick): el sitio
+  usa el logo estático del manual. Horizontal a color como opción preferida
+  (fondo oscuro en Home y el hero de `/sami/`); isotipo sólo en avatares,
+  controles compactos y el chatbot. Sin video de entrada, rotación ni efectos
+  hasta que exista una versión animada aprobada. Los archivos anteriores
+  quedan en `public/brand/sami/` sólo como referencia.
+- Instrucción de Erick — 18 de noviembre de 2026: la marca se escribe “Sami”
+  en todo el contenido visible, incluidos copy, títulos, nombres de producto,
+  etiquetas y texto accesible. Los H1, H2 y títulos principales no usan italic;
+  conservan sus pesos Bold y Regular según la composición. Se mantienen los
+  identificadores internos `SAMI` donde sean necesarios para compatibilidad.
 
 ## DEC-008 Espaciado, radios, elevación y vidrio
 
@@ -261,7 +280,7 @@ paridad).
 ## DEC-014 Fuente de contenido de las páginas de producto en inglés
 
 **Estado:** Instrucción de Erick — 12 de octubre de 2026. Los puntos abiertos
-P1 a P8 de `docs/PRODUCT_CONTENT_CONTRACT.md` siguen pendientes de
+P1 a P8 de `docs/content/PRODUCT_CONTENT_CONTRACT.md` siguen pendientes de
 confirmación.
 
 **Contenido.** Las nueve páginas de Products (`/pre-sales/`,
@@ -281,7 +300,7 @@ terminada (DEC-007). Sami usa el contexto SAMI en su hero y ejemplos.
 ## DEC-015 Fuente de contenido de la sección Integrations en inglés
 
 **Estado:** Instrucción de Erick — 13 de octubre de 2026. Las preguntas I1 a
-I9 de `docs/INTEGRATIONS_CONTENT_CONTRACT.md` siguen abiertas.
+I9 de `docs/content/INTEGRATIONS_CONTENT_CONTRACT.md` siguen abiertas.
 
 **Contenido.** `/integrations/`, las ocho integraciones contables
 (`/quickbooks/`, `/sage/`, `/acumatica/`, `/sap/`, `/netsuite/`, `/zoho/`,
@@ -305,7 +324,7 @@ técnica de Claude, pendiente de revisión.
 
 **Decisión.** Las páginas de Products e Integrations usan variaciones propias
 de hero y de secciones, no copias de la Homepage. El catálogo y su asignación
-por página están en `docs/SECTION_VARIANTS.md`. El copy sigue siendo el de
+por página están en `docs/design/SECTION_VARIANTS.md`. El copy sigue siendo el de
 `start-version` (DEC-014 y DEC-015).
 
 **Restricciones técnicas.**
@@ -323,6 +342,10 @@ por página están en `docs/SECTION_VARIANTS.md`. El copy sigue siendo el de
 About us. Se retiró de Products e Integrations. `MetricOdometer` se conserva
 para About us.
 
+**Actualización de cifras (Erick, 17 de noviembre de 2026).** Las cifras vigentes
+son 500+ clientes y 3,000+ usuarios; reemplazan 400+ y 2,000+ en las superficies
+aprobadas. Se mantienen las demás cifras de marca sin cambio.
+
 ## DEC-017 Company y Pricing: variantes "dossier" y patrón del footer animado
 
 **Estado:** Instrucción de Erick — 14 de octubre de 2026 (referencia
@@ -333,8 +356,8 @@ revisión.
 `/join-us/`, `/contact-us/` y `/plans/` usan el copy de `start-version` y una
 familia de variantes "dossier" (etiquetas entre corchetes, titulares display
 en mayúsculas, cajas enmarcadas, cronologías, palabras cinéticas, canales e
-índice con vista previa). El catálogo está en `docs/SECTION_VARIANTS.md` y el
-contenido en `docs/COMPANY_PRICING_CONTENT_CONTRACT.md`.
+índice con vista previa). El catálogo está en `docs/design/SECTION_VARIANTS.md` y el
+contenido en `docs/content/COMPANY_PRICING_CONTENT_CONTRACT.md`.
 
 **Pricing.**
 - El patrón del footer (retícula de 72 px con brillos aqua y magenta) se
@@ -347,6 +370,9 @@ contenido en `docs/COMPANY_PRICING_CONTENT_CONTRACT.md`.
   `#plans-yearly` (distintos de `#billing-*` de la Homepage). El logo de SAMI
   es la perilla y "rueda" (desplazamiento + una vuelta) hacia la opción
   elegida; el riel es decorativo y también alterna con un clic.
+- **Actualización (18 de noviembre de 2026):** la perilla usa el isotipo
+  estático de SAMI y sólo se desplaza; ya no gira, porque el manual prohíbe
+  rotar el logo (DEC-007).
 - **Pendiente:** el enlace de CodePen que Erick mencionó no llegó en el
   mensaje. El selector es una interpretación ("en vez del oso, el logo de
   SAMI") y se ajustará cuando se comparta el enlace.
@@ -417,7 +443,7 @@ Claude en `feat/homepage`, sin commit; pendiente de revisión visual de Erick.
 aprobado en DEC-013 para hero, workflow, SAMI, Support y Customers. Se
 normalizaron tres erratas del texto original sin cambiar su sentido: "from" →
 "for Growing Businesses", "Platforn" → "Platform" y "team work" → "team
-works". El detalle vive en `docs/HOME_CONTENT_CONTRACT.md`.
+works". El detalle vive en `docs/content/HOME_CONTENT_CONTRACT.md`.
 
 **Metadata.** Title y description se alinearon con la nueva propuesta de
 valor usando sólo frases del copy aprobado (eyebrow y descripción del hero) y
@@ -455,7 +481,7 @@ roles semánticos (aqua, azul, navy, magenta), sin vidrio ni animación nueva.
 - **H2 de capacidades:** "More Listaso capabilities" es provisional y visualmente
   oculto; falta título editorial.
 - **ES/EN:** el selector queda bloqueado por falta de paridad
-  (`docs/I18N_SWITCH_PLAN.md`).
+  (`docs/seo/I18N_SWITCH_PLAN.md`).
 - **Logo:** el navy del wordmark difiere entre archivos (#00375B horizontal,
   #003F69 "stacked"); los archivos "stacked" muestran símbolo y wordmark en una
   línea. Confirmar con Marketing.
@@ -514,6 +540,17 @@ conversación de SAMI se mueven sin un control visible de pausa, lo que no
 cumple WCAG 2.2.2 para quien no active "reducir movimiento"; Erick debe
 confirmarlo.
 
+**Ampliación (12 de noviembre de 2026, instrucción del usuario).** El carrusel
+de tipos de pregunta de Forms (`QuestionTypesCarousel`) pasa a bucle infinito
+en una sola dirección y se retira su botón de pausa/reanudación. Una copia
+decorativa de la lista (`aria-hidden`, `inert`) hace el bucle continuo; se
+conservan flechas, teclado y scroll táctil, y las pausas automáticas (hover,
+foco por teclado, fuera de pantalla, pestaña oculta y 3,5 s tras una
+interacción manual). Con `prefers-reduced-motion` no se mueve ni tiene copia.
+**Riesgo registrado:** igual que los demás rieles, sin control visible de pausa
+no cumple WCAG 2.2.2 para quien no active "reducir movimiento"; Erick debe
+confirmarlo.
+
 ## DEC-023 Identidad propia por página de integración
 
 **Estado:** Instrucción del usuario (Henry) — 21 de octubre de 2026.
@@ -550,12 +587,14 @@ recalculan con los precios globales de Listaso.
 
 ## DEC-025 Precios y onboarding de SAMI
 
-**Estado:** Aclaración de Erick en imagen — 22 de octubre de 2026.
+**Estado:** Aclaración de Erick — 22 de octubre de 2026; precio Professional
+actualizado por instrucción directa — 18 de noviembre de 2026.
 
-La página SAMI muestra Starter $59/mes (1 usuario; hasta 500 clientes y 250
-artículos), Professional $129/mes (hasta 3 usuarios; 1,000 clientes y
+La página Sami muestra Starter $59/mes (1 usuario; hasta 500 clientes y 250
+artículos), Professional $159/mes (hasta 3 usuarios; 1,000 clientes y
 artículos) y Business $299/mes (hasta 10 usuarios; 1,000+ clientes y
-artículos). Los precios son por equipo, SAMI AI usage is included y conectar
+artículos). El precio anterior de Professional era $129/mes. Los precios son
+por equipo, Sami AI usage is included y conectar
 ChatGPT o Claude no cuesta extra. Cada plan ofrece 14 días de prueba. Erick
 confirmó esta duración el 23 de octubre de 2026, sustituyendo la indicación
 anterior de 15 días.
@@ -563,7 +602,7 @@ anterior de 15 días.
 Onboarding: Starter $199; Professional y Business $499, una sola vez. Se
 ofrece gratis hasta el 31 de diciembre de 2026 o con pago anual. Incluye
 conexión a QuickBooks, importación de historial, revisión de datos y
-capacitación del equipo. Un crédito SAMI adicional cuesta $10; múltiples
+capacitación del equipo. Un crédito Sami adicional cuesta $10; múltiples
 archivos de empresa o limpieza de datos se cotizan por separado.
 
 ## DEC-026 CTA principal en degradado
@@ -578,3 +617,95 @@ sustituye el fondo rojo de la variante primaria descrito en DEC-007 y en la
 foundation visual, sin cambiar los acentos de otras partes de la interfaz.
 La referencia visual menciona 15 días, pero DEC-025 mantiene vigente la
 promoción de 14 días; sólo se toma de la imagen el estilo del botón.
+
+## DEC-027 Prueba Listaso.net mediante export estático en Nginx
+
+**Estado:** Aprobada por Erick — 12 de noviembre de 2026, para preparación
+documental y CI; sin autorización de deploy en esta tarea.
+
+El flujo conserva `dev -> qa -> main`. CI valida push y PR hacia las tres
+ramas. `qa` identifica la candidata de prueba en `listaso.net`; promoción,
+activación remota y cambios DNS requieren las aprobaciones correspondientes.
+Se compila fuera del servidor (Mac o CI con Node 24.22.3 y pnpm 12.10.1),
+ya que el origen compartido tiene aproximadamente 1 GB RAM y una CPU.
+Sólo el contenido de `out/` se publica como release identificada por commit,
+con SHA-256 y enlace activo `/srv/listaso/current`. Nginx no ejecuta Node.
+
+La primera publicación es manual y reversible. Actualización autorizada por
+Erick el 12 de noviembre: Actions conserva el export empaquetado, metadatos
+y SHA-256 por commit/ejecución/intento durante 14 días. No despliega por SSH;
+automatizar transferencia y activación requiere un alcance posterior.
+Cloudflare Pages y su conexión existente se mantienen independientes.
+`listaso.net` sigue `noindex`; no se modifica ListasoIQ, GoDaddy o `listaso.com`.
+El paso a `.com` exige preservar todas las URLs y resolver blog, SEO, legales,
+analítica e integraciones. Guía: `docs/deployment/DEPLOY_LISTASO_NET.md`.
+
+## DEC-028 Envato como fuente principal de fotografía y video de stock
+
+**Estado:** Aprobada por Erick — 18 de noviembre de 2026.
+
+Listaso cuenta con licencia premium de Envato (app.envato.com). Envato pasa a
+ser la fuente principal de fotos y videos de stock del sitio y amplía DEC-009,
+que limitaba la fase temporal a Unsplash. Los recursos existentes de Pexels,
+Unsplash y Magnific se sustituyen página por página.
+
+- Se trabaja una página a la vez: inventario, brief por espacio, preselección,
+  aprobación de Erick, descarga con licencia, integración y QA.
+- Cada descarga se registra a nombre del proyecto del sitio web de Listaso;
+  el registro guarda ID, URL, autor, licencia, fecha, archivos y espacio.
+- Se permite cambiar o simplificar secciones cuando mejore la narrativa,
+  documentando el cambio en el contrato de contenido correspondiente.
+- Se mantienen las reglas de DEC-009: autoalojado, sin marcas visibles, sin
+  representar clientes, empleados, oficinas o testimonios reales, y sin hacer
+  pasar stock por la interfaz de Listaso. Demos de producto y heroes que
+  requieran explicar el producto se producen como motion graphics o UI propia.
+- Ningún recurso se repite entre espacios o rutas.
+- Skill: `.agents/skills/listaso-media-curation/`. Auditoría inicial:
+  `docs/quality/MEDIA_AUDIT_2026-11-18.md`.
+
+## DEC-029 Lineamientos de marca, fondos y animación de Sami
+
+**Estado:** Aprobada por Erick — 18 de noviembre de 2026.
+
+Fuente: *SAMI · Lineamientos de marca, animación y uso comercial* v1.0,
+manual de marca de 16 páginas, fondos aprobados y video de lanzamiento,
+archivados en `assets/brand/sami/brand-guidelines-v1/`. Amplía DEC-007 y
+reemplaza la regla de logo estático del 18 de noviembre para el hero de
+`/sami/`.
+
+- **Hero `/sami/`**: fondo G2 Aurora (reservado para las piezas más
+  llamativas) y formación corta del logo en código (`SamiLogoFormation`):
+  hoja, nueve puntos cada 90 ms y barrido del logotipo, una vez, ~2,6 s,
+  con la geometría del SVG oficial y estática con movimiento reducido. Sin
+  patrones ni partículas detrás del logo o del texto.
+- **CTA Sami**: píldora con el degradado #FF1A73 → #2B7FFF → #00BFA9 pintado
+  desde el borde (sin bordes de color sólido) y texto blanco sin cursiva
+  (Erick, 18 nov 2026). Riesgo registrado: el blanco sobre el extremo
+  turquesa queda bajo 3:1 (WCAG); una sombra de texto Noche suave ayuda a la
+  lectura, pero no cuenta para el criterio. Aplica a superficies Sami y a
+  la página `/sami/`.
+- **Interfaz**: indicador "pensando" con los nueve puntos en blanco (mejor
+  contraste) dentro de una burbuja con borde en el degradado de Sami; el
+  mismo degradado en el contorno del chat y en la pregunta seleccionada. Los
+  ejemplos de `/sami/` avanzan en secuencia y cambian sólo con clic, no con
+  hover; chips y tarjeta
+  de reporte Excel/PDF en cristal con punto turquesa.
+- **Logo animado oficial** (kit 18 nov 2026): la formación del hero sigue
+  su secuencia — puntos con degradado, hoja con puntos blancos, deslizamiento
+  y barrido del logotipo (~2,2 s). Sin audio en la página.
+- **Chatbot (AnythingLLM)**: piel Sami (`src/styles/sami-chat-widget.css`):
+  ventana Claro con borde degradado, cabecera con logo horizontal, burbujas
+  Marino del visitante y tarjetas blancas de Sami, sugerencias e input con
+  borde degradado, carga con los nueve puntos blancos y launcher con anillo
+  degradado. Al terminar cada respuesta suena el audiologo corto (volumen
+  0,45; `localStorage listaso_sami_sound=off` lo silencia). Diálogos de
+  handoff con el CTA Sami en todas las páginas. Comportamiento, endpoints y
+  Zoho sin cambios.
+- **Copy (sólo lo que piden los lineamientos)**: aviso obligatorio de la
+  prueba, CTA *Start your 14-day free trial*, Copilot en integraciones,
+  mensajes de apoyo aprobados y sin repetir el tagline.
+- **Conflictos**: Professional se mantiene en $159 (los lineamientos citan
+  $129); el nombre visible sigue “Sami”; Noche #0A1F44 es color oficial.
+  Sin audio en la web.
+- **Skills**: `sami-brand-pieces` y `sami-motion` (repositorio y paquetes
+  instalables para Marketing).

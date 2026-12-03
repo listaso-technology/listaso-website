@@ -13,14 +13,14 @@ export function SamiSpotlight() {
       aria-labelledby="sami-title"
       data-surface="sami"
       data-story-section
-      data-sami-motion-scope
       className={backdrops.samiCanvas}
     >
       <Container className="grid items-center gap-12 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
         <div data-reveal="group" className="flex flex-col gap-6">
-          <div data-reveal-item className="flex flex-wrap items-center gap-4">
+          {/* Static logo, outside the reveal motion; the badge copy follows it. */}
+          <div className="flex flex-col items-start gap-3">
             <SamiLogoMark alt={sami.logoAlt} />
-            <p className="flex flex-col gap-1 text-eyebrow font-bold uppercase sm:flex-row sm:items-center sm:gap-2">
+            <p data-reveal-item className="flex flex-col gap-1 text-eyebrow font-bold uppercase sm:flex-row sm:items-center sm:gap-2">
               <span className="text-fg-heading"><SamiBrandText text={sami.badge.primary} /></span>
               <span className="text-fg-accent">{sami.badge.accent}</span>
             </p>

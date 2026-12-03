@@ -15,13 +15,13 @@ import styles from "./SapFeatureGrid.module.css";
  * cell inverts it; the halftone photo beside the header turns to colour on
  * hover.
  */
-export function SapFeatureGrid({ id, section, photo }: { id: string; section: FeatureSection; photo: AnyPhoto }) {
+export function SapFeatureGrid({ id, section, photo, compact = false }: { id: string; section: FeatureSection; photo?: AnyPhoto; compact?: boolean }) {
   return (
-    <ProductSection labelledBy={id} tone="alt">
-      <Container width="wide" className={styles.layout}>
-        <div className={styles.head}>
+    <ProductSection labelledBy={id} tone="alt" style={compact ? { paddingBlock: "clamp(2.5rem, 4vw, 3rem)" } : undefined}>
+      <Container width="wide" className={cx(styles.layout, compact && styles.compactLayout)}>
+        <div className={photo ? styles.head : undefined}>
           <DossierHeader id={id} eyebrow={section.eyebrow} title={section.title} lead={section.lead} />
-          <DossierPhoto photo={photo} className={styles.photo} />
+          {photo ? <DossierPhoto photo={photo} className={styles.photo} /> : null}
         </div>
         <ul data-reveal="group" className={styles.grid}>
           {section.items.map((item, index) => (

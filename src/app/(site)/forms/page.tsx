@@ -9,7 +9,7 @@ import { sectionMedia } from "@/content/media/sections";
 import { hero, metadata as content, related } from "@/content/products/forms";
 import { pageMetadata } from "@/lib/page-metadata";
 
-// Content: docs/PRODUCT_CONTENT_CONTRACT.md. Layout variants: docs/SECTION_VARIANTS.md.
+// Content: docs/content/PRODUCT_CONTENT_CONTRACT.md. Layout variants: docs/design/SECTION_VARIANTS.md.
 export const metadata = pageMetadata(content);
 
 export default function FormsPage() {

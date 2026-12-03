@@ -10,6 +10,7 @@ Read `docs/PROJECT_MASTER.md` and `docs/DECISIONS.md` (DEC-001, DEC-007 to DEC-0
 Load the reference that matches the task:
 
 - `references/brand-foundations.md`: palette, semantic color roles with AA ratios, SAMI theme, typography scale, logo and product-icon rules, provisional conflict resolutions.
+- `references/sami-logo-brand-manual.md`: logo variants, color, proportions, clear space and minimum sizes from SAMI's own manual. Read for any SAMI logo or brand-artwork task.
 - `references/layout-and-surfaces.md`: 8-point spacing, breakpoints, containers, radius scale, elevation, glass-effect rules.
 - `references/imagery-and-icons.md`: temporary Unsplash photography slots and manifest; icon sources (Listaso first, Material Symbols fallback) and the `Icon` pipeline.
 

@@ -1,0 +1,238 @@
+/*
+ * Inventory hero motion graphic (Marketing composition, 18 Nov 2026).
+ * Positions come from the supplied 1920×1080 layout, as % of the artwork box
+ * (photo + the form card overlapping its lower right corner). Overlays on the
+ * photo use % of the photo (.stage), overlays on the card use % of the card.
+ * Only opacity and transform animate. Story, 7.2s loop:
+ * warehouse field (2–14%) → ref number + caret (14–26%) → scan pulse (28%) →
+ * Receive (32–46%) → Pick & Pack (48–62%) → truck load (64–78%) → reset.
+ */
+
+@layer components {
+  .artwork {
+    --loop: 7200ms;
+    --start: 1600ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 27rem);
+    aspect-ratio: 385 / 425;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 64rem) {
+    .artwork {
+      width: 100%;
+      max-width: 36rem;
+      margin-inline: auto 0;
+    }
+  }
+
+  .photo,
+  .stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 89.95%;
+    height: 100%;
+  }
+
+  .photo {
+    animation: photo-in 900ms var(--ease-out) both;
+  }
+
+  .stage {
+    z-index: 2;
+    pointer-events: none;
+    animation: photo-in 900ms var(--ease-out) both;
+  }
+
+  .photoImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.3));
+  }
+
+  /* Highlight rings over the badges baked into the photo. */
+  .ring {
+    position: absolute;
+    border: 2px solid var(--listaso-aqua);
+    border-radius: 0.45rem;
+    box-shadow: 0 0 0 4px rgb(0 189 169 / 0.22), 0 0 1.25rem rgb(0 189 169 / 0.35);
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  .receive {
+    top: 41.4%;
+    left: 12.6%;
+    width: 14.4%;
+    height: 13.2%;
+    animation: ring-receive var(--loop) var(--ease-out) var(--start) infinite;
+  }
+
+  .pick {
+    top: 19.3%;
+    left: 19.7%;
+    width: 10%;
+    height: 11.8%;
+    animation: ring-pick var(--loop) var(--ease-out) var(--start) infinite;
+  }
+
+  .truck {
+    top: 18%;
+    left: 60.7%;
+    width: 20.8%;
+    height: 18.2%;
+    animation: ring-truck var(--loop) var(--ease-out) var(--start) infinite;
+  }
+
+  /* Scan pulse at the handheld scanner (15.4% / 63.6%). */
+  .scan {
+    position: absolute;
+    top: 63.6%;
+    left: 15.4%;
+    width: 9%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+
+  .scan > span {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgb(255 255 255 / 0.9);
+    border-radius: 50%;
+    background: rgb(0 189 169 / 0.3);
+    opacity: 0;
+    animation: scan var(--loop) ease-out var(--start) infinite;
+  }
+
+  .card {
+    position: absolute;
+    z-index: 3;
+    top: 67%;
+    left: 34.81%;
+    width: 65.19%;
+    pointer-events: none;
+    user-select: none;
+    animation:
+      card-in 800ms var(--ease-out) 350ms both,
+      float 6000ms ease-in-out 1150ms infinite alternate;
+  }
+
+  .cardInner {
+    position: relative;
+    display: block;
+  }
+
+  .cardImage {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Form fields in the card (x 45.9–91.7%; y 24.1–48.8% and 54–77.6%). */
+  .field {
+    position: absolute;
+    left: 45.9%;
+    width: 45.8%;
+    border: 2px solid var(--listaso-aqua);
+    border-radius: 0.3rem;
+    box-shadow: 0 0 0 3px rgb(0 189 169 / 0.2);
+    opacity: 0;
+  }
+
+  .fieldWarehouse {
+    top: 24.1%;
+    height: 24.7%;
+    animation: field-warehouse var(--loop) ease-out var(--start) infinite;
+  }
+
+  .fieldRef {
+    top: 54%;
+    height: 23.6%;
+    animation: field-ref var(--loop) ease-out var(--start) infinite;
+  }
+
+  .caret {
+    position: absolute;
+    top: 59%;
+    left: 67%;
+    width: 2px;
+    height: 13%;
+    background: var(--listaso-navy);
+    opacity: 0;
+    animation: caret var(--loop) steps(1, end) var(--start) infinite;
+  }
+
+  @keyframes photo-in {
+    from { opacity: 0; transform: translateY(1rem) scale(0.97); }
+  }
+
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(1rem); }
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-0.35rem); }
+  }
+
+  @keyframes field-warehouse {
+    0%, 2% { opacity: 0; }
+    5%, 12% { opacity: 1; }
+    15%, 100% { opacity: 0; }
+  }
+
+  @keyframes field-ref {
+    0%, 14% { opacity: 0; }
+    17%, 24% { opacity: 1; }
+    27%, 100% { opacity: 0; }
+  }
+
+  @keyframes caret {
+    0%, 15% { opacity: 0; }
+    16% { opacity: 1; }
+    19% { opacity: 0; }
+    21% { opacity: 1; }
+    24%, 100% { opacity: 0; }
+  }
+
+  @keyframes scan {
+    0%, 27% { opacity: 0; transform: scale(0.4); }
+    29% { opacity: 1; }
+    37% { opacity: 0; transform: scale(1.9); }
+    100% { opacity: 0; transform: scale(1.9); }
+  }
+
+  @keyframes ring-receive {
+    0%, 31% { opacity: 0; transform: scale(0.92); }
+    35%, 44% { opacity: 1; transform: scale(1); }
+    48%, 100% { opacity: 0; transform: scale(1); }
+  }
+
+  @keyframes ring-pick {
+    0%, 47% { opacity: 0; transform: scale(0.92); }
+    51%, 60% { opacity: 1; transform: scale(1); }
+    64%, 100% { opacity: 0; transform: scale(1); }
+  }
+
+  @keyframes ring-truck {
+    0%, 63% { opacity: 0; transform: scale(0.92); }
+    67%, 80% { opacity: 1; transform: scale(1); }
+    86%, 100% { opacity: 0; transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo, .stage, .card, .ring, .scan > span, .field, .caret {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .stage, .field, .caret { display: none; }
+  }
+}

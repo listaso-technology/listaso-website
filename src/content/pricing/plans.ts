@@ -4,7 +4,7 @@
  * the Sami add-on reuse the approved Homepage pricing (src/content/home/en.ts,
  * DEC-013), so both pages always show the same numbers. The comparison table
  * and FAQ come from start-version and need confirmation before cutover
- * (docs/COMPANY_PRICING_CONTENT_CONTRACT.md).
+ * (docs/content/COMPANY_PRICING_CONTENT_CONTRACT.md).
  */
 import { pricing as homePricing } from "@/content/home/en";
 import type { ProductHeroContent, SectionCopy } from "@/content/products/types";
@@ -20,10 +20,21 @@ export const hero: ProductHeroContent = {
   breadcrumb: "Pricing",
   eyebrow: "Pricing",
   title: { emphasis: "Clear prices,", rest: "no surprises" },
-  lead: "You pay per user, per month. No contract: cancel anytime. Two-user minimum, and 2 months free when you pay for the year.",
+  lead: "Simple per-user pricing with a two-user minimum. Pay monthly with no long-term commitment, or choose annual billing and get two months free.",
 };
 
-export const board = homePricing;
+export const board = {
+  ...homePricing,
+  notes: homePricing.notes.map((note, index) => index === 0 ? {
+    ...note,
+    text: "A one-time setup fee covers integration with your accounting system and team training. You'll receive an exact quote during your demo.",
+  } : note),
+  samiAddon: {
+    ...homePricing.samiAddon,
+    tierDescription: homePricing.samiAddon.text,
+    text: "Get answers from your Listaso data with flexible team plans. All plans include AI usage and a 14-day free trial.",
+  },
+};
 
 /** "y" included, "n" not included, "o" optional. */
 export type Availability = "y" | "n" | "o";
@@ -152,7 +163,7 @@ export const faq: SectionCopy & { items: readonly { question: string; answer: st
     },
     {
       question: "Can I try it before I pay?",
-      answer: "Book a Demo and we'll show you Listaso with the way you work. SAMI plans include a 14-day free trial.",
+      answer: "Book a free demo to see how Listaso fits your operation. Sami plans also include a 14-day free trial.",
     },
     {
       question: "Which accounting systems do you work with?",

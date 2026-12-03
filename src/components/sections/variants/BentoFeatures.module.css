@@ -247,6 +247,11 @@
     background: radial-gradient(16rem circle at var(--mx) var(--my), rgb(95 230 214 / 0.9), transparent 70%);
   }
 
+  /* Decorative clip: fills the card behind the scrim; no parallax transform. */
+  .videoLayer {
+    z-index: 0;
+  }
+
   .numberPill {
     position: absolute;
     top: 1.25rem;

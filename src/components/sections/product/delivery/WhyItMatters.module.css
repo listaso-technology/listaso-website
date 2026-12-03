@@ -170,16 +170,18 @@
     gap: 1rem;
   }
 
-  /* Timeline track with a fill and a truck that move with --progress. */
+  /* Timeline track between the first and last marker; the fill and the
+     truck use measured marker centres (--track-start, --track-length,
+     --fill, --truck-y) so the truck stops centred on each marker. No
+     transform on the track: it would trap the truck behind the markers. */
   .track {
     position: absolute;
-    top: calc(var(--dot) / 2);
-    bottom: calc(var(--dot) / 2 + 1.25rem);
-    left: calc(var(--dot) / 2);
+    top: var(--track-start, 0.75rem);
+    left: calc(var(--dot) / 2 - 1px);
     width: 2px;
+    height: var(--track-length, 0);
     border-radius: 2px;
     background: var(--listaso-border-subtle);
-    transform: translateX(-50%);
   }
 
   .trackFill {
@@ -187,16 +189,16 @@
     inset: 0;
     border-radius: inherit;
     background: var(--listaso-text-heading);
-    transform: scaleY(var(--progress));
+    transform: scaleY(var(--fill, 0));
     transform-origin: top;
     transition: transform 850ms cubic-bezier(0.45, 0, 0.2, 1);
   }
 
   .truck {
     position: absolute;
-    top: calc(var(--progress) * 100%);
-    left: 50%;
-    z-index: 2;
+    top: var(--truck-y, 0.75rem);
+    left: calc(var(--dot) / 2);
+    z-index: 3;
     display: grid;
     width: 1.75rem;
     height: 1.75rem;
@@ -206,7 +208,15 @@
     color: #ffffff;
     box-shadow: 0 4px 12px rgb(216 53 83 / 0.4);
     transform: translate(-50%, -50%);
-    transition: top 850ms cubic-bezier(0.45, 0, 0.2, 1);
+    transition:
+      top 850ms cubic-bezier(0.45, 0, 0.2, 1),
+      opacity 300ms var(--listaso-ease-standard);
+  }
+
+  /* Between loops: fade out and jump back to the first stop without sliding. */
+  .truckHidden {
+    opacity: 0;
+    transition: opacity 300ms var(--listaso-ease-standard);
   }
 
   .stop {

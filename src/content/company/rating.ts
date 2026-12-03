@@ -15,9 +15,9 @@ export const metadata = {
 export const hero: ProductHeroContent = {
   breadcrumb: "Rate Listaso",
   eyebrow: "Rate Listaso",
-  title: { emphasis: "Rate", rest: "Listaso" },
+  title: { emphasis: "Share your", rest: "experience" },
   lead:
-    "We rely on our forward-thinking processes and collaborative team culture to provide top-notch solutions that empower our partners to meet their objectives.",
+    "We'd love to hear about your experience! Your review helps other businesses get to know Listaso.",
 };
 
 export const introduction = {

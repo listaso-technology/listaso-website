@@ -2,7 +2,7 @@
  * Listaso Impact (/listaso-impact/). Source: start-version/source/build/
  * pages_company.py, impact_body(). Partner names and LinkedIn posts come from
  * the source and must be confirmed before cutover
- * (docs/COMPANY_PRICING_CONTENT_CONTRACT.md). No stock photo represents the
+ * (docs/content/COMPANY_PRICING_CONTENT_CONTRACT.md). No stock photo represents the
  * team or these events.
  */
 import type { ProductHeroContent, SectionCopy } from "@/content/products/types";
@@ -20,21 +20,25 @@ export const hero: ProductHeroContent = {
   breadcrumb: "Listaso Impact",
   eyebrow: "Listaso Impact",
   title: { emphasis: "Every action", rest: "can shape our community" },
-  lead: "We believe every action, big or small, can change society, so we're committed to giving back. Our values keep us moving, and our team and partners make it possible. Together, we're creating #ListasoImpact.",
+  lead: "Through community initiatives and the support of our team and partners, we work to make a positive difference beyond technology. This is #ListasoImpact.",
 };
 
 export const areas: SectionCopy & { items: readonly string[] } = {
   eyebrow: "Impact areas",
   title: { emphasis: "The pillars", rest: "that guide us" },
-  items: ["Employability", "Education support", "Social work", "Green action", "Entrepreneurship"],
+  items: ["Employability", "Education support", "Social work", "Environmental Action", "Entrepreneurship"],
 };
 
+const communityTitleLines = ["MAKING AN", "IMPACT BEYOND", "TECHNOLOGY"] as const;
+
 export const posts: SectionCopy & {
+  titleLines: readonly string[];
   linkLabel: string;
   items: readonly { title: string; text: string; href: string }[];
 } = {
   eyebrow: "In the community",
-  title: { emphasis: "Technology", rest: "that makes a difference" },
+  title: { emphasis: communityTitleLines.join(" "), rest: "" },
+  titleLines: communityTitleLines,
   linkLabel: "See the Post on LinkedIn",
   items: [
     {
@@ -48,7 +52,7 @@ export const posts: SectionCopy & {
       href: "https://www.linkedin.com/feed/update/urn:li:activity:7379928571089432577/",
     },
     {
-      title: "Riomar community visit",
+      title: "Riomar Community Visit",
       text: "We brought soccer balls, shirts and piñatas to share with families in La Libertad, El Salvador.",
       href: "https://www.linkedin.com/posts/listaso_solidarity-communitysupport-specialmoments-activity-7311810378433216512-Xjjf/",
     },
@@ -67,6 +71,6 @@ export const posts: SectionCopy & {
 
 export const partners: SectionCopy & { names: readonly string[] } = {
   eyebrow: "Partners for change",
-  title: { emphasis: "Working together", rest: "with" },
+  title: { emphasis: "THE ORGANIZATIONS BEHIND OUR INITIATIVES", rest: "" },
   names: ["USAID", "FUSALMO", "UCA", "Albergue Misericordia", "UDB", "Manos Amigas"],
 };

@@ -1,8 +1,9 @@
 /*
  * SAMI examples: a SAMI atmosphere (glows + dot grid), a halo behind the
- * sticky conversation, and the questions as prompt cards. On hover/focus a
- * card's gradient border lights up, a caret blinks after the question and
- * the sparkle becomes a send arrow. No loops at rest.
+ * sticky conversation, and the questions as prompt cards. The selected card
+ * (auto-advance or click) gets the Sami gradient border, a caret blinks
+ * after the question and the sparkle becomes a send arrow; hover only
+ * brightens the edge.
  */
 
 @layer components {
@@ -128,11 +129,15 @@
       box-shadow var(--listaso-duration-standard) var(--listaso-ease-standard);
   }
 
-  .prompt:hover,
+  /* Hover is only a preview; the selected question gets the Sami gradient border. */
+  .prompt:hover {
+    --edge: var(--listaso-border-control);
+  }
+
   .prompt[data-active="true"] {
     background:
       linear-gradient(var(--listaso-surface-raised), var(--listaso-surface-raised)) padding-box,
-      linear-gradient(110deg, #66dcd4, #4d8dff 50%, #b048ff) border-box;
+      linear-gradient(45deg, #ff1a73, #2b7fff, #00bfa9) border-box;
     box-shadow: 0 16px 40px rgb(0 0 0 / 0.3);
     transform: translateY(-2px);
   }
@@ -168,7 +173,7 @@
     opacity: 0;
   }
 
-  .prompt:hover .caret,
+  .prompt[data-active="true"] .caret,
   .prompt:focus-visible .caret {
     animation: caret-blink 1s steps(1) infinite;
   }
@@ -212,19 +217,16 @@
     transform: translateY(8px) scale(0.6);
   }
 
-  .prompt:hover .action,
   .prompt[data-active="true"] .action {
     background: #0ab3a1;
     color: #ffffff;
   }
 
-  .prompt:hover .sparkle,
   .prompt[data-active="true"] .sparkle {
     opacity: 0;
     transform: rotate(90deg) scale(0.6);
   }
 
-  .prompt:hover .send,
   .prompt[data-active="true"] .send {
     opacity: 1;
     transform: none;
@@ -261,11 +263,11 @@
       transition: none;
     }
 
-    .prompt:hover {
+    .prompt[data-active="true"] {
       transform: none;
     }
 
-    .prompt:hover .caret {
+    .prompt[data-active="true"] .caret {
       animation: none;
       opacity: 1;
     }

@@ -3,7 +3,7 @@ import { systemPageCopy } from "@/content/integrations/systems";
 import { SectionHeader } from "../../SectionHeader";
 import { ProductSection } from "../../product/ProductSection";
 import { HeroMosaic } from "../parts/HeroMosaic";
-import { SystemHeroMedia } from "../SystemHeroMedia";
+import { QuickBooksConnection } from "../quickbooks/QuickBooksConnection";
 import { syncGroups, systemSummary } from "../syncData";
 import type { SystemLayoutProps } from "../SystemPage";
 import { FeatureMosaic } from "../zoho/FeatureMosaic";
@@ -14,7 +14,7 @@ import { SyncFilter } from "../zoho/SyncFilter";
  * and sync panel as tilted tiles), the sync rows with a direction filter
  * beside the summary, and the features as a mosaic.
  */
-export function ZohoLayout({ system, photo }: SystemLayoutProps) {
+export function ZohoLayout({ system }: SystemLayoutProps) {
   const copy = systemPageCopy.sync(system.name);
   const features = systemPageCopy.features(system.name);
   const groups = syncGroups(system).map((group) => ({ direction: group.direction, label: group.label, count: group.rows.length }));
@@ -26,8 +26,11 @@ export function ZohoLayout({ system, photo }: SystemLayoutProps) {
         icon="sync"
         location={`${system.slug}-hero`}
         trail={systemPageCopy.trail}
-        photo={photo}
-        panel={<SystemHeroMedia system={system} />}
+        media={
+          <div data-surface="band" className="rounded-xl border border-line-subtle bg-surface-band p-5 sm:p-8">
+            <QuickBooksConnection variant="zoho" systemName={system.name} logoSrc="/brand/integrations/zoho-icon.svg" label={systemPageCopy.exampleLabel(system.name)} />
+          </div>
+        }
       />
       <ProductSection labelledBy="sync-title" tone="alt">
         <Container width="wide" className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-16">

@@ -1,0 +1,11 @@
+Backoffice — assets para web
+
+webp/Hero Backoffice/: 2 archivos finales.
+svg/Hero Backoffice/: gráfica de dona con textos en curvas y geometría vectorial.
+La gráfica conserva título, años (2025/2024/2023/2026), colores y proporciones visibles. La geometría se trazó desde el raster; no se añadieron porcentajes ni se dedujeron valores del negocio.
+La foto principal se conservó sin pérdida: mismos píxeles RGBA, dimensiones y contenido del monitor. No se regeneró ninguna fotografía.
+
+Tamaños CSS originales:
+Rectángulo-13: 433 x 272 px (WebP 1732 x 1088).
+imagenes-hero-webMesa-de-trabajo-21: 1041 x 1275 px.
+Usar height:auto; SVG para escalado ilimitado de la gráfica.

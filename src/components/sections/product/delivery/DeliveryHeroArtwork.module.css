@@ -1,0 +1,219 @@
+/*
+ * Delivery hero motion graphic (Marketing composition, 18 Nov 2026).
+ * Positions come from the supplied 1920×1080 layout, as % of the artwork box
+ * (photo + the tracking card rising above it). Only opacity and transform
+ * animate. Story, 7.2s loop: “Started Driving” dot (0%) → line (8–18%) →
+ * “Stop Arrived” dot (20%) → tap on the tablet (30%) → signature captured
+ * (36–56%) → everything resets softly (90–100%).
+ */
+
+@layer components {
+  .artwork {
+    --loop: 7200ms;
+    --start: 1600ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 22rem);
+    aspect-ratio: 360 / 478;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 64rem) {
+    .artwork {
+      width: 100%;
+      max-width: 28rem;
+      margin-inline: auto 0;
+    }
+  }
+
+  .photo {
+    position: absolute;
+    top: 7.7%;
+    left: 0;
+    width: 100%;
+    height: 92.3%;
+    animation: photo-in 900ms var(--ease-out) both;
+  }
+
+  .photoImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.3));
+  }
+
+  .card {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 22.1%;
+    width: 55.6%;
+    pointer-events: none;
+    user-select: none;
+    animation:
+      card-in 800ms var(--ease-out) 350ms both,
+      float 6000ms ease-in-out 1150ms infinite alternate;
+  }
+
+  .cardInner {
+    position: relative;
+    display: block;
+  }
+
+  .cardImage {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Timeline dots over the card's circles (12.6% / 48.4% and 72.2%). */
+  .dot {
+    position: absolute;
+    left: 12.6%;
+    width: 3.2%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--listaso-aqua);
+    box-shadow: 0 0 0 3px rgb(0 189 169 / 0.25);
+    translate: -50% -50%;
+    opacity: 0;
+  }
+
+  .dotStart {
+    top: 48.4%;
+    animation: dot-start var(--loop) ease-out var(--start) infinite;
+  }
+
+  .dotArrived {
+    top: 72.2%;
+    animation: dot-arrived var(--loop) ease-out var(--start) infinite;
+  }
+
+  .line {
+    position: absolute;
+    top: 53.8%;
+    left: 12.6%;
+    width: 2px;
+    height: 11%;
+    background: var(--listaso-aqua);
+    transform-origin: top;
+    translate: -50% 0;
+    opacity: 0;
+    animation: line var(--loop) linear var(--start) infinite;
+  }
+
+  /* Tap on the tablet screen (28.8% / 42.9%). */
+  .tap {
+    position: absolute;
+    z-index: 2;
+    top: 42.9%;
+    left: 28.8%;
+    width: 8%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+
+  .tap > span {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgb(255 255 255 / 0.9);
+    border-radius: 50%;
+    background: rgb(0 189 169 / 0.3);
+    opacity: 0;
+    animation: tap var(--loop) ease-out var(--start) infinite;
+  }
+
+  /* Signature panel baked into the photo (x 18.3–57.7%, y 57.3–72.3%). */
+  .signature {
+    position: absolute;
+    z-index: 2;
+    top: 57.3%;
+    left: 18.3%;
+    width: 39.4%;
+    height: 15%;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 0.25rem;
+    animation: signature-frame var(--loop) ease-out var(--start) infinite;
+  }
+
+  .signature > span {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, rgb(0 189 169 / 0.35), transparent);
+    opacity: 0;
+    transform: translateX(-100%);
+    animation: signature-sweep var(--loop) ease-in-out var(--start) infinite;
+  }
+
+  @keyframes photo-in {
+    from { opacity: 0; transform: translateY(1rem) scale(0.97); }
+  }
+
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(-1rem); }
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-0.35rem); }
+  }
+
+  @keyframes dot-start {
+    0% { opacity: 0; transform: scale(0.4); }
+    5%, 88% { opacity: 1; transform: scale(1); }
+    96%, 100% { opacity: 0; transform: scale(1); }
+  }
+
+  @keyframes line {
+    0%, 7% { opacity: 0; transform: scaleY(0); }
+    8% { opacity: 1; transform: scaleY(0); }
+    18%, 88% { opacity: 1; transform: scaleY(1); }
+    96%, 100% { opacity: 0; transform: scaleY(1); }
+  }
+
+  @keyframes dot-arrived {
+    0%, 18% { opacity: 0; transform: scale(0.4); }
+    23%, 88% { opacity: 1; transform: scale(1); }
+    96%, 100% { opacity: 0; transform: scale(1); }
+  }
+
+  @keyframes tap {
+    0%, 28% { opacity: 0; transform: scale(0.4); }
+    31% { opacity: 1; }
+    40% { opacity: 0; transform: scale(1.8); }
+    100% { opacity: 0; transform: scale(1.8); }
+  }
+
+  @keyframes signature-sweep {
+    0%, 36% { opacity: 0; transform: translateX(-100%); }
+    38% { opacity: 1; }
+    52% { opacity: 1; transform: translateX(340%); }
+    54%, 100% { opacity: 0; transform: translateX(340%); }
+  }
+
+  @keyframes signature-frame {
+    0%, 50% { border-color: transparent; }
+    54% { border-color: var(--listaso-aqua); }
+    70%, 100% { border-color: transparent; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo, .card, .dot, .line, .tap > span, .signature, .signature > span {
+      animation: none;
+    }
+
+    .dot, .line {
+      opacity: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tap, .signature, .dot, .line { display: none; }
+  }
+}

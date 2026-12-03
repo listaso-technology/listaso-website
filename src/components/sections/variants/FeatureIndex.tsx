@@ -1,5 +1,7 @@
 import { Icon } from "@/components/icons/Icon";
 import { Container } from "@/components/layout/Container";
+import { EditorialVideo } from "@/components/media/EditorialVideo";
+import { isEditorialVideo, type EditorialVideo as Clip } from "@/content/media/video";
 import type { FeatureSection, SectionCopy } from "@/content/products/types";
 import { cx } from "@/lib/utils/cx";
 import { ProductSection } from "../product/ProductSection";
@@ -14,8 +16,8 @@ type FeatureIndexProps = {
   id: string;
   section: FeatureSection;
   tone?: "page" | "alt";
-  /** Optional photo behind the spotlight (pans with the scroll); a banner on mobile. */
-  photo?: AnyPhoto;
+  /** Optional photo or decorative clip behind the spotlight (pans with the scroll); a banner on mobile. */
+  photo?: AnyPhoto | Clip;
 };
 
 /** Up to this many features, the list shows as illustrated cards instead. */
@@ -67,7 +69,15 @@ export function FeatureIndex({ id, section, tone, photo }: FeatureIndexProps) {
         <FeatureExplorer
           items={section.items}
           header={<SectionHeader id={id} eyebrow={section.eyebrow} title={section.title} lead={section.lead} />}
-          media={photo ? <FillPhoto photo={photo} sizes="(min-width: 1024px) 50vw, 100vw" className={styles.spotPhoto} /> : undefined}
+          media={
+            photo ? (
+              isEditorialVideo(photo) ? (
+                <EditorialVideo clip={photo} className={styles.spotPhoto} />
+              ) : (
+                <FillPhoto photo={photo} sizes="(min-width: 1024px) 50vw, 100vw" className={styles.spotPhoto} />
+              )
+            ) : undefined
+          }
         />
       </Container>
     </ProductSection>

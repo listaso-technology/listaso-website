@@ -1,5 +1,6 @@
 import { systemPageCopy } from "@/content/integrations/systems";
-import { HeroStatement } from "../../variants/HeroStatement";
+import { ProductHero } from "../../product/ProductHero";
+import { QuickBooksConnection } from "../quickbooks/QuickBooksConnection";
 import { FeatureStack } from "../sage/FeatureStack";
 import { SyncLanes } from "../sage/SyncLanes";
 import { SystemQuoteBlock } from "../SystemExtras";
@@ -11,20 +12,19 @@ import type { SystemLayoutProps } from "../SystemPage";
  * and the sync panel, the switchboard of lanes by direction, the features as a
  * stack of sticky cards and the customer review.
  */
-export function SageLayout({ system, photo }: SystemLayoutProps) {
+export function SageLayout({ system }: SystemLayoutProps) {
   return (
     <>
-      <HeroStatement
+      <ProductHero
         content={system.hero}
         icon="sync"
         location={`${system.slug}-hero`}
         trail={systemPageCopy.trail}
-        photo={photo}
-        overlay={<SystemHeroMedia system={system} />}
+        media={<div className="mx-auto grid w-full max-w-xl gap-8"><QuickBooksConnection variant="sage" label={systemPageCopy.exampleLabel(system.name)} systemName={system.name} logoSrc="/brand/integrations/sage-icon.svg" /><SystemHeroMedia system={system} /></div>}
       />
       <SyncLanes system={system} />
       <FeatureStack id="features-title" section={{ ...systemPageCopy.features(system.name), items: system.features }} />
-      {system.quote ? <SystemQuoteBlock quote={system.quote} /> : null}
+      {system.quote ? <SystemQuoteBlock quote={system.quote} highlight={system.name} /> : null}
     </>
   );
 }

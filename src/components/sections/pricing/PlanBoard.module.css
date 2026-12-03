@@ -1,5 +1,5 @@
 /*
- * Billing switch with the Sami logo as the knob, and rolling prices.
+ * Billing switch with the static SAMI isotype as the knob, and rolling prices.
  * CSS only: the native radios #plans-monthly / #plans-yearly drive every
  * state through :has(). The ids differ from the Homepage switch
  * (#billing-*) so both can never collide.
@@ -41,7 +41,10 @@
     display: none;
   }
 
-  /* The knob: the Sami logo rolls (translate + one full turn) to the other side. */
+  /*
+   * The knob slides to the other side. The SAMI isotype inside never rotates
+   * (logo manual v1.0); 26 px keeps 0.25 H clear space inside the circle.
+   */
   .knob {
     position: absolute;
     top: 0.25rem;
@@ -54,14 +57,7 @@
     border-radius: 50%;
     background: var(--listaso-surface-page);
     box-shadow: var(--listaso-shadow-e1);
-    transition:
-      translate 640ms cubic-bezier(0.34, 1.4, 0.64, 1),
-      rotate 640ms cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-
-  .knob img {
-    width: 2.25rem;
-    height: 2.25rem;
+    transition: translate 640ms cubic-bezier(0.34, 1.4, 0.64, 1);
   }
 
   .board:has(:global(#plans-yearly):checked) .track {
@@ -71,7 +67,6 @@
 
   .board:has(:global(#plans-yearly):checked) .knob {
     translate: 2.625rem 0;
-    rotate: 360deg;
   }
 
   /* Focus ring on the track while either radio has keyboard focus. */
@@ -428,14 +423,9 @@
     gap: 1.25rem;
   }
 
+  /* Static isotype: no rotation or hover motion on the logo. */
   .samiLogo {
-    display: grid;
     flex-shrink: 0;
-    transition: rotate 900ms cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-
-  .sami:hover .samiLogo {
-    rotate: 360deg;
   }
 
   .samiTiers {
@@ -531,13 +521,8 @@
     .featureLead,
     .check,
     .note,
-    .noteIcon,
-    .samiLogo {
+    .noteIcon {
       transition: none;
-    }
-
-    .board:has(:global(#plans-yearly):checked) .knob {
-      rotate: 0deg;
     }
 
     .board:has(:global(#plans-yearly):checked) .saving,
@@ -545,8 +530,7 @@
       animation: none;
     }
 
-    .note:hover,
-    .sami:hover .samiLogo {
+    .note:hover {
       transform: none;
       rotate: none;
     }

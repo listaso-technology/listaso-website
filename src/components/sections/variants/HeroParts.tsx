@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { ResponsivePhoto } from "@/components/media/ResponsivePhoto";
 import { Button } from "@/components/ui/Button";
-import type { PhotoSlot } from "@/content/media/products";
+import type { EnvatoPhotoSlot, PhotoSlot } from "@/content/media/products";
 import type { MagnificPhoto } from "@/content/media/magnific";
 import type { PreSalesPhoto } from "@/content/media/pre-sales";
 import type { SectionPhoto } from "@/content/media/sections";
@@ -10,7 +10,7 @@ import type { Link } from "@/content/products/types";
 import { productCtas } from "@/content/products/shared";
 import { cx } from "@/lib/utils/cx";
 
-export type AnyPhoto = PhotoSlot | PreSalesPhoto | SectionPhoto | MagnificPhoto;
+export type AnyPhoto = PhotoSlot | EnvatoPhotoSlot | PreSalesPhoto | SectionPhoto | MagnificPhoto;
 
 /** Demo and pricing CTAs (start-version `phero`). */
 export function HeroCtas({ location, className, secondary = productCtas.pricing }: { location: string; className?: string; secondary?: Link }) {

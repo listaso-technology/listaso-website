@@ -7,7 +7,7 @@ import { NextPage } from "@/components/sections/variants/NextPage";
 import { hero, metadata as content, reach } from "@/content/company/support";
 import { pageMetadata } from "@/lib/page-metadata";
 
-// Content: docs/COMPANY_PRICING_CONTENT_CONTRACT.md. Layout variants: docs/SECTION_VARIANTS.md.
+// Content: docs/content/COMPANY_PRICING_CONTENT_CONTRACT.md. Layout variants: docs/design/SECTION_VARIANTS.md.
 export const metadata = pageMetadata(content);
 
 export default function SupportPage() {

@@ -27,12 +27,12 @@ móvil; en la Homepage lo recorta su sección. En `/sami/` se resolvió con
 
 **Nuevos.**
 - `src/components/sections/variants/`: 17 componentes y 5 módulos CSS (ver
-  `docs/SECTION_VARIANTS.md`).
+  `docs/design/SECTION_VARIANTS.md`).
 - `src/components/media/ResponsivePhoto.tsx`.
 - `src/content/media/sections.ts` y 27 WebP en `public/images/sections/`.
 - `src/components/sections/product/`: `RelatedRail.tsx`,
   `forms/ResultsPanel.tsx`.
-- `docs/SECTION_VARIANTS.md` y este handoff.
+- `docs/design/SECTION_VARIANTS.md` y este handoff.
 
 **Adaptados (propios).**
 - Paneles de ejemplo separados de sus contenedores: `OrderPanel`,
@@ -83,7 +83,7 @@ colores forzados; están implementados por CSS.
 >   `feat/homepage`, sin commit): heroes Statement, Editorial, Case study y
 >   Display; odómetro, sticky story, bento, índices, marquesina ligada al
 >   scroll, ficha técnica, banda en pareja, carril, divisor pixelado y
->   "siguiente página" (DEC-016, `docs/SECTION_VARIANTS.md`). Nueve fotos
+>   "siguiente página" (DEC-016, `docs/design/SECTION_VARIANTS.md`). Nueve fotos
 >   Unsplash responsivas. Un solo componente cliente nuevo. Lint, typecheck y
 >   build pasan; sin overflow de 320 a 1440 px; 0 fallos AA en ambos temas.
 

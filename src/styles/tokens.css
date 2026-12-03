@@ -219,11 +219,22 @@
    */
   [data-surface="sami"],
   :root:has([data-cta-scope="sami"]) {
-    --listaso-cta-start: #dbe9fe;
-    --listaso-cta-end: #41f9ff;
-    --listaso-cta-text: #00375b;
-    --listaso-cta-border: #ffffff;
-    --listaso-cta-shadow: 0 4px 0 rgb(0 55 91 / 0.22);
+    /*
+     * Sami CTA pill (brand guidelines v1.0, §6; DEC-029): the Sami gradient
+     * #FF1A73 → #2B7FFF → #00BFA9 with white, upright text (Erick, 18 Nov
+     * 2026). The gradient is painted from the border box, so the transparent
+     * border shows the gradient itself instead of a repeated solid edge.
+     * Known gap: white on the turquoise end is below 3:1; a soft Noche text
+     * shadow helps legibility but does not count for WCAG.
+     */
+    --listaso-cta-start: #ff1a73;
+    --listaso-cta-end: #00bfa9;
+    --listaso-cta-background: linear-gradient(90deg, #ff1a73, #2b7fff, #00bfa9) border-box;
+    --listaso-cta-text: #ffffff;
+    --listaso-cta-font-style: normal;
+    --listaso-cta-text-shadow: 0 1px 2px rgb(7 21 48 / 0.45);
+    --listaso-cta-border: transparent;
+    --listaso-cta-shadow: 0 6px 18px rgb(7 21 48 / 0.35);
   }
 
   [data-surface="sami"] {

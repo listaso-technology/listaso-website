@@ -8,7 +8,7 @@ Agente implementador: Codex
 Branch: dev
 Commit o estado del working tree: sin commit; Erick hará el checkpoint
 Archivos modificados: docs/SITE_ROUTE_MAP.md, docs/WORKLOG.md
-Archivos creados: docs/ROUTE_CONTENT_MATRIX.md, este handoff
+Archivos creados: docs/seo/ROUTE_CONTENT_MATRIX.md, este handoff
 Validaciones ejecutadas: conteos de fuentes, cruce normalizado de URLs,
   git diff --check
 Warnings o fallos: 2026-08-01 a 2026-10-07 es todo el historial disponible;

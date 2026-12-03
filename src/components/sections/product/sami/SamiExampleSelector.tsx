@@ -7,6 +7,12 @@ import { SamiConversation } from "../../home/SamiConversation";
 import { SamiBrandText } from "./SamiBrandText";
 import styles from "./SamiExamples.module.css";
 
+/**
+ * Sami examples: the questions play one after another (each finishes its
+ * answer and sample report, then the next starts). A click — or Enter/Space —
+ * jumps to a question; hover only previews the card, so moving the pointer
+ * over the list never changes the conversation being read.
+ */
 export function SamiExampleSelector() {
   const [activeQuestionIndex, setActiveQuestionIndex] = useState(0);
   const [previousQuestionIndex, setPreviousQuestionIndex] = useState<number | null>(null);
@@ -34,7 +40,11 @@ export function SamiExampleSelector() {
           </div>
         ) : null}
         <div key={activeExample.question} className={styles.stageCurrent}>
-          <SamiConversation example={activeExample} mode="interactive" />
+          <SamiConversation
+            example={activeExample}
+            mode="interactive"
+            onComplete={() => selectQuestion((activeQuestionIndex + 1) % examples.questions.length)}
+          />
         </div>
         <p className="relative z-10 mt-4 text-center text-small text-fg-muted">{activeExample.tag}</p>
       </div>
@@ -48,10 +58,6 @@ export function SamiExampleSelector() {
               aria-pressed={activeQuestionIndex === index}
               data-active={activeQuestionIndex === index ? "true" : undefined}
               className={styles.prompt}
-              onFocus={() => selectQuestion(index)}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") selectQuestion(index);
-              }}
               onClick={() => selectQuestion(index)}
             >
               <span aria-hidden="true" className={styles.index}>

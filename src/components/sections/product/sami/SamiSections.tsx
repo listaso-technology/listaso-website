@@ -46,10 +46,12 @@ export function SamiPricing() {
   return (
     <ProductSection id={pricing.id} labelledBy="sami-pricing-title" tone="alt" className="scroll-mt-24 pt-22 lg:pt-30">
       <Container className="flex flex-col gap-12">
+        {/* Desktop: the trial note sits to the right of the header to save space. */}
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end lg:gap-12">
         <SectionHeader id="sami-pricing-title" eyebrow={pricing.eyebrow} title={pricing.title} lead={pricing.lead} />
         <aside
           aria-label={pricing.trialNoteLabel}
-          className="flex w-fit max-w-full flex-col gap-1 rounded-md border-l-4 border-action-primary bg-surface-sami px-5 py-4"
+          className="flex w-fit max-w-full flex-col gap-1 rounded-md border-l-4 border-action-primary bg-surface-sami px-5 py-4 lg:w-full"
         >
           <p className="text-eyebrow font-bold uppercase text-fg-accent">{pricing.trialNoteLabel}</p>
           <p className="text-body text-fg-default">
@@ -60,6 +62,7 @@ export function SamiPricing() {
             ))}
           </p>
         </aside>
+        </div>
         <ul data-reveal="group" className="grid items-stretch gap-4 lg:grid-cols-3">
           {pricing.plans.map((plan) => (
             <li

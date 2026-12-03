@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { Container } from "@/components/layout/Container";
+import { EditorialVideo } from "@/components/media/EditorialVideo";
+import { isEditorialVideo, type EditorialVideo as Clip } from "@/content/media/video";
 import type { Feature, FeatureSection } from "@/content/products/types";
 import { cx } from "@/lib/utils/cx";
 import { ProofGrid } from "../home/ProofGrid";
@@ -48,12 +50,12 @@ const PHOTO_CELLS: Record<number, readonly number[]> = { 3: [], 4: [], 6: [0], 8
 type BentoFeaturesProps = {
   id: string;
   section: FeatureSection;
-  /** Photos placed behind the first photo cells, in order. */
-  photos?: readonly AnyPhoto[];
+  /** Photos or decorative clips placed behind the photo cells, in order. */
+  photos?: readonly (AnyPhoto | Clip)[];
   tone?: "page" | "alt";
 };
 
-type CellProps = { item: Feature; photo?: AnyPhoto; span: string; index: number };
+type CellProps = { item: Feature; photo?: AnyPhoto | Clip; span: string; index: number };
 
 function Cell({ item, photo, span, index }: CellProps) {
   const number = String(index + 1).padStart(2, "0");
@@ -63,9 +65,13 @@ function Cell({ item, photo, span, index }: CellProps) {
     return (
       <li data-reveal-item className={cx(styles.item, "sm:col-span-2", span)} style={style}>
         <article data-glow-card data-surface="band" className={cx(styles.card, styles.photoCard)}>
-          <div aria-hidden="true" className={styles.photoLayer}>
-            <FillPhoto photo={photo} sizes="(min-width: 1024px) 60vw, 92vw" />
-          </div>
+          {isEditorialVideo(photo) ? (
+            <EditorialVideo clip={photo} className={styles.videoLayer} />
+          ) : (
+            <div aria-hidden="true" className={styles.photoLayer}>
+              <FillPhoto photo={photo} sizes="(min-width: 1024px) 60vw, 92vw" />
+            </div>
+          )}
           <span aria-hidden="true" className={styles.photoScrim} />
           <span aria-hidden="true" className={styles.spotlight} />
           <span aria-hidden="true" className={styles.numberPill}>

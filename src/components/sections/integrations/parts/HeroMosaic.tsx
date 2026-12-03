@@ -11,9 +11,11 @@ type HeroMosaicProps = {
   content: ProductHeroContent;
   icon: IconName;
   location: string;
-  photo: AnyPhoto;
+  photo?: AnyPhoto;
+  /** Replaces the tilted tiles with a horizontal visual. */
+  media?: ReactNode;
   /** Tile beside the photo (the sync panel). */
-  panel: ReactNode;
+  panel?: ReactNode;
   trail?: readonly BreadcrumbLink[];
 };
 
@@ -22,7 +24,7 @@ type HeroMosaicProps = {
  * right a tilted grid of tiles, the photo tall, the sync panel beside it.
  * Tiles straighten on hover. Mobile: copy, photo, then the panel.
  */
-export function HeroMosaic({ content, icon, location, photo, panel, trail }: HeroMosaicProps) {
+export function HeroMosaic({ content, icon, location, photo, panel, trail, media }: HeroMosaicProps) {
   return (
     <section aria-labelledby="hero-title" data-story-section className={styles.hero}>
       <span aria-hidden="true" className={styles.dots} />
@@ -42,13 +44,13 @@ export function HeroMosaic({ content, icon, location, photo, panel, trail }: Her
           <HeroCtas location={location} />
         </div>
 
-        <div data-reveal="media" className={styles.mosaic}>
+        {media ? <div data-reveal="media" className="min-w-0 self-center">{media}</div> : <div data-reveal="media" className={styles.mosaic}>
           <div className={styles.photoTile}>
-            <FillPhoto photo={photo} sizes="(min-width: 1024px) 34vw, 100vw" eager />
+            {photo ? <FillPhoto photo={photo} sizes="(min-width: 1024px) 34vw, 100vw" eager /> : null}
           </div>
           <div className={styles.panelTile}>{panel}</div>
           <span aria-hidden="true" className={styles.accentTile} />
-        </div>
+        </div>}
       </Container>
     </section>
   );

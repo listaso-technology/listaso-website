@@ -1,0 +1,13 @@
+Hero — versión con reconstrucción fotográfica HD
+
+Raíz: 7 WebP listos para usar. Las tarjetas están exportadas a 4x con transparencia y sin pérdida.
+vector/: tarjetas SVG, textos convertidos en curvas; fotos de producto/camión incrustadas como fotografías.
+fotos/: botellas y camión regenerados en alta resolución, independientes y con transparencia.
+capas-sin-foto/: interfaz de recurso2 y recurso4 sin la fotografía, en SVG y WebP, para componer las capas por separado.
+
+Las fotografías internas fueron reconstruidas mediante IA siguiendo las referencias originales. Mantienen el tipo de objeto, encuadre y apariencia general; pequeños detalles fotográficos pueden variar. Los textos, cifras y precios de la interfaz están separados de las fotografías.
+Las dos fotografías Hero conservan las imágenes originales y su fondo blanco.
+
+Anchos CSS de referencia:
+recurso1: 288 px; recurso2: 302 px; recurso3: 316 px; recurso4: 313 px; recurso-linea: 104 px.
+Hero: 1041 x 1275 px. Usar height:auto y no estirar las proporciones.

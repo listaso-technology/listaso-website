@@ -16,7 +16,7 @@ export const hero: ProductHeroContent = {
   breadcrumb: "Industries",
   eyebrow: "Industries",
   title: { emphasis: "Specialists", rest: "in food & beverage. Ready for any distributor." },
-  lead: "If you sell to stores, restaurants or other businesses, Listaso is for you. We grew up in food distribution, and today we also work with distributors in many other industries.",
+  lead: "Built on years of experience in food distribution, Listaso helps wholesalers and distributors across different industries manage sales, inventory, and deliveries.",
 };
 
 export const specialty = {
@@ -34,13 +34,13 @@ export const specialty = {
 export type IndustryId = "food" | "beauty" | "housewares" | "packaging" | "wine" | "flowers" | "auto";
 
 export const industries: readonly { id: IndustryId; title: string; text: string }[] = [
-  { id: "food", title: specialty.title, text: specialty.text },
+  { id: "food", title: specialty.title, text: "Groceries, Hispanic and specialty foods, dairy, meat, bakery, and beverages, supported by tools built for food distribution." },
   { id: "beauty", title: "Health & beauty", text: "Cosmetics, personal care, vitamins and pharmacy products." },
   { id: "housewares", title: "Housewares & home", text: "Cookware, home goods and seasonal products." },
   { id: "packaging", title: "Paper, packaging & janitorial", text: "Disposables, packaging and cleaning supplies for businesses." },
   { id: "wine", title: "Wine, beer & spirits", text: "Photo catalog, customer pricing and inventory control." },
   { id: "flowers", title: "Flowers & plants", text: "Fast orders and on-time delivery for products that can't wait." },
-  { id: "auto", title: "Tires, auto parts & more", text: "Any business that sells wholesale and delivers to its customers." },
+  { id: "auto", title: "Tires, auto parts & more", text: "Manage customer orders, inventory, and delivery across your wholesale operation." },
 ];
 
 export const related = ["pre-sales", "direct-sales", "inventory"] as const;

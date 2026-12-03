@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { ctas, hero, metadata as content } from "@/content/company/contact";
 import { pageMetadata } from "@/lib/page-metadata";
 
-// Content and the Zoho form link to validate: docs/COMPANY_PRICING_CONTENT_CONTRACT.md.
+// Content and the Zoho form link to validate: docs/content/COMPANY_PRICING_CONTENT_CONTRACT.md.
 export const metadata = pageMetadata(content);
 
 export default function ContactPage() {

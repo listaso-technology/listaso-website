@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 18 48 92" width="48" height="92">
+<!-- Sami "thinking" dots (brand guidelines v1.0, §8): the nine isotype dots
+     (official centres, radii and opacities) in white, appearing one by one
+     and pulsing. Used by the site chatbot loading state. -->
+<style>
+  circle { transform-box: fill-box; transform-origin: center;
+    animation: in 240ms cubic-bezier(.34,1.4,.64,1) both, pulse 600ms cubic-bezier(.2,.8,.2,1) infinite alternate; }
+  @keyframes in { from { opacity: 0; transform: scale(.3); } }
+  @keyframes pulse { to { opacity: .55; transform: scale(.82); } }
+  @media (prefers-reduced-motion: reduce) { circle { animation: none; } }
+</style>
+<circle cx="73.86" cy="36" r="3" fill="#FFFFFF" fill-opacity=".45" style="animation-delay:0ms,600ms"/>
+<circle cx="60" cy="28" r="3.5" fill="#FFFFFF" fill-opacity=".52" style="animation-delay:45ms,645ms"/>
+<circle cx="46.14" cy="36" r="4" fill="#FFFFFF" fill-opacity=".59" style="animation-delay:90ms,690ms"/>
+<circle cx="46.14" cy="52" r="4.5" fill="#FFFFFF" fill-opacity=".66" style="animation-delay:135ms,735ms"/>
+<circle cx="60" cy="60" r="5" fill="#FFFFFF" fill-opacity=".73" style="animation-delay:180ms,780ms"/>
+<circle cx="73.86" cy="68" r="5.5" fill="#FFFFFF" fill-opacity=".8" style="animation-delay:225ms,825ms"/>
+<circle cx="73.86" cy="84" r="6" fill="#FFFFFF" fill-opacity=".87" style="animation-delay:270ms,870ms"/>
+<circle cx="60" cy="92" r="6.5" fill="#FFFFFF" fill-opacity=".94" style="animation-delay:315ms,915ms"/>
+<circle cx="46.14" cy="84" r="7" fill="#FFFFFF" fill-opacity="1" style="animation-delay:360ms,960ms"/>
+</svg>

@@ -11,7 +11,7 @@ import { SamiSpotlight } from "@/components/sections/home/SamiSpotlight";
 import { SupportSection } from "@/components/sections/home/SupportSection";
 import { homeMetadata } from "@/content/home/en";
 
-// Content and decisions: docs/HOME_CONTENT_CONTRACT.md, DEC-013 and DEC-020.
+// Content and decisions: docs/content/HOME_CONTENT_CONTRACT.md, DEC-013 and DEC-020.
 export const metadata: Metadata = {
   title: { absolute: homeMetadata.title },
   description: homeMetadata.description,

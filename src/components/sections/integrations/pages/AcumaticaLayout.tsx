@@ -1,10 +1,10 @@
 import { systemPageCopy } from "@/content/integrations/systems";
 import { BentoFeatures } from "../../variants/BentoFeatures";
-import { HeroCaseStudy } from "../../variants/HeroCaseStudy";
+import { ProductHero } from "../../product/ProductHero";
+import { QuickBooksConnection } from "../quickbooks/QuickBooksConnection";
 import { SpecSheet, type SpecItem } from "../../variants/SpecSheet";
 import { SyncList, SyncSummary } from "../SyncFacts";
 import { SyncTable } from "../SyncTable";
-import { SystemHeroMedia } from "../SystemHeroMedia";
 import { syncGroups } from "../syncData";
 import type { SystemLayoutProps } from "../SystemPage";
 
@@ -21,13 +21,12 @@ export function AcumaticaLayout({ system, photo }: SystemLayoutProps) {
 
   return (
     <>
-      <HeroCaseStudy
+      <ProductHero
         content={system.hero}
         icon="sync"
         location={`${system.slug}-hero`}
         trail={systemPageCopy.trail}
-        photo={photo}
-        overlay={<SystemHeroMedia system={system} />}
+        media={<div className="mx-auto w-full max-w-xl"><QuickBooksConnection variant="acumatica" label={systemPageCopy.exampleLabel(system.name)} systemName={system.name} logoSrc="/brand/integrations/acumatica-icon.svg" /></div>}
       />
       <SpecSheet label={systemPageCopy.sync(system.name).eyebrow} intro={<SyncSummary system={system} />} items={facts} overlap={false} />
       <BentoFeatures
